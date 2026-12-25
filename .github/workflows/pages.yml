@@ -1,8 +1,8 @@
-name: Deploy feature + minimal
+﻿name: Deploy stable + minimal + experimental
 
 on:
   push:
-    branches: [feature, minimal, main]
+    branches: [main, minimal, experimental]
   workflow_dispatch:
 
 permissions:
@@ -18,11 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout feature (default site)
+      - name: Checkout stable (main)
         uses: actions/checkout@v4
         with:
-          ref: feature
-          path: site
+          ref: main
+          path: stable-src
 
       - name: Checkout minimal
         uses: actions/checkout@v4
@@ -30,17 +30,30 @@ jobs:
           ref: minimal
           path: minimal-src
 
+      - name: Checkout experimental
+        uses: actions/checkout@v4
+        with:
+          ref: experimental
+          path: experimental-src
+
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -R site/. _site/
+          cp -R stable-src/. _site/
           rm -rf _site/.git _site/.github
+
           mkdir -p _site/minimal
           cp -R minimal-src/. _site/minimal/
           rm -rf _site/minimal/.git _site/minimal/.github
-          # Ensure minimal has an entry point
           if [ ! -f _site/minimal/index.html ] && [ -f _site/minimal/dnd.html ]; then
             cp _site/minimal/dnd.html _site/minimal/index.html
+          fi
+
+          mkdir -p _site/experimental
+          cp -R experimental-src/. _site/experimental/
+          rm -rf _site/experimental/.git _site/experimental/.github
+          if [ ! -f _site/experimental/index.html ] && [ -f _site/experimental/dnd.html ]; then
+            cp _site/experimental/dnd.html _site/experimental/index.html
           fi
 
       - name: Upload Pages artifact

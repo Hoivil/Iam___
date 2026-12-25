@@ -368,6 +368,12 @@
     .kv .v { font-weight: 600; text-align: right; }
 
     /* ============ MISC ============ */
+
+    .dev-menu { position: relative; display: inline-block; }
+    .dev-menu-panel { display:none; position:absolute; right:0; top:calc(100% + 8px); min-width:190px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow:hidden; z-index:60; }
+    .dev-menu-panel.open { display:block; }
+    .dev-menu-panel a:last-child { border-bottom:none !important; }
+    .dev-menu-panel a:hover { background:var(--bg2); }
     .hidden { display: none !important; }
     .mode-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 20px 0; }
     @media (max-width: 800px) { .mode-cards { grid-template-columns: 1fr; } }
@@ -419,6 +425,7 @@
       <div class="brand">
         <div class="brand-mark">&#9876;</div>
         <div class="brand-name">Iam___</div>
+        <span class="badge" title="Текущая версия сборки">minimal</span>
       </div>
       <div class="theme-switch">
         <label for="themeSel">Стиль:</label>
@@ -429,7 +436,15 @@
         </select>
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="toggleEditor()">🎨 Редактор</button>
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="clearCacheAndReload()" title="Очистит кэш импорта/настроек и перезагрузит страницу">↻ Сбросить кэш и обновить</button>
-        <a class="btn" style="padding:7px 10px; font-size:13px; text-decoration:none;" href="../">Полная</a>
+<div class="dev-menu" id="devMenu">
+          <button class="btn" style="padding:7px 10px; font-size:13px; background:#b91c1c; border-color:#b91c1c; color:#fff;" onclick="toggleDevMenu(event)">Dev ▾</button>
+          <div class="dev-menu-panel" id="devMenuPanel">
+            <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Версия / ветка</div>
+            <a href="../" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); ">Stable</a>
+            <a href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); font-weight:700;">Minimal (текущая)</a>
+            <a href="../experimental/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); ">Experimental</a>
+          </div>
+        </div>
       </div>
     </div>
 
