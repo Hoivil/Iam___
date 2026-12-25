@@ -1,8 +1,8 @@
-﻿name: Deploy stable + minimal + experimental
+﻿name: Deploy 5 versions
 
 on:
   push:
-    branches: [main]
+    branches: [main, minimal, exp-1, exp-2, exp-3]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout stable (main)
+      - name: Checkout exp-1 (main page)
+        uses: actions/checkout@v4
+        with:
+          ref: exp-1
+          path: exp1-src
+
+      - name: Checkout stable
         uses: actions/checkout@v4
         with:
           ref: main
@@ -30,26 +36,34 @@ jobs:
           ref: minimal
           path: minimal-src
 
-      - name: Checkout experimental
+      - name: Checkout exp-2
         uses: actions/checkout@v4
         with:
-          ref: experimental
-          path: experimental-src
+          ref: exp-2
+          path: exp2-src
+
+      - name: Checkout exp-3
+        uses: actions/checkout@v4
+        with:
+          ref: exp-3
+          path: exp3-src
 
       - name: Assemble site
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' stable-src/ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' exp1-src/ _site/
+
+          mkdir -p _site/stable
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' stable-src/ _site/stable/
+
           mkdir -p _site/minimal
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' minimal-src/ _site/minimal/
-          mkdir -p _site/experimental
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' experimental-src/ _site/experimental/
-          if [ ! -f _site/minimal/index.html ] && [ -f _site/minimal/dnd.html ]; then
-            cp _site/minimal/dnd.html _site/minimal/index.html
-          fi
-          if [ ! -f _site/experimental/index.html ] && [ -f _site/experimental/dnd.html ]; then
-            cp _site/experimental/dnd.html _site/experimental/index.html
-          fi
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' minimal-src/ _site/minimal/
+
+          mkdir -p _site/exp-2
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' exp2-src/ _site/exp-2/
+
+          mkdir -p _site/exp-3
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' exp3-src/ _site/exp-3/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

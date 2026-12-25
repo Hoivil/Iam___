@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ru" data-theme="parchment" data-version="experimental">
+<html lang="ru" data-theme="parchment"  data-version="exp1">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -417,6 +417,14 @@
     .match-card .m-score { font-size: 10px; color: var(--accent); margin-top:4px; display:block; }
     .match-card.top { border-color: var(--accent2); box-shadow: inset 0 0 0 1px rgba(0,0,0,0); }
     .quiz-layout { display:block; }
+
+    .version-hint { position: relative; display: inline-flex; align-items: center; }
+    .version-hint-btn { width: 20px; height: 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--muted); font-size: 11px; line-height: 1; cursor: pointer; padding: 0; display:inline-flex; align-items:center; justify-content:center; }
+    .version-hint-btn:hover { color: var(--ink); border-color: var(--accent); }
+    .version-hint-pop { display:none; position:absolute; top: calc(100% + 8px); left: 0; width: min(320px, 80vw); background: var(--card); border:1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 10px 12px; z-index: 30; }
+    .version-hint-pop.show { display:block; }
+    .version-hint-pop .t { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .version-hint-pop .d { font-size: 12px; color: var(--muted); line-height: 1.45; white-space: pre-line; }
   </style>
 </head>
 <body>
@@ -426,6 +434,13 @@
         <div class="brand-mark">&#9876;</div>
         <div class="brand-name">Iam___</div>
         <span class="badge" title="Текущая версия сборки">stable</span>
+        <span class="version-hint">
+          <button class="version-hint-btn" onclick="toggleVersionHint(event)" aria-label="Описание версии" title="Описание версии">?</button>
+          <div class="version-hint-pop" id="versionHintPop">
+            <div class="t" id="versionHintTitle"></div>
+            <div class="d" id="versionHintDesc"></div>
+          </div>
+        </span>
       </div>
       <div class="theme-switch">
         <label for="themeSel">Стиль:</label>
@@ -437,20 +452,31 @@
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="toggleEditor()">🎨 Редактор</button>
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="clearCacheAndReload()" title="Очистит кэш импорта/настроек и перезагрузит страницу">↻ Сбросить кэш и обновить</button>
 <div class="dev-menu" id="devMenu">
-          <button class="btn" style="padding:7px 10px; font-size:13px; background:#b91c1c; border-color:#b91c1c; color:#fff;" onclick="toggleDevMenu(event)">Dev ▾</button>
+          <button class="btn" style="padding:7px 10px; font-size:13px; background:#b91c1c; border-color:#b91c1c; color:#fff;" onclick="toggleDevMenu(event)">Dev &#9662;</button>
           <div class="dev-menu-panel" id="devMenuPanel" style="min-width:320px;">
-            <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Версия / ветка</div>
-            <a data-dev-target="experimental" href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Experimental (main)</a>
-            <a data-dev-target="stable" href="./stable/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Stable</a>
-            <a data-dev-target="minimal" href="./minimal/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Minimal</a>
-            <div data-dev-experiments="1">
-            <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2);">Версии experimental</div>
-            <a data-dev-variant="v2-vibe-comfort" href="./variants/v2-vibe-comfort/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
-              <div style="font-weight:700; font-size:13px;">exp-v2: вайб + комфорт</div>
-              <div class="small muted">Ответвление от experimental: 2 рекомендации (вайб/комфорт) + поведенческие вопросы и веса.</div>
+            <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Версии проекта</div>
+            <a data-dev-target="minimal" href="./minimal/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; font-size:13px;">Minimal</div>
+              <div class="small muted">Упрощённая версия: тест + рандом + лист.</div>
             </a>
-            </div>
+            <a data-dev-target="stable" href="./stable/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; font-size:13px;">Stable</div>
+              <div class="small muted">Проверенная основная версия.</div>
+            </a>
+            <a data-dev-target="exp1" href="./index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; font-size:13px;">Experimental 1 Stable</div>
+              <div class="small muted">База экспериментов. Отсюда растут Exp2/Exp3.</div>
+            </a>
+            <a data-dev-target="exp2" href="./exp-2/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; font-size:13px;">Exp2</div>
+              <div class="small muted">Отдельная версия для теста идей.</div>
+            </a>
+            <a data-dev-target="exp3" href="./exp-3/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink);">
+              <div style="font-weight:700; font-size:13px;">Exp3</div>
+              <div class="small muted">Отдельная версия для теста идей.</div>
+            </a>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -3522,7 +3548,6 @@ function devFlag(name, def=true){
 }
 function setDevFlag(name, val){
   const f = getDevFlags(); f[name] = !!val; localStorage.setItem('dnd_dev_flags', JSON.stringify(f));
-  // apply immediately
   try {
     if (state && state.screen === 'result' && state.result) { recomputeFromAnswers(); state.result = buildResult(); renderResult(); }
     if (state && state.screen === 'quiz') { recomputeFromAnswers(); renderQuestion(); }
@@ -3541,40 +3566,83 @@ function syncDevFlagsUI(){
 }
 function setupDevMenuLinks(){
   const p = location.pathname;
-  const byPathMinimal = /\/minimal(\/|$)/.test(p);
-  const byPathStable = /\/stable(\/|$)/.test(p);
-  const byPathExperimentalFolder = /\/experimental(\/|$)/.test(p);
-  const metaVersion = (document.documentElement.getAttribute('data-version') || 'experimental').toLowerCase();
-  // Root is experimental (main page). /stable/ and /minimal/ are separate versions.
-  const inMinimal = byPathMinimal || (!byPathStable && !byPathExperimentalFolder && metaVersion === 'minimal');
-  const inStable = byPathStable || (!byPathMinimal && !byPathExperimentalFolder && metaVersion === 'stable');
-  const inExperimental = !inMinimal && !inStable;
-  const inSubfolder = byPathMinimal || byPathStable || byPathExperimentalFolder;
+  const byMinimal = /\/minimal(\/|$)/.test(p);
+  const byStable = /\/stable(\/|$)/.test(p);
+  const byExp2 = /\/exp-2(\/|$)/.test(p);
+  const byExp3 = /\/exp-3(\/|$)/.test(p);
+  const byExp1Folder = /\/exp-1(\/|$)/.test(p);
+  const meta = (document.documentElement.getAttribute('data-version') || 'exp1').toLowerCase();
+  let current = meta;
+  if (byMinimal) current = 'minimal';
+  else if (byStable) current = 'stable';
+  else if (byExp2) current = 'exp2';
+  else if (byExp3) current = 'exp3';
+  else if (byExp1Folder) current = 'exp1';
+  else if (meta === 'minimal' || meta === 'stable' || meta === 'exp2' || meta === 'exp3') current = meta;
+  else current = 'exp1';
+  const inSub = byMinimal || byStable || byExp2 || byExp3 || byExp1Folder;
+  const root = inSub ? '../' : './';
   const links = {
-    experimental: inSubfolder ? '../' : './',
-    stable: inStable ? './' : (inSubfolder ? '../stable/' : './stable/'),
-    minimal: inMinimal ? './' : (inSubfolder ? '../minimal/' : './minimal/'),
+    minimal: root + 'minimal/index.html',
+    stable: root + 'stable/index.html',
+    exp1: root + 'index.html',
+    exp2: root + 'exp-2/index.html',
+    exp3: root + 'exp-3/index.html',
   };
+  const labels = { minimal:'Minimal', stable:'Stable', exp1:'Experimental 1 Stable', exp2:'Exp2', exp3:'Exp3' };
   document.querySelectorAll('[data-dev-target]').forEach(a => {
     const k = a.getAttribute('data-dev-target');
     if (links[k]) a.setAttribute('href', links[k]);
-    const current = (k==='stable' && inStable) || (k==='minimal' && inMinimal) || (k==='experimental' && inExperimental);
-    a.style.fontWeight = current ? '700' : '';
-    const labels = {stable:'Stable', minimal:'Minimal', experimental:'Experimental (main)'};
-    a.textContent = (labels[k]||k) + (current ? ' (текущая)' : '');
-  });
-  const byVariant = /\/variants\//.test(p);
-  const root = byVariant ? '../../' : (inSubfolder ? '../' : './');
-  document.querySelectorAll('[data-dev-variant]').forEach(a => {
-    const v = a.getAttribute('data-dev-variant');
-    if (v) a.setAttribute('href', root + 'variants/' + v + '/');
+    const isCurrent = k === current;
+    a.style.background = isCurrent ? 'color-mix(in srgb, var(--accent) 10%, transparent)' : '';
+    const title = a.querySelector('div');
+    if (title) title.textContent = labels[k] + (isCurrent ? ' (текущая)' : '');
   });
   const badge = document.querySelector('[title="Текущая версия сборки"]');
-  if (badge) badge.textContent = inMinimal ? 'minimal' : (inStable ? 'stable' : 'experimental');
-  const expBlock = document.querySelector('[data-dev-experiments]');
-  if (expBlock) expBlock.style.display = inStable ? 'none' : '';
+  if (badge) badge.textContent = labels[current] || current;
   syncDevFlagsUI();
 }
+
+function getVersionDescription(ver){
+  const m = {
+    minimal: {t:'Minimal', d:'Упрощённая версия: быстрый тест + случайный персонаж + лист.\nФокус: минимум отвлечений.'},
+    stable: {t:'Stable', d:'Проверенная версия. Меняем только когда решение уже обкатано.'},
+    exp1: {t:'Experimental 1 Stable', d:'База экспериментов. Сюда попадают удачные идеи; отсюда растут Exp2/Exp3.'},
+    exp2: {t:'Exp2', d:'Отдельная экспериментальная версия для теста идей (ответвление от Experimental 1 Stable).'},
+    exp3: {t:'Exp3', d:'Отдельная экспериментальная версия для теста идей (ответвление от Experimental 1 Stable).'},
+  };
+  return m[ver] || {t:ver, d:'Описание версии пока не задано.'};
+}
+function toggleVersionHint(ev){
+  ev && ev.stopPropagation();
+  const pop = document.getElementById('versionHintPop');
+  if (!pop) return;
+  pop.classList.toggle('show');
+}
+function syncVersionHint(){
+  const badge = document.querySelector('[title="Текущая версия сборки"]');
+  const ver = (document.documentElement.getAttribute('data-version') || 'exp1').toLowerCase();
+  // determine current by same logic as menu
+  const p = location.pathname;
+  let current = ver;
+  if (/\/minimal(\/|$)/.test(p)) current='minimal';
+  else if (/\/stable(\/|$)/.test(p)) current='stable';
+  else if (/\/exp-2(\/|$)/.test(p)) current='exp2';
+  else if (/\/exp-3(\/|$)/.test(p)) current='exp3';
+  else if (/\/exp-1(\/|$)/.test(p)) current='exp1';
+  const info = getVersionDescription(current);
+  const t = document.getElementById('versionHintTitle');
+  const d = document.getElementById('versionHintDesc');
+  if (t) t.textContent = info.t;
+  if (d) d.textContent = info.d;
+}
+document.addEventListener('click', (e)=>{
+  const pop = document.getElementById('versionHintPop');
+  const wrap = e.target.closest('.version-hint');
+  if (pop && !wrap) pop.classList.remove('show');
+});
+document.addEventListener('DOMContentLoaded', syncVersionHint);
+
 document.addEventListener('DOMContentLoaded', setupDevMenuLinks);
 function toggleDevMenu(e){
   e && e.stopPropagation();
