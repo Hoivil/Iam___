@@ -76,7 +76,7 @@
       min-height: 100vh;
       transition: background .2s, color .2s;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 18px 60px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 14px 18px 60px; }
     h1,h2,h3,h4 { font-family: var(--font); margin: 0 0 .5em; line-height: 1.2; }
     h1 { font-size: clamp(28px, 5vw, 44px); }
     h2 { font-size: clamp(22px, 3.6vw, 30px); }
@@ -87,7 +87,7 @@
     /* ============ TOP BAR ============ */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+      gap: 12px; margin-bottom: 10px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
@@ -97,7 +97,8 @@
       box-shadow: var(--shadow); flex: 0 0 auto;
     }
     .brand-name { font-family: var(--font); font-size: 18px; color: var(--ink); }
-    .theme-switch { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .topbar .btn { padding: 8px 12px; font-size: 13px; }
+    .theme-switch { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
     .theme-switch select {
       background: var(--card); color: var(--ink); border: 1px solid var(--line);
       padding: 7px 10px; border-radius: 8px; font: inherit; cursor: pointer;
@@ -106,9 +107,10 @@
     /* ============ CARDS / LAYOUT ============ */
     .hero {
       background: var(--hero-glow);
-      padding: 28px 10px 10px; margin-bottom: 10px; text-align: center;
+      padding: 0px 10px 4px; margin-top: 0; margin-bottom: 0px; text-align: center;
     }
-    .hero p { max-width: 680px; margin: 0 auto 1em; color: var(--muted); font-size: 17px; }
+    .hero h1 { margin: 0 0 0.12em; }
+    .hero p { max-width: 680px; margin: 0.25em auto 0.45em; color: var(--muted); font-size: 17px; }
     .logo-mark {
       font-family: var(--font-ui);
       font-size: clamp(42px, 8vw, 84px);
@@ -117,10 +119,12 @@
       line-height: 1;
       color: var(--ink);
       text-transform: none;
-      margin-bottom: 10px;
+      margin-top: 0;
+      margin-bottom: 2px;
       position: relative;
       display: inline-block;
       padding: 14px 22px 16px;
+      transform: translateY(-18px);
       border: 1px solid var(--line);
       border-radius: 16px;
       background: color-mix(in srgb, var(--card) 72%, transparent);
@@ -471,9 +475,13 @@
               <div style="font-weight:700; font-size:13px;">Exp2</div>
               <div class="small muted">Отдельная версия для теста идей.</div>
             </a>
-            <a data-dev-target="exp3" href="./exp-3/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink);">
+            <a data-dev-target="exp3" href="./exp-3/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
               <div style="font-weight:700; font-size:13px;">Exp3</div>
               <div class="small muted">Отдельная версия для теста идей.</div>
+            </a>
+            <a data-dev-target="exp3vis" href="./exp-3-vis-dis/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink);">
+              <div style="font-weight:700; font-size:13px;">Exp3 Vis Dis</div>
+              <div class="small muted">Визуальные/дизайн правки (ответвление от exp-1).</div>
             </a>
           </div>
         </div>
@@ -3570,17 +3578,19 @@ function setupDevMenuLinks(){
   const byStable = /\/stable(\/|$)/.test(p);
   const byExp2 = /\/exp-2(\/|$)/.test(p);
   const byExp3 = /\/exp-3(\/|$)/.test(p);
+  const byExp3Vis = /\/exp-3-vis-dis(\/|$)/.test(p);
   const byExp1Folder = /\/exp-1(\/|$)/.test(p);
   const meta = (document.documentElement.getAttribute('data-version') || 'exp1').toLowerCase();
   let current = meta;
   if (byMinimal) current = 'minimal';
   else if (byStable) current = 'stable';
   else if (byExp2) current = 'exp2';
+  else if (byExp3Vis) current = 'exp3vis';
   else if (byExp3) current = 'exp3';
   else if (byExp1Folder) current = 'exp1';
-  else if (meta === 'minimal' || meta === 'stable' || meta === 'exp2' || meta === 'exp3') current = meta;
+  else if (meta === 'minimal' || meta === 'stable' || meta === 'exp2' || meta === 'exp3' || meta === 'exp3vis') current = meta;
   else current = 'exp1';
-  const inSub = byMinimal || byStable || byExp2 || byExp3 || byExp1Folder;
+  const inSub = byMinimal || byStable || byExp2 || byExp3 || byExp3Vis || byExp1Folder;
   const root = inSub ? '../' : './';
   const links = {
     minimal: root + 'minimal/index.html',
@@ -3588,8 +3598,9 @@ function setupDevMenuLinks(){
     exp1: root + 'index.html',
     exp2: root + 'exp-2/index.html',
     exp3: root + 'exp-3/index.html',
+    exp3vis: root + 'exp-3-vis-dis/index.html',
   };
-  const labels = { minimal:'Minimal', stable:'Stable', exp1:'Experimental 1 Stable', exp2:'Exp2', exp3:'Exp3' };
+  const labels = { minimal:'Minimal', stable:'Stable', exp1:'Experimental 1 Stable', exp2:'Exp2', exp3:'Exp3', exp3vis:'Exp3 Vis Dis' };
   document.querySelectorAll('[data-dev-target]').forEach(a => {
     const k = a.getAttribute('data-dev-target');
     if (links[k]) a.setAttribute('href', links[k]);
@@ -3610,6 +3621,7 @@ function getVersionDescription(ver){
     exp1: {t:'Experimental 1 Stable', d:'База экспериментов. Сюда попадают удачные идеи; отсюда растут Exp2/Exp3.'},
     exp2: {t:'Exp2', d:'Отдельная экспериментальная версия для теста идей (ответвление от Experimental 1 Stable).'},
     exp3: {t:'Exp3', d:'Отдельная экспериментальная версия для теста идей (ответвление от Experimental 1 Stable).'},
+    exp3vis: {t:'Exp3 Vis Dis', d:'Визуальные/дизайн правки. Ответвление от Experimental 1 Stable.'},
   };
   return m[ver] || {t:ver, d:'Описание версии пока не задано.'};
 }
@@ -3628,6 +3640,7 @@ function syncVersionHint(){
   if (/\/minimal(\/|$)/.test(p)) current='minimal';
   else if (/\/stable(\/|$)/.test(p)) current='stable';
   else if (/\/exp-2(\/|$)/.test(p)) current='exp2';
+  else if (/\/exp-3-vis-dis(\/|$)/.test(p)) current='exp3vis';
   else if (/\/exp-3(\/|$)/.test(p)) current='exp3';
   else if (/\/exp-1(\/|$)/.test(p)) current='exp1';
   const info = getVersionDescription(current);
