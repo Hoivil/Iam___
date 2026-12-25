@@ -788,7 +788,7 @@
    or add a fetch() there and keep the template fallback.
    ============================================================ */
 
-const TRAITS = ["martial","finesse","arcane","divine","nature","shadow","charm","rage","guard","lore"];
+const TRAITS = ["martial","finesse","arcane","divine","nature","shadow","charm","rage","guard","lore","spotlight"];
 
 const CLASSES = {
   fighter: {
@@ -828,7 +828,7 @@ const CLASSES = {
     gear:"Посох, книга заклинаний, компонентная сумка, свитки, дорожный плащ.",
     tips:"Держись позади союзников. Твоя сила — контроль, полезные заклинания и подготовка. Не обязательно знать все правила сразу: начни с 3–4 понятных заклинаний.",
     compat:["Воин","Паладин","Жрец"],
-    traits:{arcane:3,lore:3,guard:0,shadow:1}
+    traits:{arcane:3,lore:3,shadow:1,spotlight:-1}
   },
   cleric: {
     id:"cleric", name:"Жрец", icon:"☀️",
@@ -841,7 +841,7 @@ const CLASSES = {
     gear:"Булава, щит, кольчуга, священный символ, набор целителя, молитвенник.",
     tips:"Ты не «просто лекарь». Следи за полем боя, помогай союзникам и не бойся занять переднюю линию, если нужно.",
     compat:["Воин","Паладин","Следопыт"],
-    traits:{divine:3,guard:2,martial:1,charm:1}
+    traits:{divine:3,guard:2,martial:1,charm:1,spotlight:1}
   },
   ranger: {
     id:"ranger", name:"Следопыт", icon:"🏹",
@@ -867,7 +867,7 @@ const CLASSES = {
     gear:"Лютня или флейта, рапира, лёгкая броня, дорожный дневник, набор артиста.",
     tips:"Твоя суперсила — не только музыка, а общение. Спрашивай NPC, договаривайся, поддерживай команду и предлагай неожиданные идеи.",
     compat:["Плут","Паладин","Колдун"],
-    traits:{charm:3,shadow:1,arcane:1,lore:1,guard:1}
+    traits:{charm:3,spotlight:2,shadow:1,arcane:1,lore:1}
   },
   barbarian: {
     id:"barbarian", name:"Варвар", icon:"🪓",
@@ -893,7 +893,7 @@ const CLASSES = {
     gear:"Длинный меч, щит, кольчуга, символ клятвы, плащ, набор путешественника.",
     tips:"Подумай, чему ты служишь: чести, милосердию, долгу, мести. Это сделает персонажа живым, а не просто «святым воином».",
     compat:["Жрец","Бард","Воин"],
-    traits:{martial:2,divine:2,guard:2,charm:1}
+    traits:{martial:2,divine:2,guard:2,charm:1,spotlight:1}
   }
 };
 
@@ -958,7 +958,7 @@ const ALIGNMENTS = [
       {text:"Отхожу в тень и ищу, кто тут главный и где у него кошелёк.", scores:{shadow:2,finesse:2}, align:{law:-1,good:-1}},
       {text:"Бросаюсь спасать раненого и кричу, чтобы все успокоились.", scores:{divine:2,guard:1,charm:1}, align:{law:0,good:2}},
       {text:"Наблюдаю пару секунд, а потом использую хитрый трюк или заклинание.", scores:{arcane:2,lore:2}, align:{law:0,good:0}},
-      {text:"Залезаю на стол и превращаю хаос в представление, чтобы всех отвлечь.", scores:{charm:3,shadow:1}, align:{law:-1,good:1}},
+      {text:"Залезаю на стол и превращаю хаос в представление, чтобы всех отвлечь.", scores:{charm:3,shadow:1,spotlight:2}, align:{law:-1,good:1}},
     ]},
   { id:2, pack:1, tag:"class",
     text:"Какой способ решить проблему тебе ближе?",
@@ -2031,6 +2031,13 @@ function renderResult(){
     </div>`;
   })() : "";
   const why = r.pickedFigure ? `Этот класс ближе всего к образу ${r.pickedFigure.name}: ${cls.desc}` : `Почему это похоже на тебя: ${whyThisClass(cls)}`;
+  const spotlight = state.scores.spotlight || 0;
+  const wantsSpotlight = ((cls.traits||{}).spotlight || 0) >= 2;
+  const comfortWarn = (wantsSpotlight && spotlight <= 0)
+    ? `<div class="note" style="margin:10px 0 0; border-color:var(--accent);"><strong>Про комфорт в игре:</strong> по вайбу класс подходит, но он может требовать инициативы и разговоров. Если хочется спокойнее — посмотри альтернативы (Волшебник / Плут / Следопыт / Жрец).</div>`
+    : (state.playAs === 'self' && spotlight <= 0 && (cls.traits.charm||0) >= 2)
+      ? `<div class="note" style="margin:10px 0 0; border-color:var(--accent);"><strong>Про комфорт в игре:</strong> этот класс силён в общении. Если играть “собой” и это некомфортно — можно взять тот же вайб, но более спокойный класс.</div>`
+      : "";
   const moreBtn = document.getElementById("moreQuestionsBtn");
   if (state.packSize >= 30 || state.packSize === 0) { moreBtn.classList.add("hidden"); }
   else { moreBtn.classList.remove("hidden"); moreBtn.textContent = state.packSize < 10 ? "Уточнить (до 10 вопросов)" : "Уточнить (до 30 вопросов)"; }
@@ -2051,6 +2058,7 @@ function renderResult(){
     </div>
 
     <p>${why}</p>
+    ${comfortWarn}
 
     <div class="stat-row">
       <button class="stat-box" style="cursor:pointer; text-align:left; font:inherit; color:inherit;" onclick="toggleResultPicker('align')" title="Нажми, чтобы выбрать">
