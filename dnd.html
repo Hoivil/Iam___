@@ -3584,6 +3584,8 @@ function setupDevMenuLinks(){
   });
   const badge = document.querySelector('[title="Текущая версия сборки"]');
   if (badge) badge.textContent = inMinimal ? 'minimal' : (inStable ? 'stable' : 'experimental');
+  const expBlock = document.querySelector('[data-dev-experiments]');
+  if (expBlock) expBlock.style.display = inStable ? 'none' : '';
   syncDevFlagsUI();
 }
 document.addEventListener('DOMContentLoaded', setupDevMenuLinks);
