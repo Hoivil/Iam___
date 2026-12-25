@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ru" data-theme="parchment">
+<html lang="ru" data-theme="parchment" data-version="experimental">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -444,19 +444,31 @@
             <a data-dev-target="minimal" href="./minimal/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Minimal</a>
             <a data-dev-target="experimental" href="./experimental/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Experimental</a>
             <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2);">Эксперименты (experimental)</div>
-            <label style="display:block; padding:10px 12px; border-bottom:1px solid var(--line); cursor:pointer;">
-              <div style="display:flex; gap:8px; align-items:flex-start;">
-                <input type="checkbox" data-dev-flag="dualResult" onchange="setDevFlag('dualResult', this.checked)" style="margin-top:3px;">
-                <div><div style="font-weight:600; color:var(--ink); font-size:13px;">2 рекомендации: вайб / комфорт</div><div class="small muted">Показывать оба результата, если образ и комфорт за столом расходятся.</div></div>
-              </div>
-            </label>
-            <label style="display:block; padding:10px 12px; border-bottom:1px solid var(--line); cursor:pointer;">
-              <div style="display:flex; gap:8px; align-items:flex-start;">
-                <input type="checkbox" data-dev-flag="spotlightWeight" onchange="setDevFlag('spotlightWeight', this.checked)" style="margin-top:3px;">
-                <div><div style="font-weight:600; color:var(--ink); font-size:13px;">Учёт spotlight/комфорта</div><div class="small muted">Поведенческие вопросы сильнее влияют на классы (барду нужно не только “хочу”, но и комфорт в сцене).</div></div>
-              </div>
-            </label>
-            <div style="padding:10px 12px;" class="small muted">Общие правки (текст, баги, стили) можно вносить в базу; отдельные идеи — как секции/ветки.</div>
+            <div style="padding:10px 12px; border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; color:var(--ink); font-size:13px; margin-bottom:4px;">Рекомендация класса</div>
+              <div class="small muted" style="margin-bottom:8px;">Разные подходы к результату теста.</div>
+              <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; cursor:pointer;">
+                <input type="radio" name="devDualResult" data-dev-choice="dualResult" value="off" onchange="setDevFlag('dualResult', false)" style="margin-top:3px;">
+                <span class="small"><strong>v1</strong> — одна рекомендация (проще)</span>
+              </label>
+              <label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer;">
+                <input type="radio" name="devDualResult" data-dev-choice="dualResult" value="on" onchange="setDevFlag('dualResult', true)" style="margin-top:3px;">
+                <span class="small"><strong>v2</strong> — «вайб + комфорт» (две рекомендации, если расходятся)</span>
+              </label>
+            </div>
+            <div style="padding:10px 12px; border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; color:var(--ink); font-size:13px; margin-bottom:4px;">Логика подбора</div>
+              <div class="small muted" style="margin-bottom:8px;">Как учитываем ответы и комфорт игрока.</div>
+              <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; cursor:pointer;">
+                <input type="radio" name="devSpotlight" data-dev-choice="spotlightWeight" value="off" onchange="setDevFlag('spotlightWeight', false)" style="margin-top:3px;">
+                <span class="small"><strong>v1</strong> — только вайб/желания (без учёта spotlight)</span>
+              </label>
+              <label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer;">
+                <input type="radio" name="devSpotlight" data-dev-choice="spotlightWeight" value="on" onchange="setDevFlag('spotlightWeight', true)" style="margin-top:3px;">
+                <span class="small"><strong>v2</strong> — вайб + комфорт (spotlight/поведение влияют)</span>
+              </label>
+            </div>
+            <div style="padding:10px 12px;" class="small muted">Общие правки (текст, баги, стили) можно вносить в базу; разные подходы — отдельными секциями/ветками.</div>
           </div>
         </div>
       </div>
@@ -3540,15 +3552,23 @@ function syncDevFlagsUI(){
     const name = el.getAttribute('data-dev-flag');
     if (name) el.checked = devFlag(name, true);
   });
+  document.querySelectorAll('[data-dev-choice]').forEach(el => {
+    const name = el.getAttribute('data-dev-choice');
+    const val = devFlag(name, true);
+    el.checked = (el.value === 'on') ? val : !val;
+  });
 }
 function setupDevMenuLinks(){
   const p = location.pathname;
-  const inMinimal = /\/minimal(\/|$)/.test(p);
-  const inExperimental = /\/experimental(\/|$)/.test(p);
+  const byPathMinimal = /\/minimal(\/|$)/.test(p);
+  const byPathExperimental = /\/experimental(\/|$)/.test(p);
+  const metaVersion = (document.documentElement.getAttribute('data-version') || 'stable').toLowerCase();
+  const inMinimal = byPathMinimal || (!byPathExperimental && metaVersion === 'minimal');
+  const inExperimental = byPathExperimental || (!byPathMinimal && metaVersion === 'experimental');
   const links = {
-    stable: inMinimal || inExperimental ? '../' : './',
-    minimal: inMinimal ? './' : (inExperimental ? '../minimal/' : './minimal/'),
-    experimental: inExperimental ? './' : (inMinimal ? '../experimental/' : './experimental/'),
+    stable: (byPathMinimal || byPathExperimental) ? '../' : './',
+    minimal: byPathMinimal ? './' : (byPathExperimental ? '../minimal/' : './minimal/'),
+    experimental: byPathExperimental ? './' : (byPathMinimal ? '../experimental/' : './experimental/'),
   };
   document.querySelectorAll('[data-dev-target]').forEach(a => {
     const k = a.getAttribute('data-dev-target');
