@@ -484,6 +484,7 @@
             <h2 style="margin-bottom:4px;">Или построй персонажа на основе любимого героя</h2>
             <p class="muted" style="margin:0;">Узнаёшь себя в известном персонаже? Нажми — мы подберём класс и основу листа.</p>
           </div>
+          <button class="btn" onclick="pickRandomFigure()">🎲 Случайный</button>
         </div>
         <div class="picker-tools">
           <input id="figureSearch" class="hero-search" type="search" placeholder="Поиск: имя, вселенная, жанр, тип..." oninput="onFigureSearch()" aria-label="Поиск персонажа">
@@ -1669,6 +1670,11 @@ function renderFigures(){
   `;}).join("");
 }
 
+function pickRandomFigure(){
+  if (!FIGURES.length) return;
+  const idx = Math.floor(Math.random() * FIGURES.length);
+  pickFigure(idx);
+}
 function pickFigure(index){
   const f = FIGURES[index];
   resetScores();
