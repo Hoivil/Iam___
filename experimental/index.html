@@ -443,6 +443,7 @@
             <a data-dev-target="experimental" href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Experimental (main)</a>
             <a data-dev-target="stable" href="./stable/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Stable</a>
             <a data-dev-target="minimal" href="./minimal/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Minimal</a>
+            <div data-dev-experiments="1">
             <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2);">Эксперименты</div>
             <div style="padding:10px 12px; border-bottom:1px solid var(--line);">
               <div style="font-weight:700; color:var(--ink); font-size:13px; margin-bottom:4px;">Рекомендация класса</div>
@@ -469,6 +470,7 @@
               </label>
             </div>
             <div style="padding:10px 12px;" class="small muted">Общие правки — в базу; разные подходы — отдельными секциями/ветками.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -3344,6 +3346,8 @@ function setupDevMenuLinks(){
   });
   const badge = document.querySelector('[title="Текущая версия сборки"]');
   if (badge) badge.textContent = inMinimal ? 'minimal' : (inStable ? 'stable' : 'experimental');
+  const expBlock = document.querySelector('[data-dev-experiments]');
+  if (expBlock) expBlock.style.display = inStable ? 'none' : '';
   syncDevFlagsUI();
 }
 document.addEventListener('DOMContentLoaded', setupDevMenuLinks);
