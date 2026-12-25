@@ -425,7 +425,7 @@
       <div class="brand">
         <div class="brand-mark">&#9876;</div>
         <div class="brand-name">Iam___</div>
-        <span class="badge" title="Текущая версия сборки">stable</span>
+        <span class="badge" title="Текущая версия сборки">minimal</span>
       </div>
       <div class="theme-switch">
         <label for="themeSel">Стиль:</label>
@@ -440,8 +440,8 @@
           <button class="btn" style="padding:7px 10px; font-size:13px; background:#b91c1c; border-color:#b91c1c; color:#fff;" onclick="toggleDevMenu(event)">Dev ▾</button>
           <div class="dev-menu-panel" id="devMenuPanel">
             <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Версия / ветка</div>
-            <a href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); font-weight:700;">Stable (текущая)</a>
-            <a href="./minimal/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); ">Minimal</a>
+            <a href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); ">Stable</a>
+            <a href="./minimal/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); font-weight:700;">Minimal (текущая)</a>
             <a href="./experimental/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); ">Experimental</a>
           </div>
         </div>
@@ -478,32 +478,13 @@
         </button>
       </div>
 
-      <div class="panel" style="margin-top:18px;">
-        <div class="hero-picker-head">
-          <div>
-            <h2 style="margin-bottom:4px;">Или построй персонажа на основе любимого героя</h2>
-            <p class="muted" style="margin:0;">Узнаёшь себя в известном персонаже? Нажми — мы подберём класс и основу листа.</p>
-          </div>
-        </div>
-        <div class="picker-tools">
-          <input id="figureSearch" class="hero-search" type="search" placeholder="Поиск: имя, вселенная, жанр, тип..." oninput="onFigureSearch()" aria-label="Поиск персонажа">
-          <div class="small muted" id="figureCount"></div>
-        </div>
-        <div class="btn-row" id="figureCats" style="margin-bottom:10px;"></div>
-        <div class="subcats" id="figureSubcats"></div>
-        <div class="picker-meta" id="pickerMeta">Показываем готовых прототипов. Картинки подгружаются по ссылкам; если ссылка недоступна, останется иконка.</div>
-        <div class="btn-row" style="margin-bottom:10px;">
-          <button class="btn" onclick="importFromSource('anilist')">Загрузить из AniList</button>
-          <button class="btn" onclick="importFromSource('jikan')">Загрузить из Jikan (MAL)</button>
-          <button class="btn" onclick="importFromSource('wikidata')">Загрузить из Wikidata</button>
-          <span class="small muted" id="importStatus"></span>
-        </div>
-        <div class="figure-browser">
-          <div class="figure-grid" id="figureGrid"></div>
-        </div>
+      <div class="panel" style="margin-top:18px; text-align:center;">
+        <h2 style="margin-bottom:6px;">Случайный персонаж</h2>
+        <p class="muted" style="margin:0 0 14px;">Не хочешь выбирать? Возьми случайного известного героя — мы соберём лист на его основе.</p>
+        <button class="btn primary" onclick="pickRandomFigure()" style="min-width:220px;">🎲 Случайный персонаж</button>
       </div>
 
-      <div class="footer">Все вопросы и результаты заготовлены заранее — никакой магии ИИ, только честная таблица судьбы (и немного юмора).</div>
+      <div class="footer">Минимальная версия: тест, случайный выбор и готовый лист персонажа.</div>
     </div>
 
     <!-- ============ QUIZ ============ -->
@@ -1601,6 +1582,7 @@ function normalizeText(s){
 
 function renderFigureCats(){
   const wrap = document.getElementById("figureCats");
+  if (!wrap) return;
   wrap.innerHTML = FIGURE_CATS.map(c => `
     <button class="btn ${c.id===figureCat ? 'primary' : ''}" style="padding:8px 12px; font-size:13px;" onclick="setFigureCat('${c.id}')">${c.label}</button>
   `).join("");
@@ -1608,6 +1590,7 @@ function renderFigureCats(){
 
 function renderFigureSubcats(){
   const box = document.getElementById("figureSubcats");
+  if (!box) return;
   const cat = FIGURE_CATS.find(c=>c.id===figureCat);
   const subs = cat && cat.subcats ? cat.subcats : [];
   if (!subs.length){ box.innerHTML = ""; box.classList.add("hidden"); return; }
@@ -1635,7 +1618,8 @@ function setFigureSubcat(sub){
 }
 
 function onFigureSearch(){
-  figureQuery = document.getElementById("figureSearch").value || "";
+  const el = document.getElementById("figureSearch");
+  figureQuery = el ? (el.value || "") : "";
   renderFigures();
 }
 
@@ -1650,6 +1634,7 @@ function figureMatches(f){
 
 function renderFigures(){
   const grid = document.getElementById("figureGrid");
+  if (!grid) return;
   const list = FIGURES.filter(figureMatches);
   const count = document.getElementById("figureCount");
   if (count) count.textContent = `Показано: ${list.length} из ${FIGURES.length}`;
@@ -1669,6 +1654,11 @@ function renderFigures(){
   `;}).join("");
 }
 
+function pickRandomFigure(){
+  if (!FIGURES.length) return;
+  const idx = Math.floor(Math.random() * FIGURES.length);
+  pickFigure(idx);
+}
 function pickFigure(index){
   const f = FIGURES[index];
   resetScores();
