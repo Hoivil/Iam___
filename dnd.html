@@ -1271,9 +1271,200 @@ const ALIGNMENTS = [
       {text:"Я сказал нужные слова в нужный момент.", scores:{charm:3,social:1}},
       {text:"Я совершил безумный поступок — и он сработал.", scores:{rage:2,finesse:1}},
     ]},
+  { id:32, pack:3, tag:"comfort",
+    text:"В компании незнакомцев ты обычно...",
+    textChar:"В компании незнакомцев ваш персонаж обычно...",
+    options:[
+      {text:"Быстро включаюсь в разговор и знакомлюсь.", scores:{charm:2,spotlight:2}, w:2},
+      {text:"Сначала наблюдаю, потом вступаю по делу.", scores:{lore:2,shadow:1}},
+      {text:"Держусь рядом со своими и говорю мало.", scores:{guard:2,nature:1}},
+      {text:"Шучу или рассказываю историю, если вижу настроение.", scores:{charm:2,spotlight:1}, w:2},
+      {text:"Чувствую себя неловко и предпочитаю тихую роль.", scores:{shadow:1,arcane:1,spotlight:-2}, w:2},
+    ]},
+  { id:33, pack:3, tag:"comfort",
+    text:"Когда мастер просит говорить голосом персонажа или разыграть сцену, тебе...",
+    textChar:"Когда мастер просит говорить голосом персонажа или разыграть сцену, вашему персонажу/игроку...",
+    options:[
+      {text:"Класс! Это самое весёлое.", scores:{charm:2,spotlight:2}, w:2},
+      {text:"Могу попробовать, но без давления.", scores:{charm:1,lore:1}},
+      {text:"Предпочитаю описывать действия коротко, без актёрства.", scores:{martial:1,lore:1,spotlight:-1}},
+      {text:"Вообще некомфортно — лучше тактика и решения.", scores:{arcane:1,finesse:1,spotlight:-2}, w:2},
+      {text:"Зависит от настроения, но иногда могу выдать.", scores:{shadow:1,charm:1}},
+    ]},
+  { id:34, pack:3, tag:"rules",
+    text:"Сколько правил ты готов(а) держать в голове?",
+    textChar:"Сколько правил комфортно держать в голове для этого персонажа?",
+    options:[
+      {text:"Минимум: ударил/помог/сказал — и поехали.", scores:{martial:2,rage:1,guard:1}},
+      {text:"Средне: пару механик выучу спокойно.", scores:{finesse:1,divine:1,nature:1}},
+      {text:"Люблю сложные связки и комбинации.", scores:{arcane:2,lore:2}},
+      {text:"Главное, чтобы можно было импровизировать.", scores:{charm:2,shadow:1}},
+      {text:"Чем чётче правила, тем лучше.", scores:{guard:2,lore:1}},
+    ]},
+  { id:35, pack:3, tag:"comfort",
+    text:"Если партия спорит 10 минут, ты...",
+    textChar:"Если партия спорит 10 минут, ваш персонаж...",
+    options:[
+      {text:"Беру слово и предлагаю решение.", scores:{charm:2,spotlight:1,guard:1}},
+      {text:"Жду, потом скажу одно точное замечание.", scores:{lore:2,shadow:1}},
+      {text:"Предлагаю компромисс.", scores:{divine:1,charm:1,guard:1}},
+      {text:"Скучаю и хочу уже делать что-то.", scores:{rage:1,martial:1,finesse:1}},
+      {text:"Использую момент, чтобы сделать ход тихо.", scores:{shadow:2,finesse:1}},
+    ]},
+  { id:36, pack:3, tag:"combat",
+    text:"В бою тебе больше нравится...",
+    textChar:"В бою вашему персонажу больше нравится...",
+    options:[
+      {text:"Быть впереди и принимать удары.", scores:{guard:3,martial:1}},
+      {text:"Наносить огромный урон.", scores:{martial:2,rage:2}},
+      {text:"Контролировать поле: ловушки, позиция, эффекты.", scores:{lore:2,arcane:1,finesse:1}},
+      {text:"Поддерживать союзников и спасать ситуацию.", scores:{divine:2,guard:1,charm:1}},
+      {text:"Мешать врагам и создавать возможности.", scores:{shadow:2,charm:1,finesse:1}},
+    ]},
+  { id:37, pack:3, tag:"roleplay",
+    text:"Какой персонаж тебе ближе по темпу?",
+    textChar:"Какой темп ближе вашему персонажу?",
+    options:[
+      {text:"Простой и надёжный: меньше решений — больше действия.", scores:{martial:2,guard:1}},
+      {text:"Хитрый и гибкий: много мелких тактических выборов.", scores:{finesse:2,shadow:1}},
+      {text:"Сложный и умный: хочу планировать.", scores:{arcane:2,lore:2}},
+      {text:"Социальный: разговоры двигают игру.", scores:{charm:2,spotlight:1}},
+      {text:"Интуитивный: действую по настроению.", scores:{rage:1,nature:1,charm:1}},
+    ]},
+  { id:38, pack:3, tag:"moral",
+    text:"Тебе нужнее в игре быть...",
+    textChar:"Вашему персонажу нужнее быть...",
+    options:[
+      {text:"Героем, которого любят.", scores:{divine:1,charm:1,spotlight:1}, align:{good:2}},
+      {text:"Эффективным, даже если не нравлюсь.", scores:{shadow:1,lore:1}, align:{good:-1}},
+      {text:"Верным своим.", scores:{guard:2}, align:{law:1,good:1}},
+      {text:"Свободным от ожиданий.", scores:{rage:1,shadow:1}, align:{law:-2}},
+      {text:"Тем, кто меняет мир умом.", scores:{arcane:2,lore:1}},
+    ]},
+  { id:39, pack:3, tag:"comfort",
+    text:"Тебе комфортнее, когда внимание группы...",
+    textChar:"Вашему персонажу комфортнее, когда внимание группы...",
+    options:[
+      {text:"Часто на мне — я люблю вести сцену.", scores:{charm:2,spotlight:3}, w:2},
+      {text:"Иногда на мне, но не постоянно.", scores:{charm:1,spotlight:1}},
+      {text:"Лучше на ком-то другом, я поддержу.", scores:{guard:1,divine:1,spotlight:-1}},
+      {text:"Почти никогда на мне, я делаю своё дело тихо.", scores:{shadow:2,arcane:1,spotlight:-2}, w:2},
+      {text:"Мне всё равно, главное результат.", scores:{martial:1,lore:1}},
+    ]},
+  { id:40, pack:3, tag:"fantasy",
+    text:"Какой образ тебе хочется примерить?",
+    textChar:"Какой образ хочется примерить персонажу?",
+    options:[
+      {text:"Мудрый маг с книгами и секретами.", scores:{arcane:3,lore:1}},
+      {text:"Святой воин/защитник с клятвой.", scores:{divine:2,martial:1,guard:1}},
+      {text:"Хитрец с ножом и планом.", scores:{shadow:2,finesse:2}},
+      {text:"Дикий силач на эмоциях.", scores:{rage:3,martial:1}},
+      {text:"Обаятельный музыкант/трикстер.", scores:{charm:3,spotlight:1}},
+    ]},
+  { id:41, pack:3, tag:"fantasy",
+    text:"А какой образ тебе больше нравится со стороны, но играть его может быть непросто?",
+    textChar:"Какой образ привлекает, но может быть непростым для отыгрыша?",
+    options:[
+      {text:"Лидер/оратор, который всегда говорит красиво.", scores:{charm:1,spotlight:1}},
+      {text:"Мрачный одиночка.", scores:{shadow:1}},
+      {text:"Гений-стратег.", scores:{arcane:1,lore:1}},
+      {text:"Святой герой без сомнений.", scores:{divine:1,guard:1}},
+      {text:"Никакой — я выбираю практично.", scores:{lore:1,guard:1}},
+    ]},
+  { id:42, pack:3, tag:"team",
+    text:"Тебе приятнее помогать команде...",
+    textChar:"Вашему персонажу приятнее помогать команде...",
+    options:[
+      {text:"Словами: вдохновить, убедить, поддержать.", scores:{charm:2,spotlight:1}},
+      {text:"Лечением и защитой.", scores:{divine:2,guard:1}},
+      {text:"Планом и знаниями.", scores:{lore:2,arcane:1}},
+      {text:"Прикрытием в бою.", scores:{martial:1,guard:2}},
+      {text:"Незаметной работой: разведка, ловушки, ключи.", scores:{shadow:2,finesse:1}},
+    ]},
+  { id:43, pack:3, tag:"risk",
+    text:"Как ты относишься к рискованным шуткам и импрову?",
+    textChar:"Как ваш персонаж относится к рискованным шуткам и импрову?",
+    options:[
+      {text:"Обожаю, это мой стиль.", scores:{charm:2,spotlight:2}, w:2},
+      {text:"Иногда, если момент удачный.", scores:{charm:1}},
+      {text:"Лучше не надо, я за спокойствие.", scores:{guard:1,lore:1}},
+      {text:"Только если это часть плана.", scores:{shadow:1,lore:1}},
+      {text:"Я скорее сделаю что-то внезапное, чем пошучу.", scores:{rage:1,finesse:1}},
+    ]},
+  { id:44, pack:3, tag:"magic",
+    text:"Магия для тебя — это...",
+    textChar:"Магия для вашего персонажа — это...",
+    options:[
+      {text:"Наука и формулы.", scores:{arcane:3,lore:1}},
+      {text:"Договор/тайная сила.", scores:{arcane:2,shadow:1,charm:1}},
+      {text:"Дар природы или духа.", scores:{nature:2,divine:1}},
+      {text:"Слишком сложно, лучше сталь.", scores:{martial:2,guard:1}},
+      {text:"Инструмент для эффектного выступления.", scores:{charm:2,arcane:1,spotlight:1}},
+    ]},
+  { id:45, pack:3, tag:"moral",
+    text:"Если друг просит соврать ради него...",
+    textChar:"Если союзник просит вашего персонажа соврать ради него...",
+    options:[
+      {text:"Солгу, если это защитит его.", scores:{shadow:1,charm:1}, align:{law:-1,good:1}},
+      {text:"Не буду врать, но помогу иначе.", scores:{divine:1,guard:1}, align:{law:1,good:1}},
+      {text:"Скажу правду. Так честнее.", scores:{divine:1}, align:{law:2}},
+      {text:"Зависит от выгоды.", scores:{shadow:2}, align:{good:-1}},
+      {text:"Сделаю вид, что меня не было рядом.", scores:{shadow:1,finesse:1}},
+    ]},
+  { id:46, pack:3, tag:"background",
+    text:"Что тебе ближе как стартовая история?",
+    textChar:"Что ближе как стартовая история персонажа?",
+    options:[
+      {text:"Ученик/ученица, который хотел(а) большего.", scores:{arcane:1,lore:1}, backstory:"arcane"},
+      {text:"Солдат/страж, привычный к дисциплине.", scores:{martial:2,guard:1}, backstory:"soldier"},
+      {text:"Уличный выживальщик.", scores:{shadow:2,finesse:1}, backstory:"criminal"},
+      {text:"Служитель храма или клятвы.", scores:{divine:2,guard:1}, backstory:"temple"},
+      {text:"Странник, который видел мир.", scores:{nature:1,charm:1}, backstory:"road"},
+    ]},
+  { id:47, pack:3, tag:"combat",
+    text:"Тебе больше нравится, когда план...",
+    textChar:"Вашему персонажу больше нравится, когда план...",
+    options:[
+      {text:"Простой и работает.", scores:{martial:1,guard:1}},
+      {text:"Идеально просчитан.", scores:{lore:2,arcane:1}},
+      {text:"Дерзкий и неожиданный.", scores:{charm:1,shadow:1,finesse:1}},
+      {text:"Защищает слабых.", scores:{divine:1,guard:2}},
+      {text:"Не нужен — разберёмся по ходу.", scores:{rage:2}},
+    ]},
+  { id:48, pack:3, tag:"race",
+    text:"Какой темп жизни тебе ближе?",
+    textChar:"Какой темп жизни ближе вашему персонажу?",
+    options:[
+      {text:"Долгий и размеренный, с традициями.", race:"dwarf", scores:{guard:1}},
+      {text:"Лёгкий и подвижный, без тяжести.", race:"halfling", scores:{finesse:1}},
+      {text:"Умный, изобретательный, чуть странный.", race:"gnome", scores:{arcane:1}},
+      {text:"Страстный, интенсивный, на грани.", race:"halforc", scores:{rage:1}},
+      {text:"Между мирами — свой путь.", race:"halfelf", scores:{charm:1}},
+    ]},
+  { id:49, pack:3, tag:"comfort",
+    text:"Какой формат сцен тебе комфортнее?",
+    textChar:"Какой формат сцен комфортнее для этого персонажа?",
+    options:[
+      {text:"Диалоги и социальные сцены.", scores:{charm:2,spotlight:2}, w:2},
+      {text:"Исследование и загадки.", scores:{lore:2,arcane:1}},
+      {text:"Бой и тактика.", scores:{martial:2,finesse:1}},
+      {text:"Поддержка команды и моральные выборы.", scores:{divine:1,guard:1}},
+      {text:"Скрытность, инфильтрация, хитрые трюки.", scores:{shadow:2,finesse:1}},
+    ]},
+  { id:50, pack:3, tag:"final",
+    text:"Если бы партия выбрала тебя главным на одну сцену, ты бы...",
+    textChar:"Если бы партия выбрала вашего персонажа главным на одну сцену, он бы...",
+    options:[
+      {text:"Взял(а) лидерство и говорил(а) за всех.", scores:{charm:2,spotlight:3,guard:1}, w:2},
+      {text:"Согласился(ась), но только если нужен план.", scores:{lore:2,arcane:1}},
+      {text:"Предпочёл(ла) остаться в тени и подсказать.", scores:{shadow:2,spotlight:-2}, w:2},
+      {text:"Сделал(а) дело молча, без речей.", scores:{martial:1,finesse:1,guard:1}},
+      {text:"Поддержал(а) другого лидера.", scores:{divine:1,guard:1,charm:1}},
+    ]},
+
 ];
 
-﻿const FIGURE_CATS = [
+const FIGURE_CATS = [
   {id:"all", label:"Все", subcats:[]},
   {id:"films", label:"Фильмы и сериалы", subcats:["Фэнтези","Фантастика","Боевик/приключения","Драма/криминал"]},
   {id:"books", label:"Книги", subcats:["Фэнтези","Классика","Детектив/триллер","Sci-fi"]},
@@ -1701,12 +1892,13 @@ function pickFigure(index){
    QUIZ
    ============================================================ */
 function buildQuestionIds(n){
-  // pack 0 = setup (always included), packs 1/2/3 = core tiers
-  // tiers: 10 => packs 0-2, 30/50 => all packs (currently max available)
-  return QUESTIONS
-    .filter(q => q.pack === 0 || q.pack === 1 || (n>=10 && q.pack===2) || (n>=30 && q.pack===3))
-    .sort((a,b)=> (a.pack===0?-1:a.pack) - (b.pack===0?-1:b.pack) || a.id-b.id)
-    .map(q=>q.id);
+  // pack 0 = setup (always included), then core questions in order.
+  // n = total questions including setup (10/30/50).
+  const setup = QUESTIONS.filter(q => q.pack === 0).sort((a,b)=>a.id-b.id);
+  const rest = QUESTIONS.filter(q => q.pack !== 0).sort((a,b)=>a.pack-b.pack || a.id-b.id);
+  const total = Math.max(1, Math.min(n, setup.length + rest.length));
+  const need = Math.max(0, total - setup.length);
+  return [...setup.map(q=>q.id), ...rest.slice(0, need).map(q=>q.id)];
 }
 function startQuiz(n){
   resetScores();
@@ -1892,11 +2084,12 @@ function recomputeFromAnswers(){
     const opt = q.options[ans];
     if (!opt) continue;
     if (opt.playAs) state.playAs = opt.playAs;
+    const w = (typeof opt.w === "number" ? opt.w : 1);
     if (opt.scores) {
-      for (const [k,v] of Object.entries(opt.scores)) state.scores[k] = (state.scores[k]||0) + v;
+      for (const [k,v] of Object.entries(opt.scores)) state.scores[k] = (state.scores[k]||0) + (v * w);
     }
-    if (opt.align) { state.align.law += (opt.align.law||0); state.align.good += (opt.align.good||0); }
-    if (opt.race) { state.raceScores[opt.race] = (state.raceScores[opt.race]||0) + 2; }
+    if (opt.align) { state.align.law += (opt.align.law||0) * w; state.align.good += (opt.align.good||0) * w; }
+    if (opt.race) { state.raceScores[opt.race] = (state.raceScores[opt.race]||0) + (2 * w); }
     if (opt.backstory) { state.backstoryTag = opt.backstory; }
     if (opt.item) { state.itemTag = opt.item; }
   }
