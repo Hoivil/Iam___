@@ -3254,6 +3254,30 @@ function downloadBugReports(){
 const EDITOR_KEYS = ["--bg","--card","--ink","--accent","--accent2","--radius","--font-ui","--font"];
 function getVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 function setVar(name,val){ document.documentElement.style.setProperty(name,val); }
+
+function toggleDevMenu(e){
+  e && e.stopPropagation();
+  const p = document.getElementById('devMenuPanel');
+  if (p) p.classList.toggle('open');
+}
+document.addEventListener('click', function(e){
+  const m = document.getElementById('devMenu');
+  const p = document.getElementById('devMenuPanel');
+  if (p && m && !m.contains(e.target)) p.classList.remove('open');
+});
+function clearCacheAndReload(){
+  const keep = new Set(['dnd_saved_characters_v1','dnd_bug_reports_v1']);
+  const toDelete = [];
+  for (let i=0; i<localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('dnd_') && !keep.has(k)) toDelete.push(k);
+  }
+  toDelete.forEach(k => localStorage.removeItem(k));
+  try { sessionStorage.clear(); } catch(e) {}
+  const url = new URL(location.href);
+  url.searchParams.set('_r', Date.now().toString());
+  location.replace(url.toString());
+}
 function toggleEditor(){
   const el = document.getElementById('designEditor');
   el.classList.toggle('hidden');
