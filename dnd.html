@@ -440,9 +440,9 @@
           <button class="btn" style="padding:7px 10px; font-size:13px; background:#b91c1c; border-color:#b91c1c; color:#fff;" onclick="toggleDevMenu(event)">Dev ▾</button>
           <div class="dev-menu-panel" id="devMenuPanel">
             <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Версия / ветка</div>
-            <a href="../" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); ">Stable</a>
-            <a href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); font-weight:700;">Minimal (текущая)</a>
-            <a href="../experimental/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); ">Experimental</a>
+            <a data-dev-target="stable" href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Stable</a>
+            <a data-dev-target="minimal" href="./minimal/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Minimal</a>
+            <a data-dev-target="experimental" href="./experimental/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Experimental</a>
           </div>
         </div>
       </div>
@@ -3244,6 +3244,29 @@ const EDITOR_KEYS = ["--bg","--card","--ink","--accent","--accent2","--radius","
 function getVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 function setVar(name,val){ document.documentElement.style.setProperty(name,val); }
 
+
+function setupDevMenuLinks(){
+  const p = location.pathname;
+  // detect if currently inside /minimal/ or /experimental/
+  const inMinimal = /\/minimal(\/|$)/.test(p);
+  const inExperimental = /\/experimental(\/|$)/.test(p);
+  const base = inMinimal ? '../' : (inExperimental ? '../' : './');
+  const links = {
+    stable: inMinimal || inExperimental ? '../' : './',
+    minimal: inMinimal ? './' : (inExperimental ? '../minimal/' : './minimal/'),
+    experimental: inExperimental ? './' : (inMinimal ? '../experimental/' : './experimental/'),
+  };
+  document.querySelectorAll('[data-dev-target]').forEach(a => {
+    const k = a.getAttribute('data-dev-target');
+    if (links[k]) a.setAttribute('href', links[k]);
+    const current = (k==='stable' && !inMinimal && !inExperimental) || (k==='minimal' && inMinimal) || (k==='experimental' && inExperimental);
+    a.style.fontWeight = current ? '700' : '';
+    a.textContent = (k==='stable'?'Stable':k==='minimal'?'Minimal':'Experimental') + (current ? ' (текущая)' : '');
+  });
+  const badge = document.querySelector('[title="Текущая версия сборки"]');
+  if (badge) badge.textContent = inMinimal ? 'minimal' : (inExperimental ? 'experimental' : 'stable');
+}
+document.addEventListener('DOMContentLoaded', setupDevMenuLinks);
 function toggleDevMenu(e){
   e && e.stopPropagation();
   const p = document.getElementById('devMenuPanel');
