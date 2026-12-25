@@ -1,0 +1,25 @@
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs/temp
+*.log
+*.tmp
+
+# Personal/local exports (do NOT commit)
+personal/
+private/
+exports/
+backups/
+*.personal.json
+*-characters.json
+bug-reports.json
+theme.local.json
+
+# Env/secrets (if added later)
+.env
+.env.*
+*.key
+*.pem
