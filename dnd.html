@@ -2200,7 +2200,8 @@ function whyThisClass(cls){
 }
 
 function scoreClassesComfort(){
-  const spotlight = devFlag('spotlightWeight', true) ? (state.scores.spotlight || 0) : 0;
+  if (!devFlag('spotlightWeight', true)) return scoreClasses();
+  const spotlight = (state.scores.spotlight || 0);
   return Object.values(CLASSES).map(cls => {
     let score = 0;
     for (const [trait, weight] of Object.entries(cls.traits)) {
@@ -3528,6 +3529,11 @@ function devFlag(name, def=true){
 }
 function setDevFlag(name, val){
   const f = getDevFlags(); f[name] = !!val; localStorage.setItem('dnd_dev_flags', JSON.stringify(f));
+  // apply immediately
+  try {
+    if (state && state.screen === 'result' && state.result) { recomputeFromAnswers(); state.result = buildResult(); renderResult(); }
+    if (state && state.screen === 'quiz') { recomputeFromAnswers(); renderQuestion(); }
+  } catch(e) {}
 }
 function syncDevFlagsUI(){
   document.querySelectorAll('[data-dev-flag]').forEach(el => {
