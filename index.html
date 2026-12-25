@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru" data-theme="parchment">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ДНД: Кто ты в приключении?</title>
+  <title>iam___ — Кто ты в D&D?</title>
   <style>
     /* ============================================================
        THEME TOKENS — switch themes by changing data-theme on <html>
@@ -109,6 +109,34 @@
       padding: 28px 10px 10px; margin-bottom: 10px; text-align: center;
     }
     .hero p { max-width: 680px; margin: 0 auto 1em; color: var(--muted); font-size: 17px; }
+    .logo-mark {
+      font-family: var(--font-ui);
+      font-size: clamp(42px, 8vw, 84px);
+      font-weight: 800;
+      letter-spacing: .08em;
+      line-height: 1;
+      color: var(--ink);
+      text-transform: none;
+      margin-bottom: 10px;
+      position: relative;
+      display: inline-block;
+      padding: 14px 22px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--card) 72%, transparent);
+      box-shadow: var(--shadow);
+    }
+    .logo-mark .logo-blank {
+      display: inline-block;
+      width: 1.1em;
+      height: 4px;
+      margin-left: .02em;
+      vertical-align: -.04em;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: .75;
+    }
+    .logo-mark::after { content: none; }
     .panel {
       background: var(--card); border: 1px solid var(--line);
       border-radius: var(--radius); box-shadow: var(--shadow);
@@ -390,7 +418,7 @@
     <div class="topbar">
       <div class="brand">
         <div class="brand-mark">&#9876;</div>
-        <div class="brand-name">Кто ты в D&D?</div>
+        <div class="brand-name">Iam</div>
       </div>
       <div class="theme-switch">
         <label for="themeSel">Стиль:</label>
@@ -400,15 +428,17 @@
           <option value="dark">Таверна (тёмный)</option>
         </select>
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="toggleEditor()">🎨 Редактор</button>
+        <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="location.reload()">↻ Обновить</button>
       </div>
     </div>
 
     <!-- ============ HOME ============ -->
     <div id="screen-home">
-      <div class="hero">
-        <p class="badge" style="margin-bottom:14px;">Тест и конструктор персонажа</p>
-        <h1>Найди своего героя в D&D</h1>
-        <p>Не знаешь, кого играть? Пройди шуточный, но честный тест — и получи класс, расу, характер и готовую основу персонажа. Без правил на 300 страниц.</p>
+            <div class="hero">
+        <div class="logo-mark" aria-label="iam">iam<span class="logo-blank" aria-hidden="true"></span></div>
+        <h1>Кто ты в D&amp;D?</h1>
+        <p>Не знаешь, кого играть? Пройди тест - и получи класс, расу, характер и готовую основу персонажа. Быстро и просто.</p>
+        <p class="small muted" style="margin-top:-4px; letter-spacing:.04em;">Тест + конструктор персонажа</p>
       </div>
 
       <div class="mode-cards">
@@ -435,7 +465,7 @@
       <div class="panel" style="margin-top:18px;">
         <div class="hero-picker-head">
           <div>
-            <h2 style="margin-bottom:4px;">Или выбери по любимому герою</h2>
+            <h2 style="margin-bottom:4px;">Или построй персонажа на основе любимого героя</h2>
             <p class="muted" style="margin:0;">Узнаёшь себя в известном персонаже? Нажми — мы подберём класс и основу листа.</p>
           </div>
         </div>
@@ -874,8 +904,38 @@ const ALIGNMENTS = [
 ];
 ﻿const QUESTIONS = [
   // ===== QUICK (1-5) =====
+  { id:100, pack:0, tag:"roleplay",
+    text:"В этом D&D-приключении ты хочешь скорее быть собой… или сыграть персонажа как отдельного героя?",
+    textVariants:[
+      "В этом D&D-приключении ты хочешь скорее быть собой… или сыграть персонажа как отдельного героя?",
+      "Как тебе ближе: играть почти себя или создать отдельного героя с другой историей?",
+      "Ты хочешь прожить приключение как «я в мире D&D» или как полноценный персонаж со своим характером?"
+    ],
+    textCharVariants:[
+      "Для этого приключения ты хочешь отыгрывать себя… или отдельного героя со своей волей и историей?",
+      "Этот персонаж — это скорее ты сам(а) в фэнтези, или полностью отдельная личность?",
+      "Ты строишь героя как отражение себя или как самостоятельного персонажа?"
+    ],
+    options:[
+      {text:"Скорее быть собой — хочу прожить приключение от своего лица.", scores:{charm:1,guard:1}, backstory:"home", playAs:"self"},
+      {text:"50/50: я в основе, но с интересными чертами и ролью.", scores:{lore:1,charm:1}, playAs:"mix"},
+      {text:"Хочу сыграть отдельного персонажа — не меня, а героя со своей историей.", scores:{arcane:1,shadow:1,lore:1}, playAs:"character"},
+      {text:"Хочу примерить на себя совсем другой характер и поведение.", scores:{rage:1,shadow:1,finesse:1}, playAs:"character"},
+      {text:"Пока не знаю — пусть тест поможет определиться.", scores:{lore:1}, playAs:"mix"},
+    ]},
   { id:1, pack:1, tag:"class",
     text:"В таверне внезапно началась драка. Что ты делаешь первым делом?",
+    textVariants:[
+      "В таверне внезапно началась драка. Что ты делаешь первым делом?",
+      "В таверне всё пошло наперекосяк: кружки летят, стулья ломаются. Как ты действуешь?",
+      "Шум, крики, драка в таверне. Твой первый шаг?"
+    ],
+    textChar:"В таверне внезапно началась драка. Что ваш персонаж делает первым делом?",
+    textCharVariants:[
+      "В таверне внезапно началась драка. Что ваш персонаж делает первым делом?",
+      "В таверне вспыхнула потасовка. Как поведёт себя ваш персонаж?",
+      "Кружки летят, люди орут — что первым делом сделает ваш персонаж?"
+    ],
     options:[
       {text:"Хватаю что-то тяжёлое и встаю между друзьями и угрозой.", scores:{martial:2,guard:2,rage:1}, align:{law:1,good:1}},
       {text:"Отхожу в тень и ищу, кто тут главный и где у него кошелёк.", scores:{shadow:2,finesse:2}, align:{law:-1,good:-1}},
@@ -885,6 +945,17 @@ const ALIGNMENTS = [
     ]},
   { id:2, pack:1, tag:"class",
     text:"Какой способ решить проблему тебе ближе?",
+    textVariants:[
+      "Какой способ решить проблему тебе ближе?",
+      "Когда возникает сложная ситуация, как ты обычно действуешь?",
+      "Если перед тобой проблема, какой подход тебе естественнее?"
+    ],
+    textChar:"Какой способ решить проблему ближе вашему персонажу?",
+    textCharVariants:[
+      "Какой способ решить проблему ближе вашему персонажу?",
+      "Когда перед персонажем встаёт сложная задача, как он обычно действует?",
+      "Какой подход ваш персонаж выбирает в первую очередь?"
+    ],
     options:[
       {text:"Прямой. Если есть препятствие — его можно пробить, обойти силой или выдержать.", scores:{martial:2,rage:1,guard:1}},
       {text:"Аккуратный. Найти слабое место, действовать тихо и точно.", scores:{finesse:2,shadow:2}},
@@ -894,6 +965,17 @@ const ALIGNMENTS = [
     ]},
   { id:3, pack:1, tag:"alignment",
     text:"Ты находишь потерянный кошелёк с золотом. Как поступишь?",
+    textVariants:[
+      "Ты находишь потерянный кошелёк с золотом. Как поступишь?",
+      "На дороге лежит чужой кошелёк с монетами. Что ты сделаешь?",
+      "Тебе попался потерянный кошель. Твоё решение?"
+    ],
+    textChar:"Ваш персонаж находит потерянный кошелёк с золотом. Как он поступит?",
+    textCharVariants:[
+      "Ваш персонаж находит потерянный кошелёк с золотом. Как он поступит?",
+      "Персонаж замечает чужой кошелёк на дороге. Что он сделает?",
+      "Потерянный кошель с монетами у ног вашего персонажа. Его выбор?"
+    ],
     options:[
       {text:"Ищу владельца. Правила и совесть важнее лёгкой наживы.", scores:{guard:1,divine:1}, align:{law:2,good:2}},
       {text:"Верну, если похоже, что владелец бедняк. Богатому — урок.", scores:{charm:1,shadow:1}, align:{law:-1,good:1}},
@@ -903,6 +985,7 @@ const ALIGNMENTS = [
     ]},
   { id:4, pack:1, tag:"backstory",
     text:"Что скорее всего привело тебя к приключениям?",
+    textChar:"Что скорее всего привело вашего персонажа к приключениям?",
     options:[
       {text:"Я хочу защищать людей или доказать свою честь.", scores:{guard:2,martial:1,divine:1}, backstory:"oath"},
       {text:"Мне нужны ответы: тайны, знания, запретная магия.", scores:{arcane:2,lore:2}, backstory:"secret"},
@@ -912,6 +995,7 @@ const ALIGNMENTS = [
     ]},
   { id:5, pack:1, tag:"items",
     text:"Перед опасной дорогой ты берёшь одну важную вещь. Что выберешь?",
+    textChar:"Перед опасной дорогой ваш персонаж берёт одну важную вещь. Что он выберет?",
     options:[
       {text:"Надёжное оружие. Проверенное и понятное.", scores:{martial:2,guard:1}, item:"weapon"},
       {text:"Набор отмычек и маленьких полезных инструментов.", scores:{shadow:2,finesse:1}, item:"tools"},
@@ -923,6 +1007,7 @@ const ALIGNMENTS = [
 ﻿  // ===== STANDARD (6-10) =====
   { id:6, pack:2, tag:"role",
     text:"В команде приключенцев тебе естественнее быть...",
+    textChar:"В команде приключенцев вашему персонажу естественнее быть...",
     options:[
       {text:"Тем, кто принимает удар и держит линию.", scores:{guard:3,martial:1}},
       {text:"Тем, кто наносит точный урон и ищет возможности.", scores:{finesse:2,shadow:1,martial:1}},
@@ -932,6 +1017,7 @@ const ALIGNMENTS = [
     ]},
   { id:7, pack:2, tag:"style",
     text:"Какой бой тебе больше по душе?",
+    textChar:"Какой бой больше по душе вашему персонажу?",
     options:[
       {text:"Честный бой лицом к лицу.", scores:{martial:2,guard:1}},
       {text:"Быстрый и подвижный: выстрелил, исчез, появился снова.", scores:{finesse:2,nature:1}},
@@ -941,6 +1027,7 @@ const ALIGNMENTS = [
     ]},
   { id:8, pack:2, tag:"magic",
     text:"Как ты относишься к магии?",
+    textChar:"Как ваш персонаж относится к магии?",
     options:[
       {text:"Обожаю. Хочу понимать, как она работает.", scores:{arcane:3,lore:1}},
       {text:"Магия — это дар/вера, через неё я помогаю.", scores:{divine:3,guard:1}},
@@ -950,6 +1037,7 @@ const ALIGNMENTS = [
     ]},
   { id:9, pack:2, tag:"social",
     text:"Незнакомый город, странные слухи и только один вечер. Твой план?",
+    textChar:"Незнакомый город, странные слухи и только один вечер. Какой план у вашего персонажа?",
     options:[
       {text:"Иду в таверну, слушаю людей и легко завожу разговоры.", scores:{charm:2,social:2}},
       {text:"Обхожу переулки, смотрю кто кем связан, замечаю детали.", scores:{shadow:2,finesse:1,lore:1}},
@@ -959,6 +1047,7 @@ const ALIGNMENTS = [
     ]},
   { id:10, pack:2, tag:"complexity",
     text:"Какой уровень сложности правил тебе комфортнее на старте?",
+    textChar:"Какой уровень сложности правил будет комфортнее для этого персонажа на старте?",
     options:[
       {text:"Простой: меньше кнопок, больше действия.", scores:{martial:1,rage:2,guard:1}},
       {text:"Средний: хочу интересные опции, но без перегруза.", scores:{finesse:1,charm:1,nature:1}},
@@ -970,6 +1059,7 @@ const ALIGNMENTS = [
 ﻿  // ===== DEEP (11-30) =====
   { id:11, pack:3, tag:"race",
     text:"Где тебе спокойнее всего?",
+    textChar:"Где вашему персонажу спокойнее всего?",
     options:[
       {text:"В шумном городе, среди людей и возможностей.", scores:{social:2,charm:1}, race:"human"},
       {text:"В древнем лесу или месте, где природа живая.", scores:{nature:2,arcane:1}, race:"elf"},
@@ -979,6 +1069,7 @@ const ALIGNMENTS = [
     ]},
   { id:12, pack:3, tag:"race",
     text:"Как ты реагируешь на чужую странность?",
+    textChar:"Как ваш персонаж реагирует на чужую странность?",
     options:[
       {text:"Спокойно. Все люди разные, это нормально.", scores:{social:1,charm:1}, race:"human"},
       {text:"С интересом — у странного обычно есть история.", scores:{lore:2,arcane:1}, race:"gnome"},
@@ -988,6 +1079,7 @@ const ALIGNMENTS = [
     ]},
   { id:13, pack:3, tag:"moral",
     text:"Друг совершил ошибку, которая навредила другим. Что ты выберешь?",
+    textChar:"Друг вашего персонажа совершил ошибку, которая навредила другим. Что он выберет?",
     options:[
       {text:"Пусть ответит по справедливости. Так будет правильно.", scores:{guard:1,divine:1}, align:{law:2,good:0}},
       {text:"Помогу исправить последствия, даже если правила придётся обойти.", scores:{charm:1,shadow:1}, align:{law:-1,good:2}},
@@ -997,6 +1089,7 @@ const ALIGNMENTS = [
     ]},
   { id:14, pack:3, tag:"risk",
     text:"Перед вами древняя дверь с рунами. Она явно ловушка. Что ты делаешь?",
+    textChar:"Перед вами древняя дверь с рунами. Она явно ловушка. Что делает ваш персонаж?",
     options:[
       {text:"Встану щитом впереди, пусть команда работает безопасно.", scores:{guard:2,martial:1}},
       {text:"Проверю замки, механизмы и обойду ловушку.", scores:{finesse:2,shadow:1}},
@@ -1006,6 +1099,7 @@ const ALIGNMENTS = [
     ]},
   { id:15, pack:3, tag:"roleplay",
     text:"Что тебе интереснее в игре?",
+    textChar:"Что вашему персонажу (и вам через него) интереснее в игре?",
     options:[
       {text:"Эпичные бои и крутые моменты героизма.", scores:{martial:2,rage:1}},
       {text:"Диалоги, персонажи, странные социальные сцены.", scores:{charm:2,social:2}},
@@ -1015,6 +1109,7 @@ const ALIGNMENTS = [
     ]},
   { id:16, pack:3, tag:"class",
     text:"Какое качество в себе ты считаешь самым сильным?",
+    textChar:"Какое качество вашего персонажа самое сильное?",
     options:[
       {text:"Выносливость. Я не сдаюсь даже в тяжёлой ситуации.", scores:{guard:2,martial:1}},
       {text:"Наблюдательность. Я замечаю то, что другие пропускают.", scores:{finesse:1,shadow:1,lore:1}},
@@ -1024,6 +1119,7 @@ const ALIGNMENTS = [
     ]},
   { id:17, pack:3, tag:"class",
     text:"А слабость? (Честно, это тоже часть героя.)",
+    textChar:"А слабость персонажа? (Честно, это тоже часть героя.)",
     options:[
       {text:"Бываю упрям(а) и иногда лезу напролом.", scores:{martial:1,rage:2}},
       {text:"Не всегда доверяю людям.", scores:{shadow:2,lore:1}},
@@ -1042,6 +1138,7 @@ const ALIGNMENTS = [
     ]},
   { id:19, pack:3, tag:"alignment",
     text:"Тебе дают власть над важным решением. Что для тебя важнее?",
+    textChar:"Вашему персонажу дают власть над важным решением. Что для него важнее?",
     options:[
       {text:"Справедливый порядок.", scores:{guard:1}, align:{law:2,good:0}},
       {text:"Благо конкретных людей.", scores:{divine:1,charm:1}, align:{law:0,good:2}},
@@ -1051,6 +1148,7 @@ const ALIGNMENTS = [
     ]},
   { id:20, pack:3, tag:"items",
     text:"Какой «волшебный предмет» тебе бы реально пригодился в жизни?",
+    textChar:"Какой «волшебный предмет» реально пригодился бы вашему персонажу?",
     options:[
       {text:"Плащ, который делает меня неуязвимым.", scores:{guard:2,martial:1}, item:"cloak"},
       {text:"Сапоги, чтобы быстро исчезать и появляться где нужно.", scores:{finesse:2,shadow:1}, item:"boots"},
@@ -1070,6 +1168,7 @@ const ALIGNMENTS = [
     ]},
   { id:22, pack:3, tag:"social",
     text:"На празднике ты скорее...",
+    textChar:"На празднике ваш персонаж скорее...",
     options:[
       {text:"В центре внимания или за столом с историями.", scores:{charm:3,social:1}},
       {text:"Слежу за обстановкой и замечаю странности.", scores:{shadow:1,lore:2,finesse:1}},
@@ -1133,6 +1232,7 @@ const ALIGNMENTS = [
     ]},
   { id:29, pack:3, tag:"alignment",
     text:"Когда правила мешают сделать доброе дело, как ты поступишь?",
+    textChar:"Когда правила мешают сделать доброе дело, как поступит ваш персонаж?",
     options:[
       {text:"Ищу законный способ. Правила тоже защищают людей.", scores:{guard:1}, align:{law:2,good:1}},
       {text:"Нарушу правило и потом объяснюсь.", scores:{charm:1,rage:1}, align:{law:-2,good:1}},
@@ -1142,6 +1242,7 @@ const ALIGNMENTS = [
     ]},
   { id:30, pack:3, tag:"class",
     text:"Последний вопрос: каким моментом ты хочешь прославиться?",
+    textChar:"Последний вопрос: каким моментом ваш персонаж хочет прославиться?",
     options:[
       {text:"Я закрыл собой союзника и выстоял.", scores:{guard:2,martial:1,divine:1}},
       {text:"Я провернул идеальный план, который никто не заметил.", scores:{shadow:2,finesse:2}},
@@ -1435,6 +1536,8 @@ const state = {
   backstoryTag: null,
   itemTag: null,
   result: null,
+  playAs: "self",
+  variantSeed: Math.random().toString(36).slice(2),
 };
 
 function resetScores(){
@@ -1445,6 +1548,8 @@ function resetScores(){
   Object.keys(RACES).forEach(r => state.raceScores[r] = 0);
   state.backstoryTag = null;
   state.itemTag = null;
+  state.playAs = "self";
+  state.variantSeed = Math.random().toString(36).slice(2);
 }
 
 function showScreen(name){
@@ -1569,10 +1674,17 @@ function pickFigure(index){
 /* ============================================================
    QUIZ
    ============================================================ */
+function buildQuestionIds(n){
+  // pack 0 = setup (always included), packs 1/2/3 = core tiers
+  return QUESTIONS
+    .filter(q => q.pack === 0 || q.pack === 1 || (n>=10 && q.pack===2) || (n>=30 && q.pack===3))
+    .sort((a,b)=> (a.pack===0?-1:a.pack) - (b.pack===0?-1:b.pack) || a.id-b.id)
+    .map(q=>q.id);
+}
 function startQuiz(n){
   resetScores();
   state.packSize = n;
-  state.questionIds = QUESTIONS.filter(q => q.pack === 1 || (n>=10 && q.pack===2) || (n>=30 && q.pack===3)).map(q=>q.id);
+  state.questionIds = buildQuestionIds(n);
   state.current = 0;
   state.answers = {};
   showScreen("quiz");
@@ -1583,7 +1695,7 @@ function continueQuiz(){
   const nextSize = state.packSize < 10 ? 10 : 30;
   const oldIds = new Set(state.questionIds);
   state.packSize = nextSize;
-  state.questionIds = QUESTIONS.filter(q => q.pack === 1 || (nextSize>=10 && q.pack===2) || (nextSize>=30 && q.pack===3)).map(q=>q.id);
+  state.questionIds = buildQuestionIds(nextSize);
   let idx = state.questionIds.findIndex(id => !oldIds.has(id));
   if (idx === -1) idx = state.questionIds.findIndex(id => state.answers[id] === undefined);
   if (idx === -1) idx = state.questionIds.length - 1;
@@ -1593,6 +1705,26 @@ function continueQuiz(){
 }
 
 function currentQuestion(){ return QUESTIONS.find(q => q.id === state.questionIds[state.current]); }
+function pickVariant(arr, qid){
+  if (!arr || !arr.length) return null;
+  const seed = (state.variantSeed || "") + "|" + qid;
+  let h = 0;
+  for (let i=0;i<seed.length;i++) h = ((h<<5)-h) + seed.charCodeAt(i) | 0;
+  return arr[Math.abs(h) % arr.length];
+}
+function questionText(q){
+  if (!q) return "";
+  if (state.playAs === "character") {
+    const v = pickVariant(q.textCharVariants, q.id);
+    return v || q.textChar || q.text;
+  }
+  if (state.playAs === "mix") {
+    const v = pickVariant(q.textMixVariants, q.id);
+    return v || q.textMix || q.text;
+  }
+  const v = pickVariant(q.textVariants, q.id);
+  return v || q.text;
+}
 
 function figureProfile(f){
   const cls = CLASSES[f.classId];
@@ -1670,8 +1802,10 @@ function renderQuestion(){
   const total = state.questionIds.length;
   const num = state.current + 1;
   const pct = Math.round((Object.keys(state.answers).length / total) * 100);
+  const setupCount = state.questionIds.filter(id => (QUESTIONS.find(q=>q.id===id)?.pack===0)).length;
+  const coreTotal = total - setupCount;
   document.getElementById("progressLabel").textContent = `Вопрос ${num} из ${total}`;
-  document.getElementById("progressPack").textContent = state.packSize <= 5 ? "Быстрый тест" : (state.packSize <= 10 ? "Обычный тест" : "Глубокий тест");
+  document.getElementById("progressPack").textContent = (state.packSize <= 5 ? "Быстрый тест" : (state.packSize <= 10 ? "Обычный тест" : "Глубокий тест")) + ` · ${coreTotal} осн. + настройка`;
   document.getElementById("progressBar").style.width = pct + "%";
   const backBtn = document.getElementById("backBtn");
   backBtn.disabled = false;
@@ -1682,7 +1816,7 @@ function renderQuestion(){
   const area = document.getElementById("questionArea");
   area.innerHTML = `
     <div class="small muted" style="margin-bottom:8px;">${tagLabel(q.tag)}</div>
-    <h2 style="margin-bottom:16px;">${q.text}</h2>
+    <h2 style="margin-bottom:16px;">${questionText(q)}</h2>
     <div class="choices">
       ${q.options.map((opt,i) => `
         <button class="choice ${answered===i?'selected':''}" onclick="pickOption(${i})">
@@ -1730,6 +1864,7 @@ function recomputeFromAnswers(){
     if (!q) continue;
     const opt = q.options[ans];
     if (!opt) continue;
+    if (opt.playAs) state.playAs = opt.playAs;
     if (opt.scores) {
       for (const [k,v] of Object.entries(opt.scores)) state.scores[k] = (state.scores[k]||0) + v;
     }
@@ -3229,3 +3364,5 @@ showScreen("home");
 </script>
 </body>
 </html>
+
+
