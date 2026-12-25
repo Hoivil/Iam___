@@ -2185,15 +2185,34 @@ function whyThisClass(cls){
   return reasons.slice(0,2).join(", ") + ".";
 }
 
+function scoreClassesComfort(){
+  const spotlight = state.scores.spotlight || 0;
+  return Object.values(CLASSES).map(cls => {
+    let score = 0;
+    for (const [trait, weight] of Object.entries(cls.traits)) {
+      score += (state.scores[trait] || 0) * weight;
+    }
+    const needs = (cls.traits.spotlight || 0);
+    if (needs >= 2 && spotlight < 0) score += spotlight * 2.5;
+    if (needs === 1 && spotlight < -1) score += spotlight * 1.2;
+    if (needs <= 0 && spotlight < 0) score += Math.abs(spotlight) * 0.6;
+    if (needs <= 0 && spotlight <= -2) score += 1.5;
+    return {cls, score};
+  }).sort((a,b)=>b.score-a.score);
+}
+
 function buildResult(){
   const ranked = scoreClasses();
+  const rankedComfort = scoreClassesComfort();
   const top = ranked[0].cls;
-  const alts = ranked.slice(1,3).map(x=>x.cls);
+  const comfortTop = rankedComfort[0].cls;
+  const alts = ranked.slice(1,4).map(x=>x.cls);
+  const comfortAlts = rankedComfort.slice(1,4).map(x=>x.cls);
   const races = scoreRaces().slice(0,3).map(x=>x.race);
   const align = pickAlignment();
   const backstoryTag = state.backstoryTag || "road";
   const items = starterItems(top, state.itemTag);
-  return { top, alts, races, align, backstoryTag, items, ranked, original: { classId: top.id, raceId: races[0]?.id, align } };
+  return { top, comfortTop, alts, comfortAlts, races, align, backstoryTag, items, ranked, rankedComfort, original: { classId: top.id, raceId: races[0]?.id, align } };
 }
 
 function finishQuiz(){
@@ -2231,9 +2250,24 @@ function renderResult(){
   const why = r.pickedFigure ? `Этот класс ближе всего к образу ${r.pickedFigure.name}: ${cls.desc}` : `Почему это похоже на тебя: ${whyThisClass(cls)}`;
   const spotlight = state.scores.spotlight || 0;
   const wantsSpotlight = ((cls.traits||{}).spotlight || 0) >= 2;
-  const comfortWarn = (wantsSpotlight && spotlight <= 0)
+  const comfortTop = r.comfortTop || r.top;
+  const showDual = comfortTop.id !== cls.id;
+  const dualBlock = showDual ? `
+    <div class="note" style="margin:10px 0 0; border-color:var(--accent2); background:linear-gradient(180deg,var(--bg2),var(--card));">
+      <div style="font-weight:700; margin-bottom:6px;">Два варианта рекомендации</div>
+      <div style="display:grid; gap:8px;">
+        <div><strong>По вайбу / образу:</strong> ${cls.icon} ${cls.name} — ${cls.tagline}</div>
+        <div><strong>Комфортнее играть:</strong> ${comfortTop.icon} ${comfortTop.name} — ${comfortTop.tagline}</div>
+      </div>
+      <div class="small muted" style="margin-top:8px;">Они разные, потому что желаемый образ и реальный комфорт за столом могут не совпадать. Можно выбрать любой.</div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn" onclick="selectClass('${cls.id}')">Оставить ${cls.name}</button>
+        <button class="btn primary" onclick="selectClass('${comfortTop.id}')">Выбрать ${comfortTop.name}</button>
+      </div>
+    </div>` : '';
+  const comfortWarn = (!showDual && wantsSpotlight && spotlight <= 0)
     ? `<div class="note" style="margin:10px 0 0; border-color:var(--accent);"><strong>Про комфорт в игре:</strong> по вайбу класс подходит, но он может требовать инициативы и разговоров. Если хочется спокойнее — посмотри альтернативы (Волшебник / Плут / Следопыт / Жрец).</div>`
-    : (state.playAs === 'self' && spotlight <= 0 && (cls.traits.charm||0) >= 2)
+    : (!showDual && state.playAs === 'self' && spotlight <= 0 && (cls.traits.charm||0) >= 2)
       ? `<div class="note" style="margin:10px 0 0; border-color:var(--accent);"><strong>Про комфорт в игре:</strong> этот класс силён в общении. Если играть “собой” и это некомфортно — можно взять тот же вайб, но более спокойный класс.</div>`
       : "";
   const moreBtn = document.getElementById("moreQuestionsBtn");
@@ -2257,6 +2291,8 @@ function renderResult(){
     </div>
 
     <p>${why}</p>
+    ${dualBlock}
+    ${comfortWarn}
     ${comfortWarn}
 
     <div class="stat-row">
