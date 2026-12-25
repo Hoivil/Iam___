@@ -2,7 +2,8 @@ name: Deploy 5 versions
 
 on:
   push:
-    branches: [main, minimal, exp-1, exp-2, exp-3]
+    branches: [main]
+  workflow_dispatch:
   workflow_dispatch:
 
 permissions:
