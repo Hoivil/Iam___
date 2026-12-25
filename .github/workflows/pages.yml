@@ -1,4 +1,4 @@
-﻿name: Deploy stable + minimal + experimental
+﻿name: Deploy experimental (main page) + stable + minimal
 
 on:
   push:
@@ -18,7 +18,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout stable (main)
+      - name: Checkout experimental (main page)
+        uses: actions/checkout@v4
+        with:
+          ref: experimental
+          path: experimental-src
+
+      - name: Checkout stable
         uses: actions/checkout@v4
         with:
           ref: main
@@ -30,25 +36,21 @@ jobs:
           ref: minimal
           path: minimal-src
 
-      - name: Checkout experimental
-        uses: actions/checkout@v4
-        with:
-          ref: experimental
-          path: experimental-src
-
       - name: Assemble site
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' stable-src/ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' --exclude 'stable' experimental-src/ _site/
+
+          mkdir -p _site/stable
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' --exclude 'stable' stable-src/ _site/stable/
+          if [ ! -f _site/stable/index.html ] && [ -f _site/stable/dnd.html ]; then
+            cp _site/stable/dnd.html _site/stable/index.html
+          fi
+
           mkdir -p _site/minimal
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' minimal-src/ _site/minimal/
-          mkdir -p _site/experimental
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' experimental-src/ _site/experimental/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'minimal' --exclude 'experimental' --exclude 'stable' minimal-src/ _site/minimal/
           if [ ! -f _site/minimal/index.html ] && [ -f _site/minimal/dnd.html ]; then
             cp _site/minimal/dnd.html _site/minimal/index.html
-          fi
-          if [ ! -f _site/experimental/index.html ] && [ -f _site/experimental/dnd.html ]; then
-            cp _site/experimental/dnd.html _site/experimental/index.html
           fi
 
       - name: Upload Pages artifact

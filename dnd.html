@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ru" data-theme="parchment">
+<html lang="ru" data-theme="parchment" data-version="stable">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -438,11 +438,37 @@
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="clearCacheAndReload()" title="Очистит кэш импорта/настроек и перезагрузит страницу">↻ Сбросить кэш и обновить</button>
 <div class="dev-menu" id="devMenu">
           <button class="btn" style="padding:7px 10px; font-size:13px; background:#b91c1c; border-color:#b91c1c; color:#fff;" onclick="toggleDevMenu(event)">Dev ▾</button>
-          <div class="dev-menu-panel" id="devMenuPanel">
+          <div class="dev-menu-panel" id="devMenuPanel" style="min-width:320px;">
             <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Версия / ветка</div>
-            <a data-dev-target="stable" href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Stable</a>
+            <a data-dev-target="experimental" href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Experimental (main)</a>
+            <a data-dev-target="stable" href="./stable/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Stable</a>
             <a data-dev-target="minimal" href="./minimal/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Minimal</a>
-            <a data-dev-target="experimental" href="./experimental/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Experimental</a>
+            <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2);">Эксперименты</div>
+            <div style="padding:10px 12px; border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; color:var(--ink); font-size:13px; margin-bottom:4px;">Рекомендация класса</div>
+              <div class="small muted" style="margin-bottom:8px;">Разные подходы к результату теста.</div>
+              <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; cursor:pointer;">
+                <input type="radio" name="devDualResult" data-dev-choice="dualResult" value="off" onchange="setDevFlag('dualResult', false)" style="margin-top:3px;">
+                <span class="small"><strong>v1</strong> — одна рекомендация (проще)</span>
+              </label>
+              <label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer;">
+                <input type="radio" name="devDualResult" data-dev-choice="dualResult" value="on" onchange="setDevFlag('dualResult', true)" style="margin-top:3px;">
+                <span class="small"><strong>v2</strong> — «вайб + комфорт»</span>
+              </label>
+            </div>
+            <div style="padding:10px 12px; border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; color:var(--ink); font-size:13px; margin-bottom:4px;">Логика подбора</div>
+              <div class="small muted" style="margin-bottom:8px;">Как учитываем ответы и комфорт игрока.</div>
+              <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; cursor:pointer;">
+                <input type="radio" name="devSpotlight" data-dev-choice="spotlightWeight" value="off" onchange="setDevFlag('spotlightWeight', false)" style="margin-top:3px;">
+                <span class="small"><strong>v1</strong> — только вайб</span>
+              </label>
+              <label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer;">
+                <input type="radio" name="devSpotlight" data-dev-choice="spotlightWeight" value="on" onchange="setDevFlag('spotlightWeight', true)" style="margin-top:3px;">
+                <span class="small"><strong>v2</strong> — вайб + комфорт</span>
+              </label>
+            </div>
+            <div style="padding:10px 12px;" class="small muted">Общие правки — в базу; разные подходы — отдельными секциями/ветками.</div>
           </div>
         </div>
       </div>
@@ -3266,24 +3292,56 @@ function getVar(name){ return getComputedStyle(document.documentElement).getProp
 function setVar(name,val){ document.documentElement.style.setProperty(name,val); }
 
 
+function getDevFlags(){
+  try { return JSON.parse(localStorage.getItem('dnd_dev_flags')||'{}'); } catch(e) { return {}; }
+}
+function devFlag(name, def=true){
+  const f = getDevFlags();
+  return (name in f) ? !!f[name] : def;
+}
+function setDevFlag(name, val){
+  const f = getDevFlags(); f[name] = !!val; localStorage.setItem('dnd_dev_flags', JSON.stringify(f));
+  try {
+    if (state && state.screen === 'result' && state.result) { recomputeFromAnswers(); state.result = buildResult(); renderResult(); }
+    if (state && state.screen === 'quiz') { recomputeFromAnswers(); renderQuestion(); }
+  } catch(e) {}
+}
+function syncDevFlagsUI(){
+  document.querySelectorAll('[data-dev-flag]').forEach(el => {
+    const name = el.getAttribute('data-dev-flag');
+    if (name) el.checked = devFlag(name, true);
+  });
+  document.querySelectorAll('[data-dev-choice]').forEach(el => {
+    const name = el.getAttribute('data-dev-choice');
+    const val = devFlag(name, true);
+    el.checked = (el.value === 'on') ? val : !val;
+  });
+}
 function setupDevMenuLinks(){
   const p = location.pathname;
-  const inMinimal = /\/minimal(\/|$)/.test(p);
-  const inExperimental = /\/experimental(\/|$)/.test(p);
+  const byPathMinimal = /\/minimal(\/|$)/.test(p);
+  const byPathStable = /\/stable(\/|$)/.test(p);
+  const metaVersion = (document.documentElement.getAttribute('data-version') || 'experimental').toLowerCase();
+  const inMinimal = byPathMinimal || (!byPathStable && metaVersion === 'minimal');
+  const inStable = byPathStable || (!byPathMinimal && metaVersion === 'stable');
+  const inExperimental = !inMinimal && !inStable;
+  const inSubfolder = byPathMinimal || byPathStable || /\/experimental(\/|$)/.test(p);
   const links = {
-    stable: inMinimal || inExperimental ? '../' : './',
-    minimal: inMinimal ? './' : (inExperimental ? '../minimal/' : './minimal/'),
-    experimental: inExperimental ? './' : (inMinimal ? '../experimental/' : './experimental/'),
+    experimental: inSubfolder ? '../' : './',
+    stable: inStable ? './' : (inSubfolder ? '../stable/' : './stable/'),
+    minimal: inMinimal ? './' : (inSubfolder ? '../minimal/' : './minimal/'),
   };
   document.querySelectorAll('[data-dev-target]').forEach(a => {
     const k = a.getAttribute('data-dev-target');
     if (links[k]) a.setAttribute('href', links[k]);
-    const current = (k==='stable' && !inMinimal && !inExperimental) || (k==='minimal' && inMinimal) || (k==='experimental' && inExperimental);
+    const current = (k==='stable' && inStable) || (k==='minimal' && inMinimal) || (k==='experimental' && inExperimental);
     a.style.fontWeight = current ? '700' : '';
-    a.textContent = (k==='stable'?'Stable':k==='minimal'?'Minimal':'Experimental') + (current ? ' (текущая)' : '');
+    const labels = {stable:'Stable', minimal:'Minimal', experimental:'Experimental (main)'};
+    a.textContent = (labels[k]||k) + (current ? ' (текущая)' : '');
   });
   const badge = document.querySelector('[title="Текущая версия сборки"]');
-  if (badge) badge.textContent = inMinimal ? 'minimal' : (inExperimental ? 'experimental' : 'stable');
+  if (badge) badge.textContent = inMinimal ? 'minimal' : (inStable ? 'stable' : 'experimental');
+  syncDevFlagsUI();
 }
 document.addEventListener('DOMContentLoaded', setupDevMenuLinks);
 
