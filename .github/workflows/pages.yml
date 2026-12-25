@@ -48,22 +48,31 @@ jobs:
           ref: exp-3
           path: exp3-src
 
+      - name: Checkout exp-3-vis-dis
+        uses: actions/checkout@v4
+        with:
+          ref: exp-3-vis-dis
+          path: exp3vis-src
+
       - name: Assemble site
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' exp1-src/ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' exp1-src/ _site/
 
           mkdir -p _site/stable
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' stable-src/ _site/stable/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' stable-src/ _site/stable/
 
           mkdir -p _site/minimal
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' minimal-src/ _site/minimal/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' minimal-src/ _site/minimal/
 
           mkdir -p _site/exp-2
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' exp2-src/ _site/exp-2/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' exp2-src/ _site/exp-2/
 
           mkdir -p _site/exp-3
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'experimental' --exclude 'variants' exp3-src/ _site/exp-3/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' exp3-src/ _site/exp-3/
+
+          mkdir -p _site/exp-3-vis-dis
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' exp3vis-src/ _site/exp-3-vis-dis/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
