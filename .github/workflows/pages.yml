@@ -1,0 +1,60 @@
+name: Deploy feature + minimal
+
+on:
+  push:
+    branches: [feature, minimal, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature (default site)
+        uses: actions/checkout@v4
+        with:
+          ref: feature
+          path: site
+
+      - name: Checkout minimal
+        uses: actions/checkout@v4
+        with:
+          ref: minimal
+          path: minimal-src
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -R site/. _site/
+          rm -rf _site/.git _site/.github
+          mkdir -p _site/minimal
+          cp -R minimal-src/. _site/minimal/
+          rm -rf _site/minimal/.git _site/minimal/.github
+          # Ensure minimal has an entry point
+          if [ ! -f _site/minimal/index.html ] && [ -f _site/minimal/dnd.html ]; then
+            cp _site/minimal/dnd.html _site/minimal/index.html
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
