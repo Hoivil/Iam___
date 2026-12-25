@@ -443,6 +443,12 @@
             <a data-dev-target="experimental" href="./" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Experimental (main)</a>
             <a data-dev-target="stable" href="./stable/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Stable</a>
             <a data-dev-target="minimal" href="./minimal/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">Minimal</a>
+            <div data-dev-experiments="1">
+            <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2);">Варианты для дизайнера</div>
+            <a data-dev-variant="v2-vibe-comfort" href="./variants/v2-vibe-comfort/" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
+              <div style="font-weight:700; font-size:13px;">v2 — Вайб + комфорт</div>
+              <div class="small muted">Текущий эксперимент: 2 рекомендации (по вайбу и по комфорту) + поведенческие вопросы/веса.</div>
+            </a>
             <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2);">Эксперименты (experimental)</div>
             <div style="padding:10px 12px; border-bottom:1px solid var(--line);">
               <div style="font-weight:700; color:var(--ink); font-size:13px; margin-bottom:4px;">Рекомендация класса</div>
@@ -469,6 +475,7 @@
               </label>
             </div>
             <div style="padding:10px 12px;" class="small muted">Общие правки (текст, баги, стили) можно вносить в базу; разные подходы — отдельными секциями/ветками.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -3581,6 +3588,12 @@ function setupDevMenuLinks(){
     a.style.fontWeight = current ? '700' : '';
     const labels = {stable:'Stable', minimal:'Minimal', experimental:'Experimental (main)'};
     a.textContent = (labels[k]||k) + (current ? ' (текущая)' : '');
+  });
+  const byVariant = /\/variants\//.test(p);
+  const root = byVariant ? '../../' : (inSubfolder ? '../' : './');
+  document.querySelectorAll('[data-dev-variant]').forEach(a => {
+    const v = a.getAttribute('data-dev-variant');
+    if (v) a.setAttribute('href', root + 'variants/' + v + '/');
   });
   const badge = document.querySelector('[title="Текущая версия сборки"]');
   if (badge) badge.textContent = inMinimal ? 'minimal' : (inStable ? 'stable' : 'experimental');
