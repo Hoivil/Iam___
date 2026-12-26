@@ -3859,9 +3859,9 @@ showScreen("home");
 </div>
 <script>
 (() => {
-  let enabled = true;
+  let enabled = false;
   let lockedEl = null;
-  document.body.classList.add('vd-on');
+  // debug off by default; toggle with D or the panel button
   const top = document.getElementById('vd-ruler-top');
   const left = document.getElementById('vd-ruler-left');
   const lx = document.getElementById('vd-line-x');
