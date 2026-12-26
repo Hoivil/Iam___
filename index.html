@@ -453,6 +453,7 @@
   #vd-padding { position: fixed; background: rgba(0,200,120,.14); z-index:99987; pointer-events:none; display:none; border:1px dashed rgba(0,200,120,.6); }
   #vd-label { position: fixed; background: #00d2ff; color:#001018; font: 11px/1.2 monospace; padding:2px 6px; border-radius:3px; z-index:99992; pointer-events:none; display:none; white-space:nowrap; }
   #vd-coord { position: fixed; top:28px; left:30px; background: rgba(0,0,0,.75); color:#fff; font: 11px/1.2 monospace; padding:3px 6px; border-radius:4px; z-index:99992; pointer-events:none; }
+  body:not(.vd-on) #vd-panel { display:none !important; }
   #vd-panel { position: fixed; right:10px; bottom:10px; width:min(420px, calc(100vw - 50px)); background: rgba(18,18,22,.94); color:#eee; border:1px solid #555; border-radius:10px; z-index:99993; font:11px/1.4 monospace; padding:8px 10px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
   #vd-panel .row { margin:4px 0; word-break:break-word; }
   #vd-panel .k { color:#9ad; }
@@ -510,7 +511,7 @@
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="toggleEditor()">🎨 Редактор</button>
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="clearCacheAndReload()" title="Очистит кэш импорта/настроек и перезагрузит страницу">↻ Сбросить кэш и обновить</button>
 <div class="dev-menu" id="devMenu">
-          <button class="btn" style="padding:7px 10px; font-size:13px; background:#b91c1c; border-color:#b91c1c; color:#fff;" onclick="toggleDevMenu(event)">Dev &#9662;</button>
+          <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="window.toggleDebugOverlay && window.toggleDebugOverlay()">Debug</button>
           <div class="dev-menu-panel" id="devMenuPanel" style="min-width:320px;">
             <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Версии проекта</div>
             <a data-dev-target="minimal" href="./minimal/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
@@ -4399,6 +4400,7 @@ showScreen("home");
   if (saveHtmlBtn) saveHtmlBtn.addEventListener('click', saveCurrentHTML);
   if (resetEditsBtn) resetEditsBtn.addEventListener('click', ()=>{ location.reload(); });
   panel.toggle.addEventListener('click', ()=> setEnabled(!enabled));
+  window.toggleDebugOverlay = () => setEnabled(!enabled);
   size();
   addBlockNames();
   setTimeout(addBlockNames, 500);
