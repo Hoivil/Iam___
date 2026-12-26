@@ -3406,6 +3406,35 @@ renderFigureSubcats();
 renderFigures();
 renderSavedCharacters();
 showScreen("home");
+
+function getVersionDescription(ver){
+  const m = {
+    minimal: {t:'Minimal', d:'Упрощённая версия: быстрый тест + случайный персонаж + лист.\nФокус: минимум отвлечений.'},
+    stable: {t:'Stable', d:'Проверенная версия. Меняем только когда решение уже обкатано.'},
+    exp1: {t:'Experimental 1 Stable', d:'База экспериментов. Сюда попадают удачные идеи; отсюда растут Exp2/Exp3.'},
+    exp2: {t:'Exp2', d:'Отдельная экспериментальная версия для теста идей (ответвление от Experimental 1 Stable).'},
+    exp3: {t:'Exp3', d:'Отдельная экспериментальная версия для теста идей (ответвление от Experimental 1 Stable).'},
+    exp3vis: {t:'Exp3 Vis Dis', d:'Визуальные/дизайн правки. Debug-версия (ответвление от Experimental 1 Stable).'},
+  };
+  return m[ver] || {t:ver, d:'Описание версии пока не задано.'};
+}
+function toggleVersionHint(ev){ ev && ev.stopPropagation(); const pop=document.getElementById('versionHintPop'); if(pop) pop.classList.toggle('show'); }
+function syncVersionHint(){
+  const p=location.pathname; const meta=(document.documentElement.getAttribute('data-version')||'exp1').toLowerCase();
+  let current=meta;
+  if(/\/minimal(\/|$)/.test(p)) current='minimal';
+  else if(/\/stable(\/|$)/.test(p)) current='stable';
+  else if(/\/exp-2(\/|$)/.test(p)) current='exp2';
+  else if(/\/exp-3-vis-dis(\/|$)/.test(p)) current='exp3vis';
+  else if(/\/exp-3(\/|$)/.test(p)) current='exp3';
+  else if(/\/exp-1(\/|$)/.test(p)) current='exp1';
+  const info=getVersionDescription(current);
+  const t=document.getElementById('versionHintTitle'); const d=document.getElementById('versionHintDesc');
+  if(t) t.textContent=info.t; if(d) d.textContent=info.d;
+}
+document.addEventListener('click',(e)=>{ const pop=document.getElementById('versionHintPop'); if(pop && !e.target.closest('.version-hint')) pop.classList.remove('show'); });
+document.addEventListener('DOMContentLoaded', syncVersionHint);
+
 </script>
 </body>
 </html>
