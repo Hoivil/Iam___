@@ -1,4 +1,4 @@
-﻿name: Deploy 5 versions
+name: Deploy 3 versions
 
 on:
   push:
@@ -18,11 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout exp-1 (main page)
+      - name: Checkout experimental (exp-3, main page)
         uses: actions/checkout@v4
         with:
-          ref: exp-1
-          path: exp1-src
+          ref: exp-3
+          path: exp3-src
 
       - name: Checkout stable
         uses: actions/checkout@v4
@@ -36,48 +36,24 @@ jobs:
           ref: minimal
           path: minimal-src
 
-      - name: Checkout exp-2
-        uses: actions/checkout@v4
-        with:
-          ref: exp-2
-          path: exp2-src
-
-      - name: Checkout exp-3
-        uses: actions/checkout@v4
-        with:
-          ref: exp-3
-          path: exp3-src
-
-      - name: Checkout exp-3-vis-dis
-        uses: actions/checkout@v4
-        with:
-          ref: exp-3-vis-dis
-          path: exp3vis-src
-
-      - name: Assemble site
+      - name: Build site structure
         run: |
-          mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' exp1-src/ _site/
+          mkdir -p dist/stable dist/minimal
 
-          mkdir -p _site/stable
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' stable-src/ _site/stable/
+          cp exp3-src/index.html dist/index.html
+          cp exp3-src/dnd.html dist/dnd.html || true
+          touch dist/.nojekyll
 
-          mkdir -p _site/minimal
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' minimal-src/ _site/minimal/
+          cp stable-src/index.html dist/stable/index.html
+          cp stable-src/dnd.html dist/stable/dnd.html || true
 
-          mkdir -p _site/exp-2
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' exp2-src/ _site/exp-2/
+          cp minimal-src/index.html dist/minimal/index.html
+          cp minimal-src/dnd.html dist/minimal/dnd.html || true
 
-          mkdir -p _site/exp-3
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' exp3-src/ _site/exp-3/
-
-          mkdir -p _site/exp-3-vis-dis
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'stable' --exclude 'minimal' --exclude 'exp-1' --exclude 'exp-2' --exclude 'exp-3' --exclude 'exp-3-vis-dis' --exclude 'experimental' --exclude 'variants' exp3vis-src/ _site/exp-3-vis-dis/
-
-      - name: Upload Pages artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build
