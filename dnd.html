@@ -3577,8 +3577,8 @@ function setupDevMenuLinks(){
   const byMinimal = /\/minimal(\/|$)/.test(p);
   const byStable = /\/stable(\/|$)/.test(p);
   const byExp2 = /\/exp-2(\/|$)/.test(p);
-  const byExp3 = /\/exp-3(\/|$)/.test(p);
   const byExp3Vis = /\/exp-3-vis-dis(\/|$)/.test(p);
+  const byExp3 = /\/exp-3(\/|$)/.test(p);
   const byExp1Folder = /\/exp-1(\/|$)/.test(p);
   const meta = (document.documentElement.getAttribute('data-version') || 'exp1').toLowerCase();
   let current = meta;
@@ -3592,70 +3592,43 @@ function setupDevMenuLinks(){
   else current = 'exp1';
   const inSub = byMinimal || byStable || byExp2 || byExp3 || byExp3Vis || byExp1Folder;
   const root = inSub ? '../' : './';
-  const links = {
-    minimal: root + 'minimal/index.html',
-    stable: root + 'stable/index.html',
-    exp1: root + 'index.html',
-    exp2: root + 'exp-2/index.html',
-    exp3: root + 'exp-3/index.html',
-    exp3vis: root + 'exp-3-vis-dis/index.html',
-  };
+  const links = { minimal: root + 'minimal/index.html', stable: root + 'stable/index.html', exp1: root + 'index.html', exp2: root + 'exp-2/index.html', exp3: root + 'exp-3/index.html', exp3vis: root + 'exp-3-vis-dis/index.html' };
   const labels = { minimal:'Minimal', stable:'Stable', exp1:'Experimental 1 Stable', exp2:'Exp2', exp3:'Exp3', exp3vis:'Exp3 Vis Dis' };
-  document.querySelectorAll('[data-dev-target]').forEach(a => {
-    const k = a.getAttribute('data-dev-target');
-    if (links[k]) a.setAttribute('href', links[k]);
-    const isCurrent = k === current;
-    a.style.background = isCurrent ? 'color-mix(in srgb, var(--accent) 10%, transparent)' : '';
-    const title = a.querySelector('div');
-    if (title) title.textContent = labels[k] + (isCurrent ? ' (текущая)' : '');
-  });
+
+  const panel = document.getElementById('devMenuPanel');
+  if (panel) {
+    if (current === 'exp1') {
+      panel.innerHTML = `
+        <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Hub версий</div>
+        ${[
+          ['minimal','Упрощённая версия: тест + рандом + лист.'],
+          ['stable','Проверенная основная версия.'],
+          ['exp1','База экспериментов (эта страница).'],
+          ['exp2','Отдельная версия для теста идей.'],
+          ['exp3','Отдельная версия для теста идей.'],
+          ['exp3vis','Визуальные/дизайн правки (debug).'],
+        ].map(([k,desc]) => `
+          <a data-dev-target="${k}" href="${links[k]}" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); ${k===current?'background:color-mix(in srgb, var(--accent) 10%, transparent);':''}">
+            <div style="font-weight:700; font-size:13px;">${labels[k]}${k===current?' (текущая)':''}</div>
+            <div class="small muted">${desc}</div>
+          </a>`).join('')}
+      `;
+    } else {
+      panel.innerHTML = `
+        <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Навигация</div>
+        <a data-dev-target="exp1" href="${links.exp1}" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink);">
+          <div style="font-weight:700; font-size:13px;">← Experimental 1 Stable (hub)</div>
+          <div class="small muted">Назад к списку всех версий.</div>
+        </a>
+      `;
+      panel.style.minWidth = '260px';
+    }
+  }
+
   const badge = document.querySelector('[title="Текущая версия сборки"]');
   if (badge) badge.textContent = labels[current] || current;
   syncDevFlagsUI();
 }
-
-function getVersionDescription(ver){
-  const m = {
-    minimal: {t:'Minimal', d:'Упрощённая версия: быстрый тест + случайный персонаж + лист.\nФокус: минимум отвлечений.'},
-    stable: {t:'Stable', d:'Проверенная версия. Меняем только когда решение уже обкатано.'},
-    exp1: {t:'Experimental 1 Stable', d:'База экспериментов. Сюда попадают удачные идеи; отсюда растут Exp2/Exp3.'},
-    exp2: {t:'Exp2', d:'Отдельная экспериментальная версия для теста идей (ответвление от Experimental 1 Stable).'},
-    exp3: {t:'Exp3', d:'Отдельная экспериментальная версия для теста идей (ответвление от Experimental 1 Stable).'},
-    exp3vis: {t:'Exp3 Vis Dis', d:'Визуальные/дизайн правки. Ответвление от Experimental 1 Stable.'},
-  };
-  return m[ver] || {t:ver, d:'Описание версии пока не задано.'};
-}
-function toggleVersionHint(ev){
-  ev && ev.stopPropagation();
-  const pop = document.getElementById('versionHintPop');
-  if (!pop) return;
-  pop.classList.toggle('show');
-}
-function syncVersionHint(){
-  const badge = document.querySelector('[title="Текущая версия сборки"]');
-  const ver = (document.documentElement.getAttribute('data-version') || 'exp1').toLowerCase();
-  // determine current by same logic as menu
-  const p = location.pathname;
-  let current = ver;
-  if (/\/minimal(\/|$)/.test(p)) current='minimal';
-  else if (/\/stable(\/|$)/.test(p)) current='stable';
-  else if (/\/exp-2(\/|$)/.test(p)) current='exp2';
-  else if (/\/exp-3-vis-dis(\/|$)/.test(p)) current='exp3vis';
-  else if (/\/exp-3(\/|$)/.test(p)) current='exp3';
-  else if (/\/exp-1(\/|$)/.test(p)) current='exp1';
-  const info = getVersionDescription(current);
-  const t = document.getElementById('versionHintTitle');
-  const d = document.getElementById('versionHintDesc');
-  if (t) t.textContent = info.t;
-  if (d) d.textContent = info.d;
-}
-document.addEventListener('click', (e)=>{
-  const pop = document.getElementById('versionHintPop');
-  const wrap = e.target.closest('.version-hint');
-  if (pop && !wrap) pop.classList.remove('show');
-});
-document.addEventListener('DOMContentLoaded', syncVersionHint);
-
 document.addEventListener('DOMContentLoaded', setupDevMenuLinks);
 function toggleDevMenu(e){
   e && e.stopPropagation();
