@@ -425,7 +425,46 @@
     .version-hint-pop.show { display:block; }
     .version-hint-pop .t { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
     .version-hint-pop .d { font-size: 12px; color: var(--muted); line-height: 1.45; white-space: pre-line; }
-  </style>
+    #vd-ruler-top, #vd-ruler-left, #vd-corner { display:none !important; width:0 !important; height:0 !important; }
+  #vd-line-x, #vd-line-y { position: fixed; background: rgba(255,80,80,.8); z-index:99989; pointer-events:none; }
+  #vd-line-x { left:0; right:0; height:1px; top:-10px; }
+  #vd-line-y { top:0; bottom:0; width:1px; left:-10px; }
+  #vd-hover { position: fixed; border: 1px solid #00d2ff; background: rgba(0,210,255,.08); z-index:99988; pointer-events:none; display:none; }
+  #vd-margin { position: fixed; background: rgba(255,165,0,.18); z-index:99986; pointer-events:none; display:none; }
+  #vd-padding { position: fixed; background: rgba(0,200,120,.14); z-index:99987; pointer-events:none; display:none; border:1px dashed rgba(0,200,120,.6); }
+  #vd-label { position: fixed; background: #00d2ff; color:#001018; font: 11px/1.2 monospace; padding:2px 6px; border-radius:3px; z-index:99992; pointer-events:none; display:none; white-space:nowrap; }
+  #vd-coord { position: fixed; top:28px; left:30px; background: rgba(0,0,0,.75); color:#fff; font: 11px/1.2 monospace; padding:3px 6px; border-radius:4px; z-index:99992; pointer-events:none; }
+  #vd-panel { position: fixed; right:10px; bottom:10px; width:min(420px, calc(100vw - 50px)); background: rgba(18,18,22,.94); color:#eee; border:1px solid #555; border-radius:10px; z-index:99993; font:11px/1.4 monospace; padding:8px 10px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+  #vd-panel .row { margin:4px 0; word-break:break-word; }
+  #vd-panel .k { color:#9ad; }
+  #vd-panel .v { color:#fff; }
+  #vd-panel button { font:11px monospace; padding:3px 7px; border-radius:6px; border:1px solid #666; background:#2a2a2f; color:#eee; cursor:pointer; margin-right:6px; margin-top:4px; }
+  #vd-panel button:hover { background:#3a3a42; }
+  #vd-menu { position:fixed; z-index:99999; background:#1f1f24; color:#eee; border:1px solid #666; border-radius:8px; min-width:220px; padding:6px; display:none; box-shadow:0 8px 24px rgba(0,0,0,.35); font:12px/1.3 monospace; }
+  #vd-menu button { display:block; width:100%; text-align:left; background:transparent; color:#eee; border:0; padding:7px 8px; border-radius:6px; cursor:pointer; font:inherit; }
+  #vd-menu button:hover { background:#333842; }
+  #vd-edit { position:fixed; right:10px; top:70px; width:min(340px, calc(100vw - 60px)); background:rgba(18,18,22,.96); color:#eee; border:1px solid #666; border-radius:10px; z-index:100000; font:11px/1.4 monospace; padding:10px; display:none; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+  #vd-edit .row { margin:6px 0; display:flex; gap:6px; align-items:center; }
+  #vd-edit label { width:72px; color:#9ad; flex:0 0 auto; }
+  #vd-edit input { flex:1; min-width:0; background:#111; color:#eee; border:1px solid #555; border-radius:6px; padding:5px 6px; font:11px monospace; }
+  #vd-edit .title { font-weight:700; margin-bottom:6px; color:#fff; cursor:move; user-select:none; }
+  #vd-edit .target { color:#9ad; margin-bottom:8px; word-break:break-word; }
+  #vd-edit .actions { display:flex; gap:6px; margin-top:8px; }
+  #vd-edit button { font:11px monospace; padding:5px 8px; border-radius:6px; border:1px solid #666; background:#2a2a2f; color:#eee; cursor:pointer; }
+  .vd-resize-handle { position:fixed; width:12px; height:12px; background:#ff3ea5; border:1px solid #fff; z-index:100002; display:none; pointer-events:auto; touch-action:none; border-radius:2px; }
+  .vd-resize-edge { position:fixed; z-index:100001; display:none; pointer-events:auto; background:transparent; touch-action:none; }
+  body.vd-on { }
+  .vd-name-tag { position:absolute; left:2px; top:2px; background:rgba(255,200,0,.9); color:#111; font:10px/1 monospace; padding:1px 4px; border-radius:3px; z-index:50; pointer-events:none; }
+  body.vd-off #vd-ruler-top, body.vd-off #vd-ruler-left, body.vd-off #vd-corner, body.vd-off #vd-line-x, body.vd-off #vd-line-y, body.vd-off #vd-hover, body.vd-off #vd-margin, body.vd-off #vd-padding, body.vd-off #vd-label, body.vd-off #vd-coord, body.vd-off #vd-panel .live { display:none !important; }
+
+
+
+    .logo-topbar { display:none !important; position:fixed !important; left:24px !important; top:14px !important; z-index:60 !important; font-size:18px !important; line-height:1 !important; padding:8px 10px !important; border:1px solid var(--line) !important; background:var(--card) !important; box-shadow:none !important; margin:0 !important; text-decoration:none !important; transform:none !important; border-radius:10px !important; }
+    body[data-screen="quiz"] .logo-topbar,
+    body[data-screen="result"] .logo-topbar,
+    body[data-screen="sheet"] .logo-topbar { display:inline-block !important; }
+
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -3503,6 +3542,608 @@ renderFigures();
 renderSavedCharacters();
 showScreen("home");
 </script>
+<div id="vd-line-x"></div>
+<div id="vd-line-y"></div>
+<div id="vd-margin"></div>
+<div id="vd-padding"></div>
+<div id="vd-hover"></div>
+<div id="vd-label"></div>
+<div id="vd-coord"></div>
+<div id="vd-menu">
+  <button data-vd-copy="selector">Copy selector</button>
+  <button data-vd-copy="box">Copy box (size/margin/padding)</button>
+  <button data-vd-copy="full">Copy full info</button>
+  <button data-vd-copy="edit">Edit element...</button>
+</div>
+<div id="vd-resize-n" class="vd-resize-edge"></div>
+<div id="vd-resize-s" class="vd-resize-edge"></div>
+<div id="vd-resize-e" class="vd-resize-edge"></div>
+<div id="vd-resize-w" class="vd-resize-edge"></div>
+<div id="vd-resize-nw" class="vd-resize-handle"></div>
+<div id="vd-resize-ne" class="vd-resize-handle"></div>
+<div id="vd-resize-sw" class="vd-resize-handle"></div>
+<div id="vd-resize-se" class="vd-resize-handle"></div>
+<div id="vd-edit">
+  <div class="title">Edit element</div>
+  <div class="target" id="vd-edit-target">-</div>
+  <div class="row"><label>left</label><input id="vd-edit-left" placeholder="e.g. 30px"></div>
+  <div class="row"><label>top</label><input id="vd-edit-top" placeholder="e.g. 34px"></div>
+  <div class="row"><label>width</label><input id="vd-edit-width" placeholder="e.g. 200px"></div>
+  <div class="row"><label>height</label><input id="vd-edit-height" placeholder="e.g. 56px"></div>
+  <div class="row"><label>outline</label><input id="vd-edit-outline" placeholder="e.g. 2px solid red"></div>
+  <div class="row"><label>position</label><input id="vd-edit-position" placeholder="e.g. fixed / absolute / relative"></div>
+  <div class="row"><label>scale contents</label><input id="vd-scale-contents" type="checkbox" checked style="flex:0 0 auto; width:16px; height:16px;"></div>
+  <div class="actions">
+    <button id="vd-edit-apply">Apply</button>
+    <button id="vd-edit-copy">Copy CSS</button>
+    <button id="vd-drag-el">Drag element: OFF</button>
+    <button id="vd-edit-close">Close</button>
+  </div>
+</div>
+<div id="vd-panel">
+  <div class="row"><span class="k">sandbox</span> <span class="v" id="vd-status">ON</span> <span class="k">(click = select+edit, right-click = menu, D = toggle overlay)</span></div>
+  <div class="row live"><span class="k">hover:</span> <span class="v" id="vd-hover-name">-</span></div>
+  <div class="row live"><span class="k">locked:</span> <span class="v" id="vd-locked-name">-</span></div>
+  <div class="row live"><span class="k">path:</span> <span class="v" id="vd-path">-</span></div>
+  <div class="row live"><span class="k">box:</span> <span class="v" id="vd-box">-</span></div>
+  <div class="row"><button id="vd-copy">Copy selector</button><button id="vd-toggle">Toggle (D)</button></div>
+  <div class="row" style="margin-top:8px; gap:6px; flex-wrap:wrap;">
+    <button id="vd-copy-edits">Copy edits for agent</button>
+    <button id="vd-copy-html">Copy full HTML</button>
+    <button id="vd-save-html">Save HTML</button>
+    <button id="vd-reset-edits">Reset edits</button>
+  </div>
+  <div class="row" style="margin-top:4px;"><span class="k">Sandbox:</span> <span class="v" id="vd-export-status">click element to edit, drag/resize, then copy edits</span></div>
+</div>
+<script>
+(() => {
+  let enabled = true;
+  let lockedEl = null;
+  document.body.classList.add('vd-on');
+  const top = document.getElementById('vd-ruler-top');
+  const left = document.getElementById('vd-ruler-left');
+  const lx = document.getElementById('vd-line-x');
+  const ly = document.getElementById('vd-line-y');
+  const hover = document.getElementById('vd-hover');
+  const marginBox = document.getElementById('vd-margin');
+  const paddingBox = document.getElementById('vd-padding');
+  const label = document.getElementById('vd-label');
+  const coord = document.getElementById('vd-coord');
+  const panel = {
+    status: document.getElementById('vd-status'),
+    hover: document.getElementById('vd-hover-name'),
+    locked: document.getElementById('vd-locked-name'),
+    path: document.getElementById('vd-path'),
+    box: document.getElementById('vd-box'),
+    copy: document.getElementById('vd-copy'),
+    toggle: document.getElementById('vd-toggle'),
+  };
+  const ctxT = top ? top.getContext('2d') : null;
+  const ctxL = left ? left.getContext('2d') : null;
+  function size(){
+    if(top){ top.width = window.innerWidth - 24; top.height = 24; }
+    if(left){ left.width = 24; left.height = window.innerHeight - 24; }
+    drawRulers();
+  }
+  function drawRulers(){}
+  function cssPath(el){
+    if(!el || el===document.body) return 'body';
+    const parts=[]; let cur=el;
+    while(cur && cur.nodeType===1 && cur!==document.documentElement){
+      let p=cur.tagName.toLowerCase();
+      if(cur.id){ p += '#'+cur.id; parts.unshift(p); break; }
+      const cls=(cur.className && typeof cur.className==='string') ? cur.className.trim().split(/\s+/).filter(Boolean).slice(0,2) : [];
+      if(cls.length) p += '.'+cls.join('.');
+      parts.unshift(p);
+      cur=cur.parentElement;
+      if(parts.length>5) break;
+    }
+    return parts.join(' > ');
+  }
+  function nameFor(el){
+    if(!el || el===document.body || el===document.documentElement) return 'body';
+    let s = el.tagName.toLowerCase();
+    if (el.id) s += '#' + el.id;
+    const cls = (el.className && typeof el.className==='string') ? el.className.trim().split(/\s+/).slice(0,2).join('.') : '';
+    if (cls) s += '.' + cls;
+    return s;
+  }
+  function isDebug(el){
+    return !el || (el.closest && el.closest('#vd-ruler-top,#vd-ruler-left,#vd-corner,#vd-hover,#vd-label,#vd-coord,#vd-line-x,#vd-line-y,#vd-panel,#vd-margin,#vd-padding,.vd-name-tag,.vd-resize-handle,.vd-resize-edge')) || (el.classList && (el.classList.contains('vd-resize-handle') || el.classList.contains('vd-resize-edge')));
+  }
+  function addBlockNames(){
+    document.querySelectorAll('.vd-name-tag').forEach(n=>n.remove());
+    if (!enabled) return;
+    const blocks = document.querySelectorAll('section,header,footer,main,nav,aside,article,.hero,.topbar,.wrap,.mode-cards,.mode-card,.panel,.card,.sheet,.result,.quiz,.question,.answers,.logo-mark,.brand,.theme-switch');
+    blocks.forEach(el=>{
+      const r = el.getBoundingClientRect();
+      if (r.width < 30 || r.height < 20) return;
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      const tag = document.createElement('div');
+      tag.className = 'vd-name-tag';
+      tag.textContent = nameFor(el);
+      el.appendChild(tag);
+    });
+  }
+  function showBox(el){
+    if(!el || !enabled){ hover.style.display='none'; label.style.display='none'; marginBox.style.display='none'; paddingBox.style.display='none'; hideResizeHandles(); return; }
+    const r = el.getBoundingClientRect();
+    const st = getComputedStyle(el);
+    const mt=parseFloat(st.marginTop)||0, mr=parseFloat(st.marginRight)||0, mb=parseFloat(st.marginBottom)||0, ml=parseFloat(st.marginLeft)||0;
+    const pt=parseFloat(st.paddingTop)||0, pr=parseFloat(st.paddingRight)||0, pb=parseFloat(st.paddingBottom)||0, pl=parseFloat(st.paddingLeft)||0;
+    hover.style.display='block';
+    hover.style.left=r.left+'px'; hover.style.top=r.top+'px'; hover.style.width=r.width+'px'; hover.style.height=r.height+'px';
+    marginBox.style.display='block';
+    marginBox.style.left=(r.left-ml)+'px'; marginBox.style.top=(r.top-mt)+'px'; marginBox.style.width=(r.width+ml+mr)+'px'; marginBox.style.height=(r.height+mt+mb)+'px';
+    paddingBox.style.display='block';
+    paddingBox.style.left=(r.left+ (parseFloat(st.borderLeftWidth)||0))+'px';
+    paddingBox.style.top=(r.top+ (parseFloat(st.borderTopWidth)||0))+'px';
+    paddingBox.style.width=Math.max(0,r.width-(parseFloat(st.borderLeftWidth)||0)-(parseFloat(st.borderRightWidth)||0))+'px';
+    paddingBox.style.height=Math.max(0,r.height-(parseFloat(st.borderTopWidth)||0)-(parseFloat(st.borderBottomWidth)||0))+'px';
+    label.style.display='block';
+    label.textContent = nameFor(el) + `  ${Math.round(r.width)}×${Math.round(r.height)}`;
+    label.style.left = Math.min(window.innerWidth-280, r.left+8) + 'px';
+    label.style.top = Math.max(26, r.top-20) + 'px';
+    panel.hover.textContent = nameFor(el);
+    panel.path.textContent = cssPath(el);
+    panel.box.textContent = `size ${Math.round(r.width)}×${Math.round(r.height)} | m ${mt} ${mr} ${mb} ${ml} | p ${pt} ${pr} ${pb} ${pl}`;
+    if (editEl && editBox.style.display !== 'none') showResizeHandles(editEl);
+  }
+  function clearBox(){ hover.style.display='none'; label.style.display='none'; marginBox.style.display='none'; paddingBox.style.display='none'; }
+  function setEnabled(v){
+    enabled = v;
+    document.body.classList.toggle('vd-off', !enabled);
+    document.body.classList.toggle('vd-on', enabled);
+    panel.status.textContent = enabled ? 'ON' : 'OFF';
+    if(!enabled){
+      clearBox();
+      hideMenu();
+      hideSnaps();
+      hideResizeHandles();
+      document.querySelectorAll('.vd-name-tag').forEach(n=>n.remove());
+      const edit = document.getElementById('vd-edit'); if(edit) edit.style.display='none';
+    } else {
+      addBlockNames();
+      if(lockedEl) showBox(lockedEl);
+    }
+    size();
+  }
+  window.addEventListener('resize', ()=>{ size(); addBlockNames(); if(lockedEl) showBox(lockedEl); });
+  let hoverEl = null;
+  document.addEventListener('mousemove', (e)=>{
+    if(!enabled) return;
+    lx.style.top = e.clientY + 'px';
+    ly.style.left = e.clientX + 'px';
+    coord.textContent = `x:${e.clientX} y:${e.clientY}`;
+    drawRulers(e.clientX, e.clientY);
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || isDebug(el)) { hoverEl=null; clearBox(); panel.hover.textContent='-'; if(!lockedEl){ panel.path.textContent='-'; panel.box.textContent='-'; } return; }
+    const t = el.closest('section,header,footer,main,nav,aside,article,button,a,input,select,textarea,label,h1,h2,h3,p,div,span') || el;
+    hoverEl = t;
+    showBox(t);
+  });
+  document.addEventListener('click', (e)=>{
+    if(!enabled) return;
+    if (e.target.closest('#vd-panel')) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || isDebug(el)) return;
+    const t = el.closest('section,header,footer,main,nav,aside,article,button,a,input,select,textarea,label,h1,h2,h3,p,div,span') || el;
+    if (lockedEl === t) { lockedEl = null; panel.locked.textContent='-'; return; }
+    lockedEl = t;
+    panel.locked.textContent = nameFor(t) + ' (click again or Esc to unlock)';
+  }, true);
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'd' || e.key === 'D') { if (e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return; setEnabled(!enabled); }
+    if (e.key === 'Escape') { lockedEl = null; panel.locked.textContent='-'; clearBox(); }
+  });
+  function fullInfo(el){
+    if(!el) return '';
+    const r = el.getBoundingClientRect();
+    const st = getComputedStyle(el);
+    const mt=parseFloat(st.marginTop)||0, mr=parseFloat(st.marginRight)||0, mb=parseFloat(st.marginBottom)||0, ml=parseFloat(st.marginLeft)||0;
+    const pt=parseFloat(st.paddingTop)||0, pr=parseFloat(st.paddingRight)||0, pb=parseFloat(st.paddingBottom)||0, pl=parseFloat(st.paddingLeft)||0;
+    const cls=(el.className && typeof el.className==='string') ? el.className.trim() : '';
+    const txt=(el.innerText||'').trim().replace(/\s+/g,' ').slice(0,120);
+    return [
+      `name: ${nameFor(el)}`,
+      `path: ${cssPath(el)}`,
+      `rect: x=${Math.round(r.x)} y=${Math.round(r.y)} w=${Math.round(r.width)} h=${Math.round(r.height)}`,
+      `margin: ${mt} ${mr} ${mb} ${ml}`,
+      `padding: ${pt} ${pr} ${pb} ${pl}`,
+      `border: ${st.borderTopWidth} ${st.borderRightWidth} ${st.borderBottomWidth} ${st.borderLeftWidth}`,
+      `font: ${st.fontSize} / ${st.lineHeight} ${st.fontFamily.split(',')[0].replace(/"/g,'')}`,
+      `color: ${st.color}`,
+      `bg: ${st.backgroundColor}`,
+      cls ? `classes: ${cls}` : null,
+      txt ? `text: ${txt}` : null,
+    ].filter(Boolean).join('\n');
+  }
+  async function copyText(txt, okLabel='Copied'){
+    try {
+      await navigator.clipboard.writeText(txt);
+      panel.copy.textContent=okLabel;
+      const st=document.getElementById('vd-export-status'); if(st) st.textContent=okLabel;
+      setTimeout(()=>{ panel.copy.textContent='Copy selector'; },900);
+      return true;
+    } catch(e) {
+      try {
+        const ta=document.createElement('textarea');
+        ta.value=txt; ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        const ok=document.execCommand('copy');
+        ta.remove();
+        if(ok){
+          panel.copy.textContent=okLabel;
+          const st=document.getElementById('vd-export-status'); if(st) st.textContent=okLabel + ' (fallback)';
+          setTimeout(()=>{ panel.copy.textContent='Copy selector'; },900);
+          return true;
+        }
+      } catch(_) {}
+      panel.copy.textContent='Copy failed';
+      const st=document.getElementById('vd-export-status'); if(st) st.textContent='Copy failed (browser blocked clipboard)';
+      setTimeout(()=>{ panel.copy.textContent='Copy selector'; },1200);
+      return false;
+    }
+  }
+  panel.copy.addEventListener('click', async ()=>{
+    const t = lockedEl || hoverEl || null;
+    await copyText(t ? cssPath(t) : (panel.path.textContent || ''));
+  });
+  const menu = document.getElementById('vd-menu');
+  let menuTarget = null;
+  function showMenu(x,y,target){
+    menuTarget = target;
+    menu.style.display='block';
+    menu.style.left = Math.min(window.innerWidth - 240, x) + 'px';
+    menu.style.top = Math.min(window.innerHeight - 160, y) + 'px';
+  }
+  function hideMenu(){ menu.style.display='none'; menuTarget=null; }
+  document.addEventListener('contextmenu', (e)=>{
+    if(!enabled) return;
+    if (e.target.closest('#vd-panel')) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || isDebug(el)) return;
+    e.preventDefault();
+    const t = el.closest('section,header,footer,main,nav,aside,article,button,a,input,select,textarea,label,h1,h2,h3,p,div,span') || el;
+    showMenu(e.clientX, e.clientY, t);
+  });
+  const editBox = document.getElementById('vd-edit');
+  const editTarget = document.getElementById('vd-edit-target');
+  const editFields = {
+    left: document.getElementById('vd-edit-left'),
+    top: document.getElementById('vd-edit-top'),
+    width: document.getElementById('vd-edit-width'),
+    height: document.getElementById('vd-edit-height'),
+    outline: document.getElementById('vd-edit-outline'),
+    position: document.getElementById('vd-edit-position'),
+  };
+  let editEl = null;
+  function openEditor(el){
+    editEl = el;
+    const cs = getComputedStyle(el);
+    editTarget.textContent = cssPath(el);
+    editFields.left.value = el.style.left || cs.left || '';
+    editFields.top.value = el.style.top || cs.top || '';
+    editFields.width.value = el.style.width || Math.round(el.getBoundingClientRect().width) + 'px';
+    editFields.height.value = el.style.height || Math.round(el.getBoundingClientRect().height) + 'px';
+    editFields.outline.value = el.style.outline || '';
+    editFields.position.value = el.style.position || cs.position || '';
+    editBox.style.display = 'block';
+    dragElMode = true;
+    const dragBtn = document.getElementById('vd-drag-el');
+    if (dragBtn) dragBtn.textContent = 'Drag element: ON';
+    showResizeHandles(el);
+  }
+  const resizeHandles = {
+    nw: document.getElementById('vd-resize-nw'),
+    ne: document.getElementById('vd-resize-ne'),
+    sw: document.getElementById('vd-resize-sw'),
+    se: document.getElementById('vd-resize-se'),
+    n: document.getElementById('vd-resize-n'),
+    s: document.getElementById('vd-resize-s'),
+    e: document.getElementById('vd-resize-e'),
+    w: document.getElementById('vd-resize-w'),
+  };
+  function hideResizeHandles(){ Object.values(resizeHandles).forEach(h=>h.style.display='none'); }
+  function showResizeHandles(el){
+    if(!el || !enabled || editBox.style.display==='none'){ hideResizeHandles(); return; }
+    const r = el.getBoundingClientRect();
+    const hs = 12, edge = 8;
+    const pos = {
+      nw:[r.left-hs/2, r.top-hs/2, hs, hs, 'nwse-resize'],
+      ne:[r.right-hs/2, r.top-hs/2, hs, hs, 'nesw-resize'],
+      sw:[r.left-hs/2, r.bottom-hs/2, hs, hs, 'nesw-resize'],
+      se:[r.right-hs/2, r.bottom-hs/2, hs, hs, 'nwse-resize'],
+      n:[r.left, r.top-edge/2, r.width, edge, 'ns-resize'],
+      s:[r.left, r.bottom-edge/2, r.width, edge, 'ns-resize'],
+      e:[r.right-edge/2, r.top, edge, r.height, 'ew-resize'],
+      w:[r.left-edge/2, r.top, edge, r.height, 'ew-resize'],
+    };
+    Object.entries(pos).forEach(([k,[l,t,w,h,c]])=>{
+      const node=resizeHandles[k]; node.style.display='block'; node.style.left=l+'px'; node.style.top=t+'px'; node.style.width=w+'px'; node.style.height=h+'px'; node.style.cursor=c;
+    });
+  }
+  function markEdited(el){ if(el) el.dataset.vdEdited='1'; }
+  function applyEditor(){
+    if(!editEl) return;
+    ['left','top','width','height','outline','position'].forEach(k=>{
+      const v = editFields[k].value.trim();
+      if(v) editEl.style[k] = v;
+    });
+    markEdited(editEl);
+    showBox(editEl);
+    showResizeHandles(editEl);
+  }
+  document.getElementById('vd-edit-apply').addEventListener('click', applyEditor);
+  document.getElementById('vd-edit-close').addEventListener('click', ()=>{ editBox.style.display='none'; hideResizeHandles(); });
+  document.getElementById('vd-edit-copy').addEventListener('click', async ()=>{
+    if(!editEl) return;
+    const css = ['left','top','width','height','outline','position'].map(k=>{ const v=editFields[k].value.trim(); return v ? `${k}: ${v};` : null; }).filter(Boolean).join('\n');
+    await copyText(css || fullInfo(editEl));
+  });
+  // drag popup
+  (() => {
+    const title = editBox.querySelector('.title');
+    let drag=false, ox=0, oy=0;
+    title.addEventListener('mousedown', (e)=>{ drag=true; ox=e.clientX-editBox.offsetLeft; oy=e.clientY-editBox.offsetTop; e.preventDefault(); });
+    document.addEventListener('mousemove', (e)=>{ if(!drag) return; editBox.style.left=(e.clientX-ox)+'px'; editBox.style.top=(e.clientY-oy)+'px'; editBox.style.right='auto'; });
+    document.addEventListener('mouseup', ()=>{ drag=false; });
+  })();
+
+  // snap guides (Illustrator-style alignment guides)
+  function makeGuideLine(vertical){
+    const d=document.createElement('div');
+    d.style.cssText = vertical
+      ? 'position:fixed;top:0;bottom:0;width:1px;background:#ff3ea5;z-index:100001;display:none;pointer-events:none;'
+      : 'position:fixed;left:0;right:0;height:1px;background:#ff3ea5;z-index:100001;display:none;pointer-events:none;';
+    document.body.appendChild(d); return d;
+  }
+  const vGuides=[makeGuideLine(true),makeGuideLine(true),makeGuideLine(true)];
+  const hGuides=[makeGuideLine(false),makeGuideLine(false),makeGuideLine(false)];
+  function hideSnaps(){ [...vGuides,...hGuides].forEach(g=>g.style.display='none'); }
+  function clearGuides(arr){ arr.forEach(g=>g.style.display='none'); }
+  function snapRect(rect, ignoreEl){
+    const threshold = 5;
+    const others = [...document.querySelectorAll('body *')].filter(el=>{
+      if(!el.getBoundingClientRect) return false;
+      if(el===ignoreEl || ignoreEl.contains(el) || el.contains(ignoreEl)) return false;
+      if(el.closest && el.closest('#vd-edit,#vd-panel,#vd-menu,#vd-hover,#vd-label,#vd-margin,#vd-padding,.vd-name-tag')) return false;
+      const r=el.getBoundingClientRect();
+      if(r.width<10 || r.height<10) return false;
+      if(r.width > window.innerWidth*0.98 && r.height > window.innerHeight*0.98) return false;
+      return true;
+    }).slice(0,300);
+
+    const xLines = [
+      {key:'left', v:rect.left},
+      {key:'center', v:rect.left + rect.width/2},
+      {key:'right', v:rect.right},
+    ];
+    const yLines = [
+      {key:'top', v:rect.top},
+      {key:'middle', v:rect.top + rect.height/2},
+      {key:'bottom', v:rect.bottom},
+    ];
+
+    let bestX = {d:threshold+1, delta:0, line:null, matches:[]};
+    let bestY = {d:threshold+1, delta:0, line:null, matches:[]};
+
+    for(const o of others){
+      const r=o.getBoundingClientRect();
+      const ox=[r.left, r.left+r.width/2, r.right];
+      const oy=[r.top, r.top+r.height/2, r.bottom];
+      for(const xl of xLines){
+        for(const xv of ox){
+          const d=Math.abs(xl.v - xv);
+          if(d < bestX.d - 0.001){ bestX={d, delta:xv-xl.v, line:xv, matches:[{r, xv}]}; }
+          else if(Math.abs(d-bestX.d) < 0.001 && bestX.line!==null && Math.abs(xv-bestX.line)<0.001){ bestX.matches.push({r,xv}); }
+        }
+      }
+      for(const yl of yLines){
+        for(const yv of oy){
+          const d=Math.abs(yl.v - yv);
+          if(d < bestY.d - 0.001){ bestY={d, delta:yv-yl.v, line:yv, matches:[{r, yv}]}; }
+          else if(Math.abs(d-bestY.d) < 0.001 && bestY.line!==null && Math.abs(yv-bestY.line)<0.001){ bestY.matches.push({r,yv}); }
+        }
+      }
+    }
+
+    clearGuides(vGuides); clearGuides(hGuides);
+
+    if(bestX.line !== null){
+      // show vertical guide line at aligned x, spanning involved elements
+      const top = Math.min(rect.top + (bestX.delta||0), ...bestX.matches.map(m=>m.r.top));
+      const bottom = Math.max(rect.bottom + (bestX.delta||0), ...bestX.matches.map(m=>m.r.bottom));
+      const g=vGuides[0]; g.style.left=bestX.line+'px'; g.style.top=top+'px'; g.style.bottom='auto'; g.style.height=Math.max(0,bottom-top)+'px'; g.style.display='block';
+    }
+    if(bestY.line !== null){
+      const left = Math.min(rect.left + (bestY.delta||0), ...bestY.matches.map(m=>m.r.left));
+      const right = Math.max(rect.right + (bestY.delta||0), ...bestY.matches.map(m=>m.r.right));
+      const g=hGuides[0]; g.style.top=bestY.line+'px'; g.style.left=left+'px'; g.style.right='auto'; g.style.width=Math.max(0,right-left)+'px'; g.style.display='block';
+    }
+    return {dx: bestX.line!==null ? bestX.delta : 0, dy: bestY.line!==null ? bestY.delta : 0};
+  }
+  let resizing=false;
+  // resize selected element
+  (() => {
+    let dir='', sx=0, sy=0, sr=null, sl=0, st=0, baseFont=16, baseChildren=[];
+    function collectFontBases(el){
+      const nodes = [el, ...el.querySelectorAll('*')];
+      return nodes.map(n=>{
+        const cs=getComputedStyle(n);
+        return {n, fs: parseFloat(cs.fontSize)||16};
+      });
+    }
+    function startResize(e, d){
+      if(!editEl || !enabled) return;
+      e.preventDefault(); e.stopPropagation();
+      try { e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); } catch(_){}
+      resizing=true; dir=d; sx=e.clientX; sy=e.clientY;
+      sr = editEl.getBoundingClientRect();
+      const cs=getComputedStyle(editEl);
+      if(cs.position==='static') editEl.style.position='relative';
+      sl=parseFloat(editEl.style.left)||0; st=parseFloat(editEl.style.top)||0;
+      baseFont = parseFloat(cs.fontSize)||16;
+      baseChildren = collectFontBases(editEl);
+      editEl.dataset.vdBaseW = String(sr.width);
+      editEl.dataset.vdBaseH = String(sr.height);
+    }
+    Object.entries(resizeHandles).forEach(([d,node])=> {
+      node.addEventListener('pointerdown',(e)=>startResize(e,d));
+      node.addEventListener('mousedown',(e)=>startResize(e,d));
+    });
+    function onResizeMove(e){
+      if(!resizing || !editEl || !sr) return;
+      const dx=e.clientX-sx, dy=e.clientY-sy;
+      let left=sl, top=st, width=sr.width, height=sr.height;
+      if(dir.includes('e')) width = Math.max(20, sr.width + dx);
+      if(dir.includes('s')) height = Math.max(20, sr.height + dy);
+      if(dir.includes('w')) { width = Math.max(20, sr.width - dx); left = sl + (sr.width - width); }
+      if(dir.includes('n')) { height = Math.max(20, sr.height - dy); top = st + (sr.height - height); }
+      editEl.style.left = left+'px';
+      editEl.style.top = top+'px';
+      editEl.style.width = width+'px';
+      editEl.style.height = height+'px';
+
+      const scaleContents = document.getElementById('vd-scale-contents');
+      if (scaleContents && scaleContents.checked) {
+        const baseW = parseFloat(editEl.dataset.vdBaseW)||sr.width;
+        const baseH = parseFloat(editEl.dataset.vdBaseH)||sr.height;
+        const ratio = Math.max(0.2, Math.min(8, ((width/baseW) + (height/baseH)) / 2));
+        baseChildren.forEach(({n, fs})=>{ n.style.fontSize = (fs * ratio) + 'px'; });
+      }
+
+      editFields.left.value = editEl.style.left;
+      editFields.top.value = editEl.style.top;
+      editFields.width.value = editEl.style.width;
+      editFields.height.value = editEl.style.height;
+      editFields.position.value = editEl.style.position || '';
+      markEdited(editEl);
+      showBox(editEl); showResizeHandles(editEl);
+    }
+    function endResize(){ resizing=false; hideSnaps(); }
+    document.addEventListener('pointermove', onResizeMove);
+    document.addEventListener('mousemove', onResizeMove);
+    document.addEventListener('pointerup', endResize);
+    document.addEventListener('mouseup', endResize);
+  })();
+
+  // drag selected element
+  let dragElMode = false;
+  const dragBtn = document.getElementById('vd-drag-el');
+  dragBtn.addEventListener('click', ()=>{ dragElMode = !dragElMode; dragBtn.textContent = 'Drag element: ' + (dragElMode ? 'ON' : 'OFF'); });
+  (() => {
+    let dragging=false, moved=false, sx=0, sy=0, sl=0, st=0, startRect=null;
+    function startDragEl(e){
+      if(!dragElMode || !editEl || !enabled) return;
+      if(resizing) return;
+      if(e.target.closest && (e.target.closest('.vd-resize-handle') || e.target.closest('.vd-resize-edge'))) return;
+      if(e.target.closest('#vd-edit') || e.target.closest('#vd-panel') || e.target.closest('#vd-menu') || e.target.closest('.vd-resize-handle') || e.target.closest('.vd-resize-edge')) return;
+      if(e.target !== editEl && !editEl.contains(e.target)) return;
+      const cs = getComputedStyle(editEl);
+      if (cs.position === 'static') editEl.style.position = 'relative';
+      dragging=true; moved=false; sx=e.clientX; sy=e.clientY;
+      sl=parseFloat(editEl.style.left)||0; st=parseFloat(editEl.style.top)||0;
+      startRect = editEl.getBoundingClientRect();
+      e.preventDefault();
+    }
+    function onDragMove(e){
+      if(!dragging || !editEl) return;
+      if (Math.abs(e.clientX-sx) > 2 || Math.abs(e.clientY-sy) > 2) moved = true;
+      let nl = sl + (e.clientX-sx);
+      let nt = st + (e.clientY-sy);
+      const r0 = startRect || editEl.getBoundingClientRect();
+      const test = {left: r0.left + (nl-sl), top: r0.top + (nt-st), right: r0.left + (nl-sl) + r0.width, bottom: r0.top + (nt-st) + r0.height, width: r0.width, height: r0.height};
+      const snap = snapRect(test, editEl);
+      nl += snap.dx; nt += snap.dy;
+      editEl.style.left = nl + 'px';
+      editEl.style.top = nt + 'px';
+      editFields.left.value = editEl.style.left;
+      editFields.top.value = editEl.style.top;
+      editFields.position.value = editEl.style.position || '';
+      markEdited(editEl);
+      showBox(editEl); showResizeHandles(editEl);
+    }
+    function endDrag(){ if(!dragging) return; dragging=false; hideSnaps(); setTimeout(()=>{ moved=false; }, 0); }
+    document.addEventListener('pointerdown', startDragEl);
+    document.addEventListener('mousedown', startDragEl);
+    document.addEventListener('pointermove', onDragMove);
+    document.addEventListener('mousemove', onDragMove);
+    document.addEventListener('pointerup', endDrag);
+    document.addEventListener('mouseup', endDrag);
+    document.addEventListener('click', (e)=>{
+      if(!dragElMode) return;
+      if(e.target.closest('#vd-edit') || e.target.closest('#vd-panel') || e.target.closest('#vd-menu')) return;
+      if(editEl && (e.target === editEl || editEl.contains(e.target))) {
+        e.preventDefault(); e.stopPropagation();
+      }
+    }, true);
+  })();
+  // live apply on Enter
+  Object.values(editFields).forEach(inp => inp.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); applyEditor(); } }));
+  menu.addEventListener('click', async (e)=>{
+    const btn = e.target.closest('button[data-vd-copy]');
+    if(!btn || !menuTarget) return;
+    const kind = btn.getAttribute('data-vd-copy');
+    if(kind==='selector') await copyText(cssPath(menuTarget));
+    if(kind==='box') await copyText(`size/margin/padding for ${nameFor(menuTarget)}\n` + fullInfo(menuTarget).split('\n').filter(l=>/^(name|path|rect|margin|padding|border):/.test(l)).join('\n'));
+    if(kind==='full') await copyText(fullInfo(menuTarget));
+    if(kind==='edit') openEditor(menuTarget);
+    hideMenu();
+  });
+  document.addEventListener('click', (e)=>{ if(!e.target.closest('#vd-menu')) hideMenu(); }, true);
+  document.addEventListener('scroll', hideMenu, true);
+  function collectEditedCSS(){
+    const els = [...document.querySelectorAll('[data-vd-edited="1"]')];
+    if(!els.length) return 'No edited elements (drag/resize/apply something first).';
+    const lines = [];
+    lines.push('VIS-DIS layout edits (apply these to target version):');
+    lines.push('');
+    els.forEach((el,i)=>{
+      const r = el.getBoundingClientRect();
+      const style = el.getAttribute('style') || '';
+      const cs = getComputedStyle(el);
+      lines.push(`${i+1}) ${nameFor(el)}`);
+      lines.push(`selector: ${cssPath(el)}`);
+      lines.push(`rect: ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+      lines.push(`style: ${style}`);
+      lines.push(`computed: font-size=${cs.fontSize}; color=${cs.color}; background=${cs.backgroundColor}; border=${cs.border}; border-radius=${cs.borderRadius}; padding=${cs.padding}; margin=${cs.margin}; position=${cs.position}; left=${cs.left}; top=${cs.top}; width=${cs.width}; height=${cs.height};`);
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+  function exportHTMLString(){
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('#vd-ruler-top,#vd-ruler-left,#vd-corner,#vd-hover,#vd-label,#vd-margin,#vd-padding,#vd-line-x,#vd-line-y,#vd-coord,#vd-panel,#vd-menu,#vd-edit,#vd-copy-status,.vd-resize-handle,.vd-resize-edge,.vd-name-tag').forEach(n=>n.remove());
+    clone.querySelectorAll('[id^="vd-snap-"]').forEach(n=>n.remove());
+    return '<!doctype html>\n' + clone.outerHTML;
+  }
+  async function saveCurrentHTML(){
+    const html = exportHTMLString();
+    const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'vis-dis-layout-export.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+    const st = document.getElementById('vd-export-status'); if(st) st.textContent = 'saved html';
+  }
+  const copyEditsBtn = document.getElementById('vd-copy-edits');
+  const copyHtmlBtn = document.getElementById('vd-copy-html');
+  const saveHtmlBtn = document.getElementById('vd-save-html');
+  const resetEditsBtn = document.getElementById('vd-reset-edits');
+  if (copyEditsBtn) copyEditsBtn.addEventListener('click', async ()=>{ const ok = await copyText(collectEditedCSS(), 'Copied edits'); const st=document.getElementById('vd-export-status'); if(st && ok) st.textContent='copied edits for agent'; });
+  if (copyHtmlBtn) copyHtmlBtn.addEventListener('click', async ()=>{ const ok = await copyText(exportHTMLString(), 'Copied HTML'); const st=document.getElementById('vd-export-status'); if(st && ok) st.textContent='copied full html'; });
+  if (saveHtmlBtn) saveHtmlBtn.addEventListener('click', saveCurrentHTML);
+  if (resetEditsBtn) resetEditsBtn.addEventListener('click', ()=>{ location.reload(); });
+  panel.toggle.addEventListener('click', ()=> setEnabled(!enabled));
+  size();
+  addBlockNames();
+  setTimeout(addBlockNames, 500);
+  setTimeout(addBlockNames, 1500);
+})();
+</script>
+
 </body>
 </html>
 
