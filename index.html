@@ -1686,6 +1686,7 @@ function showScreen(name){
     document.getElementById("screen-"+s).classList.toggle("hidden", s !== name);
   });
   state.screen = name;
+  document.body.setAttribute('data-screen', name);
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
@@ -2887,7 +2888,8 @@ async function copySheet(){
 
 function goHome(){
   state.currentCharId = null;
-  showScreen("home");
+  document.body.setAttribute('data-screen', 'home');
+showScreen("home");
 }
 
 /* ============================================================
