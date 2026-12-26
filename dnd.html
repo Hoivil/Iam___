@@ -440,17 +440,17 @@
     .version-hint-pop .t { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
     .version-hint-pop .d { font-size: 12px; color: var(--muted); line-height: 1.45; white-space: pre-line; }
   
-    .logo-topbar { display:none !important; font-size:20px !important; line-height:1 !important; padding:0 !important; border:0 !important; background:transparent !important; box-shadow:none !important; margin:0 !important; text-decoration:none !important; transform:none !important; flex:0 0 auto; }
+    .logo-topbar { display:none !important; position:fixed !important; left:24px !important; top:14px !important; z-index:60 !important; font-size:18px !important; line-height:1 !important; padding:8px 10px !important; border:1px solid var(--line) !important; background:var(--card) !important; box-shadow:none !important; margin:0 !important; text-decoration:none !important; transform:none !important; border-radius:10px !important; }
     body[data-screen="quiz"] .logo-topbar,
     body[data-screen="result"] .logo-topbar,
-    body[data-screen="sheet"] .logo-topbar { display:inline-flex !important; align-items:center; }
+    body[data-screen="sheet"] .logo-topbar { display:inline-block !important; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
       <div class="brand">
-        <a class="logo-mark logo-home logo-topbar" id="topbarLogo" href="./index.html" aria-label="На главную (hub)" title="На главную (hub)">iam<span class="logo-blank" aria-hidden="true"></span></a>
+        <a class="logo-mark logo-home logo-topbar" id="topbarLogo" href="./index.html" aria-label="На главную" title="На главную" onclick="goHome(); return false;">iam<span class="logo-blank" aria-hidden="true"></span></a>
         <span class="badge" title="Текущая версия сборки">stable</span>
         <span class="version-hint">
           <button class="version-hint-btn" onclick="toggleVersionHint(event)" aria-label="Описание версии" title="Описание версии">?</button>
@@ -1719,6 +1719,7 @@ function normalizeText(s){
 
 function renderFigureCats(){
   const wrap = document.getElementById("figureCats");
+  if (!wrap) return;
   wrap.innerHTML = FIGURE_CATS.map(c => `
     <button class="btn ${c.id===figureCat ? 'primary' : ''}" style="padding:8px 12px; font-size:13px;" onclick="setFigureCat('${c.id}')">${c.label}</button>
   `).join("");
@@ -1753,7 +1754,7 @@ function setFigureSubcat(sub){
 }
 
 function onFigureSearch(){
-  figureQuery = document.getElementById("figureSearch").value || "";
+  figureQuery = document.getElementById("figureSearch")?.value || "";
   renderFigures();
 }
 
@@ -1768,6 +1769,7 @@ function figureMatches(f){
 
 function renderFigures(){
   const grid = document.getElementById("figureGrid");
+  if (!grid) return;
   const list = FIGURES.filter(figureMatches);
   const count = document.getElementById("figureCount");
   if (count) count.textContent = `Показано: ${list.length} из ${FIGURES.length}`;
