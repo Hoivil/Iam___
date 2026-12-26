@@ -18,37 +18,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout experimental (exp-3, main page)
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
-          ref: exp-3
-          path: exp3-src
-
-      - name: Checkout stable
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          path: stable-src
-
-      - name: Checkout minimal
-        uses: actions/checkout@v4
-        with:
-          ref: minimal
-          path: minimal-src
+          fetch-depth: 0
 
       - name: Build site structure
         run: |
           mkdir -p dist/stable dist/minimal
+          git fetch origin main minimal exp-3
 
-          cp exp3-src/index.html dist/index.html
-          cp exp3-src/dnd.html dist/dnd.html || true
+          git show origin/exp-3:index.html > dist/index.html
+          git show origin/exp-3:dnd.html > dist/dnd.html || true
           touch dist/.nojekyll
 
-          cp stable-src/index.html dist/stable/index.html
-          cp stable-src/dnd.html dist/stable/dnd.html || true
+          git show origin/main:index.html > dist/stable/index.html
+          git show origin/main:dnd.html > dist/stable/dnd.html || true
 
-          cp minimal-src/index.html dist/minimal/index.html
-          cp minimal-src/dnd.html dist/minimal/dnd.html || true
+          git show origin/minimal:index.html > dist/minimal/index.html
+          git show origin/minimal:dnd.html > dist/minimal/dnd.html || true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
