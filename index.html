@@ -111,7 +111,14 @@
     }
     .hero h1 { margin: 0 0 0.12em; }
     .hero p { max-width: 680px; margin: 0.25em auto 0.45em; color: var(--muted); font-size: 17px; }
-    .logo-mark {
+    .hero.hero-compact { display:flex; align-items:center; gap:18px; text-align:left; padding: 6px 10px 8px; }
+    .hero.hero-compact .hero-text { flex:1; min-width:0; }
+    .hero.hero-compact h1 { margin: 0 0 4px; }
+    .hero.hero-compact p { margin: 0; max-width: 720px; font-size: 15px; }
+    .logo-home { text-decoration:none; cursor:pointer; flex:0 0 auto; }
+    .logo-home:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    @media (max-width: 700px) { .hero.hero-compact { flex-direction:column; align-items:flex-start; } }
+        .logo-mark {
       font-family: var(--font-ui);
       font-size: clamp(42px, 8vw, 84px);
       font-weight: 800;
@@ -124,11 +131,11 @@
       position: relative;
       display: inline-block;
       padding: 14px 22px 16px;
-      transform: translateY(-18px);
+      transform: translateY(0px);
       border: 1px solid var(--line);
       border-radius: 16px;
-      background: color-mix(in srgb, var(--card) 72%, transparent);
-      box-shadow: var(--shadow);
+      background: color-mix(in srgb, var(--card) 70%, transparent);
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 8%, transparent);
     }
     .logo-mark .logo-blank {
       display: inline-block;
@@ -491,10 +498,12 @@
 
     <!-- ============ HOME ============ -->
     <div id="screen-home">
-            <div class="hero">
-        <div class="logo-mark" aria-label="iam">iam<span class="logo-blank" aria-hidden="true"></span></div>
-        <h1>Кто ты в D&amp;D?</h1>
-        <p>Не знаешь с чего начать, на что кидать и где проверяться?<br>Пройди тест и получи готового персонажа, а так же подсказки и советы для твоей первой DnD сессии.</p>
+            <div class="hero hero-compact">
+        <a class="logo-mark logo-home" href="./index.html" aria-label="На главную (hub)" title="На главную (hub)">iam<span class="logo-blank" aria-hidden="true"></span></a>
+        <div class="hero-text">
+          <h1>Кто ты в D&amp;D?</h1>
+          <p>Не знаешь с чего начать, на что кидать и где проверяться?<br>Пройди тест и получи готового персонажа, а так же подсказки и советы для твоей первой DnD сессии.</p>
+        </div>
       </div>
 
       <div class="mode-cards">
