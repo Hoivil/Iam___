@@ -26,10 +26,10 @@ jobs:
       - name: Build site structure
         run: |
           mkdir -p dist/stable dist/minimal
-          git fetch origin main minimal exp-3
+          git fetch origin main minimal exp
 
-          git show origin/exp-3:index.html > dist/index.html
-          git show origin/exp-3:dnd.html > dist/dnd.html || true
+          git show origin/exp:index.html > dist/index.html
+          git show origin/exp:dnd.html > dist/dnd.html || true
           touch dist/.nojekyll
 
           git show origin/main:index.html > dist/stable/index.html
