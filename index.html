@@ -849,7 +849,8 @@ const CLASSES = {
   monk: {id:"monk", name:"Монах", icon:"🥋", tagline:"Дисциплина тела, скорость и внутренний фокус.", desc:"Ты превращаешь движение и волю в оружие. Монах — про контроль, мобильность и мастерство.", play:"Тактический и мобильный стиль. Хорош для тех, кто любит ловкость и атмосферу дисциплины.", difficulty:"Средне", prime:["Ловкость","Мудрость"], stats:{str:10,dex:16,con:13,int:10,wis:15,cha:8}, gear:"Боевой посох или короткие клинки, дротики, набор путешественника, простая одежда.", tips:"Ты не танк. Двигайся, бей точно, отходи, контролируй темп.", compat:["Плут","Следопыт","Жрец"], traits:{finesse:3,martial:2,lore:1,nature:1,spotlight:-1}},
   druid: {id:"druid", name:"Друид", icon:"🌿", tagline:"Природа, превращения и древняя магия.", desc:"Ты слушаешь мир живого и черпаешь силу из природы. Друид может быть целителем, контроллером или диким зверем.", play:"Гибкий, но требует вкуса к магии и образам природы.", difficulty:"Сложнее", prime:["Мудрость","Телосложение"], stats:{str:8,dex:12,con:14,int:10,wis:16,cha:10}, gear:"Посох-дубинка, кожаная броня, фокус друида, травник, походный набор.", tips:"Реши, что тебе ближе: поддержка, контроль, дикая форма. Не пытайся играть «всё сразу».", compat:["Следопыт","Жрец","Варвар"], traits:{nature:3,divine:1,arcane:1,lore:1,guard:1}},
   sorcerer: {id:"sorcerer", name:"Чародей", icon:"✨", tagline:"Магия, которая идёт изнутри.", desc:"Твоя сила не из книг — она в крови, эмоциях или странной судьбе. Чародей яркий, инстинктивный и мощный.", play:"Магия через характер. Хорош для тех, кто хочет силу и личную драму.", difficulty:"Средне", prime:["Харизма","Телосложение"], stats:{str:8,dex:13,con:14,int:10,wis:10,cha:16}, gear:"Фокус, лёгкое оружие, компонентная сумка, плащ, дорожный набор.", tips:"Думай образами: огонь, шторм, иллюзия, воля. Твоя магия — часть тебя.", compat:["Паладин","Бард","Колдун"], traits:{arcane:3,charm:2,spotlight:2,rage:1}},
-  warlock: {id:"warlock", name:"Колдун", icon:"👁️", tagline:"Сделка, тайна и опасная сила.", desc:"Ты получил силу через пакт с могущественной сущностью. Колдун — про цену, стиль и странные ответы.", play:"Атмосферный и сильный концепт. Хорош для игроков, которые любят тайны и моральные сделки.", difficulty:"Средне", prime:["Харизма","Телосложение"], stats:{str:8,dex:12,con:14,int:10,wis:10,cha:16}, gear:"Лёгкая броня, фокус, кинжал, книга тайн, плащ с капюшоном.", tips:"Реши отношения с покровителем: страх, уважение, бунт, сделка. Это двигатель персонажа.", compat:["Бард","Паладин","Плут"], traits:{arcane:2,shadow:2,charm:2,lore:1,spotlight:1}}
+  warlock: {id:"warlock", name:"Колдун", icon:"👁️", tagline:"Сделка, тайна и опасная сила.", desc:"Ты получил силу через пакт с могущественной сущностью. Колдун — про цену, стиль и странные ответы.", play:"Атмосферный и сильный концепт. Хорош для игроков, которые любят тайны и моральные сделки.", difficulty:"Средне", prime:["Харизма","Телосложение"], stats:{str:8,dex:12,con:14,int:10,wis:10,cha:16}, gear:"Лёгкая броня, фокус, кинжал, книга тайн, плащ с капюшоном.", tips:"Реши отношения с покровителем: страх, уважение, бунт, сделка. Это двигатель персонажа.", compat:["Бард","Паладин","Плут"], traits:{arcane:2,shadow:2,charm:2,lore:1,spotlight:1}},
+  artificer: {id:"artificer", name:"Изобретатель", icon:"⚙️", tagline:"Ум, инструменты и магия, собранная своими руками.", desc:"Ты решаешь проблемы через изобретательность: зелья, устройства, зачарённые предметы и точный расчёт. Изобретатель — это интеллект, превращённый в действие.", play:"Техничный и гибкий класс. Подходит тем, кто любит подготовку, инструменты и нестандартные решения.", difficulty:"Средне", prime:["Интеллект","Телосложение"], stats:{str:8,dex:13,con:14,int:16,wis:12,cha:10}, gear:"Лёгкий арбалет, инструмент ремесленника, кожаная броня, набор изобретателя, припасы.", tips:"Думай как мастер: что можно усилить, починить или собрать до боя. Твоя сила — подготовка и полезные предметы.", compat:["Воин","Плут","Волшебник"], traits:{lore:3,arcane:2,finesse:1,guard:1}},
 };
 
 
@@ -1784,9 +1785,9 @@ function renderFigures(){
 function pickRandomFigure(){
   if (!FIGURES.length) return;
   const idx = Math.floor(Math.random() * FIGURES.length);
-  pickFigure(idx);
+  pickFigure(idx, {random:true});
 }
-function pickFigure(index){
+function pickFigure(index, opts = {}){
   const f = FIGURES[index];
   resetScores();
   const cls = CLASSES[f.classId];
@@ -1798,8 +1799,26 @@ function pickFigure(index){
   const al = ALIGNMENTS.find(a=>a.name===f.align) || ALIGNMENTS[4];
   state.align.law = al.law; state.align.good = al.good;
   state.packSize = 0;
-  state.result = buildResult();
-  state.result.pickedFigure = f;
+  const scored = buildResult();
+  // Prototype mode: keep the figure's core identity primary; scoring becomes alternatives.
+  const figCls = CLASSES[f.classId] || scored.top;
+  const figRace = RACES[f.raceId] || scored.races[0];
+  const figAlign = f.align || scored.align;
+  const altClasses = [figCls, ...scored.ranked.map(x=>x.cls)].filter((c,i,arr)=>c && arr.findIndex(x=>x.id===c.id)===i);
+  const altRaces = [figRace, ...scored.races].filter((r,i,arr)=>r && arr.findIndex(x=>x.id===r.id)===i);
+  state.result = {
+    ...scored,
+    top: figCls,
+    races: altRaces.slice(0,4),
+    align: figAlign,
+    backstoryTag: f.backstory || scored.backstoryTag,
+    items: starterItems(figCls, state.itemTag),
+    alts: altClasses.filter(c=>c.id !== figCls.id).slice(0,3),
+    pickedFigure: f,
+    prototypeLock: true,
+    randomPick: !!opts.random,
+    original: { classId: figCls.id, raceId: figRace.id, align: figAlign }
+  };
   renderResult();
   showScreen("result");
 }
@@ -2149,26 +2168,35 @@ function renderResult(){
   const figureNote = r.pickedFigure ? (() => {
     const f = r.pickedFigure;
     const img = f.img
-      ? `<img src="${f.img}" alt="${escapeHtml(f.name)}" loading="lazy" style="width:96px;height:128px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--bg2);flex:0 0 auto;" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"><div style="display:none;width:96px;height:128px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);place-items:center;font-size:42px;flex:0 0 auto;">${f.icon||'🎭'}</div>`
-      : `<div style="width:96px;height:128px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;font-size:42px;flex:0 0 auto;">${f.icon||'🎭'}</div>`;
+      ? `<img src="${f.img}" alt="${escapeHtml(f.name)}" loading="lazy" style="width:140px;height:186px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--bg2);flex:0 0 auto;" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"><div style="display:none;width:140px;height:186px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);place-items:center;font-size:52px;flex:0 0 auto;">${f.icon||'🎭'}</div>`
+      : `<div style="width:140px;height:186px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;font-size:52px;flex:0 0 auto;">${f.icon||'🎭'}</div>`;
     return `
-    <div class="panel" style="margin-bottom:16px; padding:18px; background:linear-gradient(180deg, var(--bg2), var(--card));">
-      <div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
-        ${img}
-        <div style="flex:1; min-width:220px;">
-          <div class="small muted" style="margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">Выбран прототип</div>
-          <h3 style="margin:0 0 4px; font-size:28px;">${f.icon||''} ${escapeHtml(f.name)}</h3>
-          <div class="muted" style="margin-bottom:10px;">${escapeHtml(f.src||'')}${f.subcat ? ` · ${escapeHtml(f.subcat)}` : ''}</div>
-          <p style="margin:0 0 10px;">Мы взяли этот образ за основу и подбираем для него ближайший вариант персонажа D&D. Ниже — рекомендованный класс и настройки; можно переключить на альтернативу, если он ближе тебе по духу.</p>
-          <div class="tags">
-            <span class="tag">Прототип выбран</span>
-            <span class="tag">Можно поменять класс ниже</span>
+    <div style="display:flex; gap:12px; margin-bottom:16px; align-items:stretch; flex-wrap:wrap;">
+      <div class="panel" style="flex:1; min-width:280px; padding:18px; background:linear-gradient(180deg, var(--bg2), var(--card));">
+        <div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
+          ${img}
+          <div style="flex:1; min-width:220px;">
+            <div class="small muted" style="margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">Образ / прототип</div>
+            <h3 style="margin:0 0 4px; font-size:28px;">${f.icon||''} ${escapeHtml(f.name)}</h3>
+            <div class="muted" style="margin-bottom:10px;">${escapeHtml(f.src||'')}${f.subcat ? ` · ${escapeHtml(f.subcat)}` : ''}</div>
+            <p style="margin:0 0 10px;">Ядро образа взято из прототипа: класс, раса и мировоззрение закреплены как основа. Ниже — игровая сборка и альтернативы, если хочешь другой вариант за столом.</p>
+            <div class="tags">
+              <span class="tag">Ядро образа</span>
+              <span class="tag">Игровая сборка ниже</span>
+            </div>
           </div>
         </div>
       </div>
+      ${r.randomPick ? `
+      <div style="align-self:stretch; flex:0 0 224px; width:224px; display:flex;">
+        <button class="panel" onclick="pickRandomFigure()" title="Ещё случайный" style="width:224px; height:100%; min-height:224px; margin:0; padding:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, var(--bg2), var(--card)); color:inherit; font:inherit; text-align:center; box-sizing:border-box;">
+          <span style="font-size:40px; line-height:1;">🎲</span>
+          <span style="font-weight:700; line-height:1.25;">Ещё<br>случайный</span>
+        </button>
+      </div>` : ``}
     </div>`;
   })() : "";
-  const why = r.pickedFigure ? `Этот класс ближе всего к образу ${r.pickedFigure.name}: ${cls.desc}` : `Почему это похоже на тебя: ${whyThisClass(cls)}`;
+  const why = r.pickedFigure ? `Ядро образа: ${r.pickedFigure.name}. Игровая сборка строится вокруг класса «${cls.name}» — ${cls.desc}` : `Почему это похоже на тебя: ${whyThisClass(cls)}`;
   const spotlight = state.scores.spotlight || 0;
   const wantsSpotlight = ((cls.traits||{}).spotlight || 0) >= 2;
   const comfortTop = r.comfortTop || r.top;
@@ -2191,6 +2219,8 @@ function renderResult(){
     : (!showDual && state.playAs === 'self' && spotlight <= 0 && (cls.traits.charm||0) >= 2)
       ? `<div class="note" style="margin:10px 0 0; border-color:var(--accent);"><strong>Про комфорт в игре:</strong> этот класс силён в общении. Если играть “собой” и это некомфортно — можно взять тот же дух, но более спокойный класс.</div>`
       : "";
+  const rerollBtn = document.getElementById("rerollBtn");
+  if (rerollBtn) rerollBtn.style.display = r.randomPick ? "" : "none";
   const moreBtn = document.getElementById("moreQuestionsBtn");
   const hasMore = state.questionIds.length < QUESTIONS.length;
   if (!hasMore || state.packSize >= 50 || state.packSize === 0) { moreBtn.classList.add("hidden"); }
@@ -2201,7 +2231,7 @@ function renderResult(){
     <div class="result-head">
       <div class="result-icon">${cls.icon}</div>
       <div class="result-title">
-        <div class="small muted" style="margin-bottom:4px;">Твой класс</div>
+        <div class="small muted" style="margin-bottom:4px;">${r.pickedFigure ? 'Класс (ядро образа)' : 'Твой класс'}</div>
         <h2>${cls.name}</h2>
         <p style="margin:0; color:var(--muted);">${cls.tagline}</p>
       </div>
@@ -2223,14 +2253,14 @@ function renderResult(){
         <div class="small muted" style="margin-top:4px;">${alignmentBlurb(r.align)}</div>
       </button>
       <button class="stat-box" style="cursor:pointer; text-align:left; font:inherit; color:inherit;" onclick="toggleResultPicker('race')" title="Нажми, чтобы выбрать">
-        <span class="label">Рекомендованная раса (нажми, чтобы выбрать)</span>
+        <span class="label">${r.pickedFigure ? 'Раса (ядро образа, можно выбрать)' : 'Рекомендованная раса (нажми, чтобы выбрать)'}</span>
         <div class="value">${r.races[0].icon} ${r.races[0].name}</div>
         <div class="small muted" style="margin-top:4px;">${r.races[0].bonus}</div>
       </button>
       <div class="stat-box">
-        <span class="label">Главные характеристики</span>
+        <span class="label">Главные характеристики (игровая сборка)</span>
         <div class="value">${cls.prime.join(", ")}</div>
-        <div class="small muted" style="margin-top:4px;">Ставь сюда самые высокие значения.</div>
+        <div class="small muted" style="margin-top:4px;">Совет для механики: ставь сюда самые высокие значения.</div>
       </div>
     </div>
     ${renderResultPicker(r)}
@@ -2243,7 +2273,7 @@ function renderResult(){
 
     <div class="grid-2">
       <div>
-        <div class="section-title">Близкие альтернативы</div>
+        <div class="section-title">${r.pickedFigure ? 'Альтернативы по сборке / стилю игры' : 'Близкие альтернативы'}</div>
         <p class="small muted" style="margin-bottom:8px;">Нажми, чтобы сделать этот класс основным.</p>
         <div class="alt-list">
           ${r.alts.map(a => `
@@ -2579,6 +2609,7 @@ function classAbilityPriority(id){
     bard:["cha","dex","con","wis","int","str"],
     barbarian:["str","con","dex","wis","cha","int"],
     paladin:["str","cha","con","wis","dex","int"],
+    artificer:["int","con","dex","wis","cha","str"],
   };
   return map[id] || ["str","dex","con","int","wis","cha"];
 }
@@ -2604,7 +2635,7 @@ function roll4d6DropLowest(){
 function estimateHp(){
   const cls = CLASSES[document.getElementById("fClass").value] || state.result?.top;
   const level = Math.max(1, Math.min(20, Number(document.getElementById("fLevel")?.value || 1)));
-  const hitDie = {fighter:10, rogue:8, wizard:6, cleric:8, ranger:10, bard:8, barbarian:12, paladin:10}[cls?.id] || 8;
+  const hitDie = {fighter:10, rogue:8, wizard:6, cleric:8, ranger:10, bard:8, barbarian:12, paladin:10, monk:8, druid:8, sorcerer:6, warlock:8, artificer:8}[cls?.id] || 8;
   const conMod = mod(sheetStats.con ?? 10);
   const avg = Math.floor(hitDie/2)+1; // 5e average rounded up
   let hp = hitDie + conMod;
@@ -2617,28 +2648,29 @@ function estimateHp(){
    ======================= */
 const SPELLS = [
   // Cantrips
-  {name:"Свет", lvl:0, classes:["cleric","wizard","bard"], ritual:false},
+  {name:"Свет", lvl:0, classes:["cleric","wizard","bard","artificer"], ritual:false},
   {name:"Священное пламя", lvl:0, classes:["cleric"], ritual:false},
   {name:"Тауматургия", lvl:0, classes:["cleric"], ritual:false},
   {name:"Лечение ран (фокус)", lvl:0, classes:["cleric"], ritual:false, note:"упрощённо"},
-  {name:"Мистический заряд", lvl:0, classes:["wizard"], ritual:false},
+  {name:"Мистический заряд", lvl:0, classes:["wizard","artificer"], ritual:false},
   {name:"Луч холода", lvl:0, classes:["wizard"], ritual:false},
-  {name:"Огненный снаряд", lvl:0, classes:["wizard"], ritual:false},
-  {name:"Малая иллюзия", lvl:0, classes:["wizard","bard","rogue"], ritual:false},
+  {name:"Огненный снаряд", lvl:0, classes:["wizard","artificer"], ritual:false},
+  {name:"Малая иллюзия", lvl:0, classes:["wizard","bard","rogue","warlock","sorcerer"], ritual:false},
   {name:"Фокусы друида (Искусство друидов)", lvl:0, classes:["ranger"], ritual:false},
   {name:"Злая насмешка", lvl:0, classes:["bard"], ritual:false},
-  {name:"Лезвие зелёного пламени", lvl:0, classes:["wizard"], ritual:false},
+  {name:"Лезвие зелёного пламени", lvl:0, classes:["wizard","sorcerer","warlock","artificer"], ritual:false},
+  {name:"Починка", lvl:0, classes:["cleric","wizard","bard","artificer","druid","sorcerer"], ritual:false},
   // Level 1
-  {name:"Лечение ран", lvl:1, classes:["cleric","paladin","ranger","bard"], ritual:false},
+  {name:"Лечение ран", lvl:1, classes:["cleric","paladin","ranger","bard","artificer","druid"], ritual:false},
   {name:"Благословение", lvl:1, classes:["cleric","paladin"], ritual:false},
   {name:"Щит веры", lvl:1, classes:["cleric","paladin"], ritual:false},
   {name:"Приказ", lvl:1, classes:["cleric","paladin"], ritual:false},
-  {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin"], ritual:true},
+  {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin","artificer","druid"], ritual:true},
   {name:"Волшебная стрела", lvl:1, classes:["wizard"], ritual:false},
-  {name:"Щит", lvl:1, classes:["wizard"], ritual:false},
-  {name:"Маскировка", lvl:1, classes:["wizard","bard"], ritual:false},
+  {name:"Щит", lvl:1, classes:["wizard","sorcerer","artificer"], ritual:false},
+  {name:"Маскировка", lvl:1, classes:["wizard","bard","artificer"], ritual:false},
   {name:"Сон", lvl:1, classes:["wizard","bard"], ritual:false},
-  {name:"Понимание языков", lvl:1, classes:["wizard","bard","cleric"], ritual:true},
+  {name:"Понимание языков", lvl:1, classes:["wizard","bard","cleric","artificer"], ritual:true},
   {name:"Очарование личности", lvl:1, classes:["bard","wizard"], ritual:false},
   {name:"Доспехи мага", lvl:1, classes:["wizard"], ritual:false},
   {name:"Громовая волна", lvl:1, classes:["wizard","bard"], ritual:false},
@@ -2649,31 +2681,31 @@ const SPELLS = [
   {name:"Меткий удар", lvl:1, classes:["ranger"], ritual:false},
   {name:"Лёгкое лечение (фок)", lvl:1, classes:["ranger"], ritual:false, note:"упрощённо"},
   // Level 2
-  {name:"Невидимость", lvl:2, classes:["wizard","bard"], ritual:false},
+  {name:"Невидимость", lvl:2, classes:["wizard","bard","artificer"], ritual:false},
   {name:"Паутина", lvl:2, classes:["wizard"], ritual:false},
   {name:"Удержание личности", lvl:2, classes:["wizard","cleric","bard","paladin"], ritual:false},
   {name:"Малое восстановление", lvl:2, classes:["cleric","paladin","bard","ranger"], ritual:false},
   {name:"Тишина", lvl:2, classes:["cleric","ranger"], ritual:true},
-  {name:"Улучшение характеристики", lvl:2, classes:["wizard","cleric","bard"], ritual:false},
+  {name:"Улучшение характеристики", lvl:2, classes:["wizard","cleric","bard","artificer","sorcerer"], ritual:false},
   {name:"Туманный шаг", lvl:2, classes:["wizard"], ritual:false},
   // Level 3
-  {name:"Огненный шар", lvl:3, classes:["wizard"], ritual:false},
+  {name:"Огненный шар", lvl:3, classes:["wizard","sorcerer"], ritual:false},
   {name:"Контрзаклинание", lvl:3, classes:["wizard","paladin"], ritual:false},
   {name:"Полёт", lvl:3, classes:["wizard","bard"], ritual:false},
-  {name:"Рассеивание магии", lvl:3, classes:["wizard","cleric","bard","paladin"], ritual:false},
+  {name:"Рассеивание магии", lvl:3, classes:["wizard","cleric","bard","paladin","artificer","druid","sorcerer","warlock"], ritual:false},
   {name:"Оживление", lvl:3, classes:["cleric","paladin","bard"], ritual:false},
   {name:"Духовные стражи", lvl:3, classes:["cleric"], ritual:false},
 ];
 
 function maxSpellLevel(clsId, level){
   const full = {wizard: [0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9,9], cleric:[0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9,9], bard:[0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9,9]};
-  const half = {paladin:[0,0,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,5], ranger:[0,0,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,5]};
+  const half = {paladin:[0,0,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,5], ranger:[0,0,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,5], artificer:[0,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,5,5]};
   if (full[clsId]) return full[clsId][Math.max(0,Math.min(20,level))] || 0;
   if (half[clsId]) return half[clsId][Math.max(0,Math.min(20,level))] || 0;
   return 0; // non-casters for this MVP
 }
 function cantripCount(clsId, level){
-  const m = {wizard:3, cleric:3, bard:2, ranger: (level>=2?2:0), paladin:0, fighter:0, rogue:0, barbarian:0};
+  const m = {wizard:3, cleric:3, bard:2, ranger: (level>=2?2:0), paladin:0, fighter:0, rogue:0, barbarian:0, monk:0, druid:2, sorcerer:4, warlock:2, artificer:2};
   return m[clsId] ?? 0;
 }
 function knownCount(clsId, level){
@@ -2683,6 +2715,10 @@ function knownCount(clsId, level){
   if (clsId==='bard') return Math.max(2, 2 + level);
   if (clsId==='ranger') return Math.max(0, Math.floor(level/2)+1);
   if (clsId==='paladin') return Math.max(0, Math.floor(level/2));
+  if (clsId==='artificer') return Math.max(2, Math.floor(level/2)+2);
+  if (clsId==='druid') return Math.max(2, 2 + level);
+  if (clsId==='sorcerer') return Math.max(2, level + 1);
+  if (clsId==='warlock') return Math.max(1, Math.min(level+1, 15));
   return 0;
 }
 
@@ -3047,7 +3083,7 @@ function buildPrintSheet(style="detailed"){
     return {k, ab:names[k], full:namesFull[k], v, mod:m, modStr:sign+m};
   });
   const by = k => statBlocks.find(x=>x.k===k) || {v:10,mod:0,modStr:"+0"};
-  const saveProf = {fighter:["str","con"], rogue:["dex","int"], wizard:["int","wis"], cleric:["wis","cha"], ranger:["str","dex"], bard:["dex","cha"], barbarian:["str","con"], paladin:["wis","cha"]}[c.classId] || [];
+  const saveProf = {fighter:["str","con"], rogue:["dex","int"], wizard:["int","wis"], cleric:["wis","cha"], ranger:["str","dex"], bard:["dex","cha"], barbarian:["str","con"], paladin:["wis","cha"], monk:["str","dex"], druid:["int","wis"], sorcerer:["con","cha"], warlock:["wis","cha"], artificer:["con","int"]}[c.classId] || [];
   const skillMap = [
     ["Акробатика","dex"],["Анализ животных","wis"],["Магия","int"],["Атлетика","str"],["Обман","cha"],["История","int"],["Проницательность","wis"],["Запугивание","cha"],
     ["Расследование","int"],["Медицина","wis"],["Природа","int"],["Внимательность","wis"],["Выступление","cha"],["Убеждение","cha"],["Религия","int"],["Ловкость рук","dex"],["Скрытность","dex"],["Выживание","wis"]
@@ -3162,9 +3198,9 @@ function buildPrintSheet(style="detailed"){
     <div class="p-grid">
       ${box("Магия", `
         <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:2mm;">
-          <div class="p-stat"><div class="n">Базовая характеристика</div><div class="v" style="font-size:14pt;">${({wizard:"ИНТ",cleric:"МДР",bard:"ХАР",paladin:"ХАР",ranger:"МДР"}[c.classId]||"—")}</div></div>
-          <div class="p-stat"><div class="n">СЛ спасброска</div><div class="v" style="font-size:14pt;">${8+pb + (({wizard:by("int").mod,cleric:by("wis").mod,bard:by("cha").mod,paladin:by("cha").mod,ranger:by("wis").mod}[c.classId])||0)}</div></div>
-          <div class="p-stat"><div class="n">Бонус атаки закл.</div><div class="v" style="font-size:14pt;">+${pb + (({wizard:by("int").mod,cleric:by("wis").mod,bard:by("cha").mod,paladin:by("cha").mod,ranger:by("wis").mod}[c.classId])||0)}</div></div>
+          <div class="p-stat"><div class="n">Базовая характеристика</div><div class="v" style="font-size:14pt;">${({wizard:"ИНТ",cleric:"МДР",bard:"ХАР",paladin:"ХАР",ranger:"МДР",druid:"МДР",sorcerer:"ХАР",warlock:"ХАР",artificer:"ИНТ"}[c.classId]||"—")}</div></div>
+          <div class="p-stat"><div class="n">СЛ спасброска</div><div class="v" style="font-size:14pt;">${8+pb + (({wizard:by("int").mod,cleric:by("wis").mod,bard:by("cha").mod,paladin:by("cha").mod,ranger:by("wis").mod,druid:by("wis").mod,sorcerer:by("cha").mod,warlock:by("cha").mod,artificer:by("int").mod}[c.classId])||0)}</div></div>
+          <div class="p-stat"><div class="n">Бонус атаки закл.</div><div class="v" style="font-size:14pt;">+${pb + (({wizard:by("int").mod,cleric:by("wis").mod,bard:by("cha").mod,paladin:by("cha").mod,ranger:by("wis").mod,druid:by("wis").mod,sorcerer:by("cha").mod,warlock:by("cha").mod,artificer:by("int").mod}[c.classId])||0)}</div></div>
         </div>
       `, "1 / -1")}
       ${box("Ячейки заклинаний / Pact Magic", `
