@@ -1545,6 +1545,7 @@
           <button class="btn" style="padding:7px 10px; font-size:13px; background:#b33a3a; color:#fff; border-color:#b33a3a;" onclick="openRoadsReport()">Шансы</button>
 
           <button class="btn" style="padding:7px 10px; font-size:13px; background:#b33a3a; color:#fff; border-color:#b33a3a;" onclick="openRefAnal()">Сравнение</button>
+          <details style="margin:4px 0 0; font-size:11px; color:#7a7268; opacity:.9;"><summary style="cursor:pointer; user-select:none;">NOTE (Minimal)</summary><div style="margin-top:4px; line-height:1.35;">Minimal: только тест. 15/30/50 (50=50 вопросов). intent+MBTI/архетип+фильтры+sqrt/нормализация. Риск: хвост вопросов вне 50, нестрогие слои.</div></details>
 
 
           <div class="dev-menu-panel" id="devMenuPanel" style="min-width:320px;">
@@ -12243,10 +12244,6 @@ function openRefAnal(){
 
 
 
-<details style="margin:10px 14px 18px; font-size:11px; color:#7a7268; opacity:.85;">
-  <summary style="cursor:pointer; user-select:none;">NOTE (Minimal)</summary>
-  <div style="margin-top:6px; line-height:1.45; max-width:980px;">Логика: только тест. 15/30/50 (50 = 50 вопросов, не “все”). intent (self/enhanced/opposite), скрытые MBTI/архетип-бонусы, фильтры ruleset/homebrew/experience, sqrt-сглаживание + нормализация бюджета трейтов, мягкая инверсия opposite.<br>Работает: тест→результат→лист, Шансы/Сравнение.<br>Риски: пакеты не разложены строго по слоям broad→точность; на 50 есть неиспользуемый хвост; редкие исходы в отдельных intent-режимах.<br>Связь: база логики; Stable скопирован отсюда и реструктурирован по слоям.</div>
-</details>
 </body>
 
 
