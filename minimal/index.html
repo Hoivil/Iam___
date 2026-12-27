@@ -1542,6 +1542,8 @@
 
           <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="window.toggleDebugOverlay && window.toggleDebugOverlay()">Debug</button>
 
+          <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="openRoadsReport()">Шансы</button>
+
 
           <div class="dev-menu-panel" id="devMenuPanel" style="min-width:320px;">
 
@@ -1737,6 +1739,11 @@
 
 
         </div>
+        <div style="margin-top:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn ghost" style="padding:6px 10px;font-size:12px;" onclick="togglePathPanel()">📍 Путь / веса</button>
+          <span class="small muted">показать, как ответы тянут результат</span>
+        </div>
+        <div id="pathPanel" class="hidden" style="margin-top:10px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card);"></div>
       </div>
     </div>
 
@@ -4425,6 +4432,7 @@ function renderLiveMatches(){
 
 
 function renderQuestion(){
+  setTimeout(renderPathPanel, 0);
 
 
   const q = currentQuestion();
@@ -4551,6 +4559,7 @@ function pickOption(optionIndex){
 
 
   renderQuestion();
+  renderPathPanel();
 
 
   setTimeout(() => {
@@ -4566,6 +4575,7 @@ function pickOption(optionIndex){
 
 
       renderQuestion();
+      renderPathPanel();
 
 
     } else {
@@ -4589,7 +4599,7 @@ function pickOption(optionIndex){
 function prevQuestion(){
 
 
-  if (state.current > 0) { state.current--; renderQuestion(); }
+  if (state.current > 0) { state.current--; renderQuestion(); renderPathPanel(); }
 
 
   else { goHome(); }
@@ -4704,20 +4714,132 @@ function computeMbti(){
   return {code, parts, ei,sn,tf,jp};
 }
 
+const ARCHETYPE_AFFINITY = {
+  arch_hero:      { classes:{paladin:2.2,fighter:1.8,bard:1.2,ranger:1.0}, races:{human:1.2,dragonborn:1.0,aasimar:1.0,halforc:0.6}, backgrounds:['soldier','folk-hero','noble'] },
+  arch_explorer:  { classes:{ranger:2.2,rogue:1.8,druid:1.2,monk:0.8,bard:0.6}, races:{elf:1.2,tabaxi:1.2,halfling:0.8,orc:0.6}, backgrounds:['outlander','sailor','urchin','folk-hero'] },
+  arch_sage:      { classes:{wizard:2.2,artificer:1.8,cleric:1.0,monk:1.0}, races:{gnome:1.2,elf:1.0,human:0.8,aasimar:0.6}, backgrounds:['sage','acolyte','noble'] },
+  arch_rebel:     { classes:{rogue:2.0,warlock:2.0,barbarian:1.2,sorcerer:1.0}, races:{tiefling:1.4,halforc:1.0,human:0.6,elf:0.4}, backgrounds:['criminal','charlatan','urchin','outlander'] },
+  arch_magician:  { classes:{wizard:2.0,sorcerer:2.0,warlock:1.4,artificer:1.0,bard:0.6}, races:{elf:1.2,gnome:1.0,tiefling:1.2,aasimar:0.8}, backgrounds:['sage','hermit','acolyte'] },
+  arch_caregiver: { classes:{cleric:2.2,druid:1.8,paladin:1.2,bard:1.0}, races:{halfling:1.2,human:1.0,aasimar:1.0,dwarf:0.8}, backgrounds:['acolyte','folk-hero','hermit'] },
+  arch_ruler:     { classes:{paladin:2.0,bard:1.8,fighter:1.2,cleric:1.0}, races:{human:1.2,dragonborn:1.0,aasimar:0.8,dwarf:0.8}, backgrounds:['noble','soldier','acolyte'] },
+  arch_jester:    { classes:{bard:2.4,rogue:1.8,sorcerer:1.0,warlock:0.8}, races:{halfling:1.4,gnome:1.0,tiefling:1.0,elf:0.6}, backgrounds:['entertainer','charlatan','sailor','criminal'] }
+};
+
 function computeArchetype(){
   const sc = state.scores || {};
   const keys = [
-    ['arch_hero','Герой','смелость, долг, ответственность'],
-    ['arch_sage','Мудрец','знание, смысл, анализ'],
-    ['arch_explorer','Искатель','свобода, путь, любопытство'],
-    ['arch_caregiver','Хранитель','забота, поддержка, тепло'],
-    ['arch_rebel','Бунтарь','свобода, правда, разрыв рамок'],
-    ['arch_magician','Маг','трансформация, глубина, сила'],
-    ['arch_ruler','Правитель','порядок, влияние, ответственность'],
-    ['arch_jester','Шут','лёгкость, связь, энергия'],
+    ['arch_hero','Герой'],
+    ['arch_explorer','Исследователь'],
+    ['arch_sage','Мудрец'],
+    ['arch_rebel','Бунтарь'],
+    ['arch_magician','Маг'],
+    ['arch_caregiver','Хранитель'],
+    ['arch_ruler','Правитель'],
+    ['arch_jester','Шут/Трикстер']
   ];
-  const ranked = keys.map(([k,name,desc]) => ({k,name,desc,score: sc[k]||0})).sort((a,b)=>b.score-a.score);
-  return ranked;
+  let best = keys[0], bestScore = -Infinity;
+  for (const k of keys) { const v = sc[k[0]]||0; if (v > bestScore) { bestScore = v; best = k; } }
+  const map = {
+    arch_hero: 'Ты тянешься к вызову и росту.',
+    arch_explorer: 'Тебя ведёт любопытство и дорога.',
+    arch_sage: 'Ты ищешь смысл и понимаешь систему.',
+    arch_rebel: 'Ты не любишь рамки и идёшь своим путём.',
+    arch_magician: 'Тебе важно менять реальность и видеть глубже.',
+    arch_caregiver: 'Ты сильна в заботе и поддержке.',
+    arch_ruler: 'Тебе естественно брать ответственность и вести.',
+    arch_jester: 'Ты снимаешь напряжение и находишь неожиданные ходы.'
+  };
+  return {key: best[0], name: best[1], blurb: map[best[0]]};
+}
+
+function getArchetypeBias(){
+  const sc = state.scores || {};
+  const keys = Object.keys(ARCHETYPE_AFFINITY);
+  const ranked = keys.map(k => ({key:k, v: sc[k]||0})).sort((a,b)=>b.v-a.v);
+  const top = ranked[0];
+  const second = ranked[1];
+  const topW = Math.max(0, Math.min(2.5, (top?.v||0) * 0.35));
+  const secondW = Math.max(0, Math.min(1.2, (second?.v||0) * 0.18));
+  return { ranked, top, second, topW, secondW };
+}
+function archetypeClassBonus(classId){
+  const b = getArchetypeBias();
+  let bonus = 0;
+  const a1 = ARCHETYPE_AFFINITY[b.top?.key]?.classes?.[classId] || 0;
+  const a2 = ARCHETYPE_AFFINITY[b.second?.key]?.classes?.[classId] || 0;
+  bonus += a1 * b.topW; bonus += a2 * b.secondW;
+  return bonus;
+}
+function archetypeRaceBonus(raceId){
+  const b = getArchetypeBias();
+  let bonus = 0;
+  const a1 = ARCHETYPE_AFFINITY[b.top?.key]?.races?.[raceId] || 0;
+  const a2 = ARCHETYPE_AFFINITY[b.second?.key]?.races?.[raceId] || 0;
+  bonus += a1 * b.topW; bonus += a2 * b.secondW;
+  return bonus;
+}
+function archetypeBackgroundBonus(bgId){
+  const b = getArchetypeBias();
+  const ids1 = ARCHETYPE_AFFINITY[b.top?.key]?.backgrounds || [];
+  const ids2 = ARCHETYPE_AFFINITY[b.second?.key]?.backgrounds || [];
+  let bonus = 0;
+  const i1 = ids1.indexOf(bgId); if (i1 >= 0) bonus += (3 - Math.min(i1,2)) * 0.35 * b.topW;
+  const i2 = ids2.indexOf(bgId); if (i2 >= 0) bonus += (2 - Math.min(i2,1)) * 0.2 * b.secondW;
+  return bonus;
+}
+
+function mbtiProfile(){
+  const sc = state.scores || {};
+  return {
+    ei: (sc.mbti_e||0) - (sc.mbti_i||0),
+    sn: (sc.mbti_s||0) - (sc.mbti_n||0),
+    tf: (sc.mbti_t||0) - (sc.mbti_f||0),
+    jp: (sc.mbti_j||0) - (sc.mbti_p||0)
+  };
+}
+function mbtiClassBonus(classId){
+  const m = mbtiProfile();
+  const map = {
+    fighter:   (m.sn>0?0.6:-0.2) + (m.tf>0?0.3:0) + (m.jp>0?0.4:-0.1),
+    rogue:     (m.ei<0?0.4:0.1) + (m.sn<0?0.2:0.2) + (m.tf>0?0.2:0) + (m.jp<0?0.5:0),
+    wizard:    (m.ei<0?0.6:0) + (m.sn<0?0.8:0) + (m.tf>0?0.4:0) + (m.jp>0?0.3:0),
+    cleric:    (m.ei>0?0.2:0.2) + (m.sn>0?0.2:0.3) + (m.tf<0?0.7:0) + (m.jp>0?0.4:0),
+    ranger:    (m.ei<0?0.3:0.1) + (m.sn>0?0.7:0) + (m.tf>0?0.2:0.2) + (m.jp<0?0.3:0),
+    bard:      (m.ei>0?0.9:0) + (m.sn<0?0.3:0.1) + (m.tf<0?0.6:0) + (m.jp<0?0.4:0),
+    barbarian: (m.ei>0?0.3:0.1) + (m.sn>0?0.6:0) + (m.tf<0?0.3:0.2) + (m.jp<0?0.5:0),
+    paladin:   (m.ei>0?0.4:0) + (m.sn>0?0.3:0.2) + (m.tf<0?0.5:0) + (m.jp>0?0.8:0),
+    druid:     (m.ei<0?0.4:0) + (m.sn<0?0.4:0.3) + (m.tf<0?0.5:0.1) + (m.jp<0?0.3:0.1),
+    monk:      (m.ei<0?0.5:0) + (m.sn>0?0.3:0.3) + (m.tf>0?0.2:0.2) + (m.jp>0?0.6:0),
+    warlock:   (m.ei<0?0.3:0.2) + (m.sn<0?0.6:0) + (m.tf>0?0.3:0.1) + (m.jp<0?0.4:0),
+    sorcerer:  (m.ei>0?0.5:0) + (m.sn<0?0.6:0) + (m.tf<0?0.3:0.1) + (m.jp<0?0.5:0),
+    artificer:  (m.ei<0?0.5:0) + (m.sn>0?0.4:0.4) + (m.tf>0?0.6:0) + (m.jp>0?0.5:0)
+  };
+  const raw = map[classId] || 0;
+  // scale by signal strength
+  const strength = Math.min(1.5, (Math.abs(m.ei)+Math.abs(m.sn)+Math.abs(m.tf)+Math.abs(m.jp)) / 18);
+  return raw * strength;
+}
+function mbtiRaceBonus(raceId){
+  const m = mbtiProfile();
+  const map = {
+    human:    0.2,
+    elf:      (m.ei<0?0.3:0) + (m.sn<0?0.3:0) + (m.jp<0?0.1:0.2),
+    dwarf:    (m.sn>0?0.4:0) + (m.jp>0?0.4:0) + (m.tf>0?0.1:0),
+    halfling: (m.ei>0?0.2:0.1) + (m.tf<0?0.3:0) + (m.jp<0?0.2:0),
+    gnome:    (m.sn<0?0.4:0.1) + (m.tf>0?0.3:0) + (m.ei<0?0.2:0.1),
+    halfelf:  (m.ei>0?0.3:0) + (m.tf<0?0.2:0) + (m.jp<0?0.2:0),
+    halforc:  (m.sn>0?0.3:0) + (m.jp<0?0.2:0) + (m.tf<0?0.2:0),
+    tiefling: (m.ei<0?0.2:0.1) + (m.sn<0?0.3:0) + (m.jp<0?0.3:0),
+    dragonborn:(m.ei>0?0.2:0) + (m.jp>0?0.3:0) + (m.tf>0?0.1:0.1),
+    goliath:  (m.sn>0?0.4:0) + (m.tf>0?0.2:0) + (m.jp>0?0.2:0),
+    aasimar:  (m.tf<0?0.4:0) + (m.jp>0?0.3:0) + (m.sn<0?0.2:0),
+    tabaxi:   (m.jp<0?0.4:0) + (m.sn<0?0.2:0.1) + (m.ei<0?0.2:0.2),
+    genasi:   (m.sn<0?0.2:0.2) + (m.jp<0?0.2:0.1),
+    orc:      (m.sn>0?0.4:0) + (m.tf<0?0.2:0.1) + (m.jp<0?0.2:0)
+  };
+  const raw = map[raceId] || 0;
+  const strength = Math.min(1.2, (Math.abs(m.ei)+Math.abs(m.sn)+Math.abs(m.tf)+Math.abs(m.jp)) / 22);
+  return raw * strength;
 }
 function scoreClasses(){
 
@@ -4737,6 +4859,11 @@ function scoreClasses(){
     }
 
 
+    // archetype/MBTI hidden bias (guides result toward psychological profile)
+    score += archetypeClassBonus(cls.id);
+    score += mbtiClassBonus(cls.id);
+
+
     // small bonuses from direct tags
 
 
@@ -4753,35 +4880,18 @@ function scoreClasses(){
 
 
 function scoreRaces(){
-
-
   // Combine race hints from answers with class affinity
-
-
   const ranked = Object.values(RACES).filter(r => rulesAllowed(r)).map(r => {
-
-
     let score = (state.raceScores[r.id] || 0) * 2;
-
-
     for (const [trait, weight] of Object.entries(r.traits)) {
-
-
       score += (state.scores[trait] || 0) * weight * 0.5;
-
-
     }
-
-
+    // archetype/MBTI hidden bias
+    score += archetypeRaceBonus(r.id);
+    score += mbtiRaceBonus(r.id);
     return {race:r, score};
-
-
   }).sort((a,b)=>b.score-a.score);
-
-
   return ranked;
-
-
 }
 
 
@@ -5056,6 +5166,7 @@ function pickBackground(cls, race, alignName, backstoryTag){
     if (b.align){ score += Math.max(0, 2 - Math.abs((b.align.law||0)-(align.law||0))); score += Math.max(0, 2 - Math.abs((b.align.good||0)-(align.good||0))); }
     if (backstoryTag && b.tags && b.tags.includes(backstoryTag)) score += 3;
     if (backstoryTag && b.id.startsWith(backstoryTag)) score += 2;
+    score += archetypeBackgroundBonus(b.id);
     return {b, score};
   }).sort((a,b)=>b.score-a.score);
   return (scored[0] && scored[0].b) || pool[0] || null;
@@ -9879,6 +9990,140 @@ renderSavedCharacters();
 
 showScreen("home");
 
+
+
+let showPathPanel = false;
+function togglePathPanel(){
+  showPathPanel = !showPathPanel;
+  const el = document.getElementById('pathPanel');
+  if (el) el.classList.toggle('hidden', !showPathPanel);
+  renderPathPanel();
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function renderPathPanel(){
+  const el = document.getElementById('pathPanel');
+  if (!el) return;
+  if (!showPathPanel) { el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+
+  const scores = state.scores || {};
+  const traitKeys = ["martial","finesse","arcane","divine","faith","nature","shadow","charm","rage","guard","lore","spotlight","social"];
+  const traits = traitKeys.map(k=>({k,v:scores[k]||0})).filter(x=>x.v!==0).sort((a,b)=>b.v-a.v).slice(0,10);
+  const maxTrait = Math.max(1, ...traits.map(t=>Math.abs(t.v)));
+
+  const arch = Object.keys(ARCHETYPE_AFFINITY||{}).map(k=>({k,v:scores[k]||0})).sort((a,b)=>b.v-a.v).slice(0,4);
+  const mb = (typeof mbtiProfile==='function') ? mbtiProfile() : {ei:0,sn:0,tf:0,jp:0};
+
+  let topClasses = [];
+  let topRaces = [];
+  try { topClasses = scoreClasses().slice(0,5).map(x=>({name:x.cls.name, id:x.cls.id, score:+x.score.toFixed(2)})); } catch(e){}
+  try { topRaces = scoreRaces().slice(0,5).map(x=>({name:x.race.name, id:x.race.id, score:+x.score.toFixed(2)})); } catch(e){}
+
+  // path: answered questions
+  const answered = (state.questionIds||[]).filter(id => state.answers && state.answers[id] !== undefined).map(id=>{
+    const q = QUESTIONS.find(x=>x.id===id);
+    if(!q) return null;
+    const opt = q.options[state.answers[id]];
+    return {id, q:(q.text||'').slice(0,70), a:(opt?.text||'').slice(0,70)};
+  }).filter(Boolean);
+  const last = answered.slice(-6);
+
+  const bar = (label, val, max, color='#8b5e3c') => `
+    <div style="display:grid;grid-template-columns:90px 1fr 42px;gap:8px;align-items:center;margin:3px 0;">
+      <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${label}</div>
+      <div style="background:var(--line);border-radius:999px;height:8px;overflow:hidden"><div style="height:100%;width:${Math.min(100,Math.abs(val)/max*100)}%;background:${color}"></div></div>
+      <div style="font-size:11px;color:var(--muted);text-align:right">${val.toFixed ? val.toFixed(1) : val}</div>
+    </div>`;
+
+  const maxC = Math.max(1, ...(topClasses.map(x=>x.score)));
+  const maxR = Math.max(1, ...(topRaces.map(x=>x.score)));
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+      <div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Текущие лидеры (класс)</div>
+        ${topClasses.map(x=>bar(x.name,x.score,maxC,'#8b5e3c')).join('') || '<div class="small muted">Пока нет данных</div>'}
+        <div style="font-weight:700;font-size:13px;margin:10px 0 6px;">Текущие лидеры (раса)</div>
+        ${topRaces.map(x=>bar(x.name,x.score,maxR,'#6f8a5d')).join('') || '<div class="small muted">Пока нет данных</div>'}
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Веса трейтов</div>
+        ${traits.map(t=>bar(t.k,t.v,maxTrait,'#b07a4a')).join('') || '<div class="small muted">Пока нет данных</div>'}
+        <div style="font-weight:700;font-size:13px;margin:10px 0 6px;">Архетип / MBTI (скрыто)</div>
+        <div class="small muted" style="margin-bottom:6px;">${arch.map(a=>`${a.k.replace('arch_','')}: ${a.v}`).join(' · ') || '—'}</div>
+        <div class="small muted">E/I ${mb.ei} · S/N ${mb.sn} · T/F ${mb.tf} · J/P ${mb.jp}</div>
+      </div>
+    </div>
+    <details style="margin-top:10px;">
+      <summary style="cursor:pointer;font-size:12px;color:var(--muted);font-weight:700;">Путь ответов (последние ${last.length})</summary>
+      <div style="margin-top:8px; display:grid; gap:6px;">
+        ${last.map(p=>`<div style="font-size:12px;border-left:2px solid var(--line);padding-left:8px;"><div style="color:var(--muted)">Q${p.id}: ${esc(p.q)}</div><div>→ ${esc(p.a)}</div></div>`).join('') || '<div class="small muted">Пока нет ответов</div>'}
+      </div>
+    </details>
+  `;
+}
+
+function openRoadsReport(){
+  const snap = JSON.parse(JSON.stringify(state));
+  const runs = 1500;
+  const milestones = [15,30,50];
+  function simulate(n){
+    const classCounts={}, raceCounts={};
+    for(let i=0;i<runs;i++){
+      resetScores();
+      state.packSize=n; state.questionIds=buildQuestionIds(n); state.current=0; state.answers={}; state.intent=state.intent||'self';
+      for(const qid of state.questionIds){
+        const q=QUESTIONS.find(x=>x.id===qid); if(!q) continue;
+        const opt=q.options[Math.floor(Math.random()*q.options.length)];
+        state.answers[qid]=q.options.indexOf(opt);
+        if(opt.playAs) state.playAs=opt.playAs;
+        if(opt.intent) state.intent=opt.intent;
+        if(opt.ruleset) state.ruleset=opt.ruleset;
+        if(typeof opt.startLevel==='number') state.startLevel=opt.startLevel;
+        if(typeof opt.homebrew==='boolean') state.homebrew=opt.homebrew;
+        const w=(typeof opt.w==='number'?opt.w:1);
+        if(opt.scores){ for(const [k,v] of Object.entries(opt.scores)){ state.scores[k]=(state.scores[k]||0)+(v*w); if(k==='faith') state.scores.divine=(state.scores.divine||0)+(v*w); if(k==='divine') state.scores.faith=(state.scores.faith||0)+(v*w); } }
+        if(opt.align){ state.align.law += (opt.align.law||0)*w; state.align.good += (opt.align.good||0)*w; }
+        if(opt.race){ state.raceScores[opt.race]=(state.raceScores[opt.race]||0)+(1*w); }
+        if(opt.backstory) state.backstoryTag=opt.backstory;
+        if(opt.itemTag) state.itemTag=opt.itemTag;
+      }
+      const r=buildResult();
+      const c=r.top.id; const rc=r.races[0].id;
+      classCounts[c]=(classCounts[c]||0)+1; raceCounts[rc]=(raceCounts[rc]||0)+1;
+    }
+    const fmt = (obj)=>Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v,p:+(v/runs*100).toFixed(1)}));
+    return {n, classes:fmt(classCounts), races:fmt(raceCounts)};
+  }
+  let data;
+  try { data = milestones.map(simulate); }
+  finally {
+    for (const k of Object.keys(state)) delete state[k];
+    Object.assign(state, snap);
+  }
+  const esc2 = (s)=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  function table(title, rows){
+    const max = rows[0]?.p || 1;
+    return `<h3 style="margin:14px 0 8px">${esc2(title)}</h3>` + rows.map(r=>`
+      <div style="display:grid;grid-template-columns:120px 1fr 160px;gap:8px;align-items:center;margin:4px 0;">
+        <div style="font-size:12px">${esc2(r.k)}</div>
+        <div style="background:#efe7d8;border-radius:999px;height:12px;overflow:hidden"><div style="height:100%;width:${(r.p/max*100).toFixed(1)}%;background:#8b5e3c"></div></div>
+        <div style="font-size:12px;color:#6a6257">${r.p.toFixed(1)}% (${r.v}/${runs} дорог)</div>
+      </div>`).join('');
+  }
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Roads / Chances</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:20px;background:#f7f4ee;color:#2f2a24} .card{background:#fffaf2;border:1px solid #dccfb8;border-radius:12px;padding:16px;margin:12px 0} .muted{color:#6a6257;font-size:12px}</style></head>
+  <body>
+    <h1 style="margin:0 0 6px">Распределение результатов (Minimal)</h1>
+    <div class="muted">"Дороги" = симулированные случайные прохождения теста. ${runs} прогонов на рубеж. % = доля прогонов, где класс/раса стал топ-результатом.</div>
+    ${data.map(d=>`<div class="card"><h2 style="margin:0 0 6px">Рубеж: ${d.n} вопросов</h2>${table('Классы', d.classes)}${table('Расы', d.races)}</div>`).join('')}
+  </body></html>`;
+  const w = window.open('', '_blank');
+  if(!w){ alert('Popup blocked. Разреши pop-up для этой страницы.'); return; }
+  w.document.write(html); w.document.close();
+}
 
 </script>
 
