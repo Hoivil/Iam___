@@ -1544,6 +1544,8 @@
 
           <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="openRoadsReport()">Шансы</button>
 
+          <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="openRefAnal()">Сравнение</button>
+
 
           <div class="dev-menu-panel" id="devMenuPanel" style="min-width:320px;">
 
@@ -10119,6 +10121,69 @@ function openRoadsReport(){
     <h1 style="margin:0 0 6px">Распределение результатов (Minimal)</h1>
     <div class="muted">"Дороги" = симулированные случайные прохождения теста. ${runs} прогонов на рубеж. % = доля прогонов, где класс/раса стал топ-результатом.</div>
     ${data.map(d=>`<div class="card"><h2 style="margin:0 0 6px">Рубеж: ${d.n} вопросов</h2>${table('Классы', d.classes)}${table('Расы', d.races)}</div>`).join('')}
+  </body></html>`;
+  const w = window.open('', '_blank');
+  if(!w){ alert('Popup blocked. Разреши pop-up для этой страницы.'); return; }
+  w.document.write(html); w.document.close();
+}
+
+
+function openRefAnal(){
+  const data = {
+    versions:['Minimal (50q)','Stable (31q)','Exp (50q)'],
+    classes:[
+      {name:'Fighter',vals:[3.1,7.1,2.9],real:'#1 в 538'},
+      {name:'Rogue',vals:[12.1,32.7,28.1],real:'топ-2 в 538'},
+      {name:'Wizard',vals:[14.7,20.2,12.4],real:'популярный'},
+      {name:'Cleric',vals:[23.9,7.1,6.7],real:'популярный'},
+      {name:'Barbarian',vals:[25.1,2.1,0.3],real:'популярный'},
+      {name:'Bard',vals:[2.2,27.4,27.7],real:'середина'},
+      {name:'Warlock',vals:[3.1,0.0,13.4],real:'середина'},
+      {name:'Paladin',vals:[0.1,3.4,4.9],real:'заметный (пара Dragonborn)'},
+      {name:'Ranger',vals:[0.2,0.1,0.0],real:'заметный (пара Elf)'},
+      {name:'Druid',vals:[2.5,0.0,0.1],real:'середина'},
+      {name:'Monk',vals:[2.4,0.0,0.0],real:'середина (пара Aarakocra)'},
+      {name:'Sorcerer',vals:[1.9,0.0,0.3],real:'середина'},
+      {name:'Artificer',vals:[8.7,0.0,3.3],real:'нет в 538 (позже)'}
+    ],
+    races:[
+      {name:'Human',vals:[16.3,0.0,0.0],real:'#1 в 538'},
+      {name:'Elf',vals:[2.9,6.2,0.6],real:'высокий (пара Ranger)'},
+      {name:'Half-Elf',vals:[2.2,0.2,2.8],real:'высокий'},
+      {name:'Dwarf',vals:[1.8,9.9,1.9],real:'высокий'},
+      {name:'Dragonborn',vals:[0.1,0.0,4.2],real:'середина (пара Paladin)'},
+      {name:'Tiefling',vals:[7.2,39.0,54.9],real:'середина'},
+      {name:'Halfling',vals:[2.9,18.7,8.7],real:'середина (пара Rogue)'},
+      {name:'Gnome',vals:[19.6,18.8,18.6],real:'ниже'},
+      {name:'Half-Orc',vals:[14.1,7.2,0.8],real:'ниже'},
+      {name:'Aasimar',vals:[31.7,0.0,6.8],real:'нет в 538 базово'},
+      {name:'Goliath',vals:[0.1,0.0,0.4],real:'нет в 538 базово'},
+      {name:'Orc',vals:[1.1,0.0,0.0],real:'нет в 538 базово'}
+    ]
+  };
+  const esc2 = (s)=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const colors=['#8b5e3c','#c89b6d','#5a7a52'];
+  function rows(items){
+    return items.map(r=>{
+      const max=Math.max(35,...r.vals);
+      const bars=r.vals.map((v,i)=>`<div style="display:flex;align-items:center;gap:6px;margin:2px 0"><span style="width:10px;font-size:10px;color:#6a6257">${['M','S','E'][i]}</span><div style="flex:1;background:#efe7d8;border-radius:999px;height:10px;overflow:hidden"><div style="height:100%;width:${(v/max*100).toFixed(1)}%;background:${colors[i]}"></div></div></div>`).join('');
+      const nums=r.vals.map((v,i)=>`<span style="color:${colors[i]}">${v.toFixed(1)}%</span>`).join(' / ');
+      const hi=(r.real.includes('#1')||r.real.includes('Ranger')||r.real.includes('Dragonborn'))?' style="background:#fff7ea"':'';
+      return `<tr${hi}><td style="font-weight:600">${esc2(r.name)}</td><td style="color:#6a6257;font-size:12px">${esc2(r.real)}</td><td style="width:36%">${bars}</td><td style="white-space:nowrap;font-size:12px">${nums}</td></tr>`;
+    }).join('');
+  }
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Сравнение версий</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:20px;background:#f7f4ee;color:#2f2a24}
+  .card{background:#fffaf2;border:1px solid #dccfb8;border-radius:14px;padding:16px;margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid #eadfcb;text-align:left;vertical-align:middle}th{font-size:12px;color:#6a6257}
+  .sub{color:#6a6257;font-size:13px;margin:0 0 14px}.legend span{margin-right:14px;font-size:13px}.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:middle}</style></head>
+  <body>
+    <h1 style="margin:0 0 6px">Сравнение: наши версии vs якоря 538</h1>
+    <div class="sub">Наши % = доля симуляций (случайные ответы), где класс/раса стал топ-результатом на длинном рубеже (Minimal/Exp = 50q, Stable = 31q). 538 = FiveThirtyEight (2017, D&D Beyond, сотни тысяч персонажей 5e); точные % графиков 538 извлечь не удалось, показаны подтверждённые якоря.</div>
+    <div class="legend"><span><span class="dot" style="background:#8b5e3c"></span>Minimal</span><span><span class="dot" style="background:#c89b6d"></span>Stable</span><span><span class="dot" style="background:#5a7a52"></span>Exp</span></div>
+    <div class="card"><h2 style="margin:0 0 8px;font-size:18px">Классы</h2><table><thead><tr><th>Класс</th><th>538 якорь</th><th>Minimal / Stable / Exp</th><th>%</th></tr></thead><tbody>${rows(data.classes)}</tbody></table></div>
+    <div class="card"><h2 style="margin:0 0 8px;font-size:18px">Расы</h2><table><thead><tr><th>Раса</th><th>538 якорь</th><th>Minimal / Stable / Exp</th><th>%</th></tr></thead><tbody>${rows(data.races)}</tbody></table></div>
+    <div class="card"><h2 style="margin:0 0 8px;font-size:18px">Вывод</h2><ul style="margin:0;padding-left:18px;line-height:1.6"><li><b>Human (#1 в 538)</b>: у Minimal 16.3% на 50, у Stable/Exp теряется.</li><li><b>Fighter (#1 в 538)</b>: 2.9–7.1% на длинном рубеже во всех версиях.</li><li><b>Tiefling</b>: главный перекос Stable/Exp (39% / 54.9%).</li><li><b>Rogue/Bard/Wizard</b>: доминируют в Stable/Exp.</li><li><b>Paladin/Ranger/Dragonborn</b>: очень редки почти везде.</li></ul></div>
   </body></html>`;
   const w = window.open('', '_blank');
   if(!w){ alert('Popup blocked. Разреши pop-up для этой страницы.'); return; }
