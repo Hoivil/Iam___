@@ -3813,65 +3813,52 @@ renderSavedCharacters();
 showScreen("home");
 
 function openRoadsReport(){
-  const snap = JSON.parse(JSON.stringify(state));
-  const runs = 1500;
-  const milestones = [15,30,50];
-  function simulate(n){
-    const classCounts={}, raceCounts={};
-    for(let i=0;i<runs;i++){
-      resetScores();
-      state.packSize=n; state.questionIds=buildQuestionIds(n); state.current=0; state.answers={}; state.intent=state.intent||'self';
-      for(const qid of state.questionIds){
-        const q=QUESTIONS.find(x=>x.id===qid); if(!q) continue;
-        const opt=q.options[Math.floor(Math.random()*q.options.length)];
-        state.answers[qid]=q.options.indexOf(opt);
-        if(opt.playAs) state.playAs=opt.playAs;
-        if(opt.intent) state.intent=opt.intent;
-        if(opt.ruleset) state.ruleset=opt.ruleset;
-        if(typeof opt.startLevel==='number') state.startLevel=opt.startLevel;
-        if(typeof opt.homebrew==='boolean') state.homebrew=opt.homebrew;
-        const w=(typeof opt.w==='number'?opt.w:1);
-        if(opt.scores){ for(const [k,v] of Object.entries(opt.scores)){ state.scores[k]=(state.scores[k]||0)+(v*w); if(k==='faith') state.scores.divine=(state.scores.divine||0)+(v*w); if(k==='divine') state.scores.faith=(state.scores.faith||0)+(v*w); } }
-        if(opt.align){ state.align.law += (opt.align.law||0)*w; state.align.good += (opt.align.good||0)*w; }
-        if(opt.race){ state.raceScores[opt.race]=(state.raceScores[opt.race]||0)+(1*w); }
-        if(opt.backstory) state.backstoryTag=opt.backstory;
-        if(opt.itemTag) state.itemTag=opt.itemTag;
-      }
-      const r=buildResult();
-      const c=r.top.id; const rc=r.races[0].id;
-      classCounts[c]=(classCounts[c]||0)+1; raceCounts[rc]=(raceCounts[rc]||0)+1;
-    }
-    const fmt = (obj)=>Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v,p:+(v/runs*100).toFixed(1)}));
-    return {n, classes:fmt(classCounts), races:fmt(raceCounts)};
-  }
-  let data;
-  try { data = milestones.map(simulate); }
-  finally {
-    for (const k of Object.keys(state)) delete state[k];
-    Object.assign(state, snap);
-  }
-  const esc2 = (s)=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  function table(title, rows){
-    const max = rows[0]?.p || 1;
-    return `<h3 style="margin:14px 0 8px">${esc2(title)}</h3>` + rows.map(r=>`
-      <div style="display:grid;grid-template-columns:120px 1fr 160px;gap:8px;align-items:center;margin:4px 0;">
-        <div style="font-size:12px">${esc2(r.k)}</div>
-        <div style="background:#efe7d8;border-radius:999px;height:12px;overflow:hidden"><div style="height:100%;width:${(r.p/max*100).toFixed(1)}%;background:#8b5e3c"></div></div>
-        <div style="font-size:12px;color:#6a6257">${r.p.toFixed(1)}% (${r.v}/${runs} дорог)</div>
-      </div>`).join('');
-  }
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Roads / Chances</title>
-  <style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:20px;background:#f7f4ee;color:#2f2a24} .card{background:#fffaf2;border:1px solid #dccfb8;border-radius:12px;padding:16px;margin:12px 0} .muted{color:#6a6257;font-size:12px}</style></head>
-  <body>
-    <h1 style="margin:0 0 6px">Распределение результатов (Exp)</h1>
-    <div class="muted">"Дороги" = симулированные случайные прохождения теста. ${runs} прогонов на рубеж. % = доля прогонов, где класс/раса стал топ-результатом.</div>
-    ${data.map(d=>`<div class="card"><h2 style="margin:0 0 6px">Рубеж: ${d.n} вопросов</h2>${table('Классы', d.classes)}${table('Расы', d.races)}</div>`).join('')}
-  </body></html>`;
+  const src = { QUESTIONS: QUESTIONS, CLASSES: CLASSES, RACES: RACES };
+  const html = '<!doctype html><html><head><meta charset="utf-8"><title>Аналитика / Шансы</title>'
+  + '<style>'
+  + 'body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:18px;background:#f7f4ee;color:#2f2a24}'
+  + 'h1{margin:0 0 6px;font-size:26px}.sub{color:#6a6257;font-size:13px;margin-bottom:14px}'
+  + '.card{background:#fffaf2;border:1px solid #dccfb8;border-radius:14px;padding:14px;margin:12px 0}'
+  + '.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end}'
+  + 'label{font-size:12px;color:#6a6257;display:flex;flex-direction:column;gap:4px}'
+  + 'select,input,button{padding:8px 10px;border:1px solid #dccfb8;border-radius:8px;background:#fffaf2;font:inherit}'
+  + 'button{cursor:pointer;background:#8b5e3c;color:#fff;border-color:#8b5e3c;font-weight:700}'
+  + '.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:1000px){.grid{grid-template-columns:1fr}}'
+  + 'table{width:100%;border-collapse:collapse;font-size:12px} th,td{padding:6px 6px;border-bottom:1px solid #eadfcb;text-align:left} th{color:#6a6257}'
+  + '.barwrap{background:#efe7d8;border-radius:999px;height:10px;overflow:hidden;min-width:120px}.bar{height:100%;background:#8b5e3c;border-radius:999px}'
+  + '.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi .box{background:#f3eadb;border:1px solid #e3d8c3;border-radius:10px;padding:8px 10px;min-width:120px}'
+  + '.kpi .n{font-size:20px;font-weight:800}.kpi .l{font-size:11px;color:#6a6257}.muted{color:#6a6257;font-size:12px}.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#efe7d8;font-size:11px;color:#6a6257;margin-right:6px}'
+  + '</style></head><body>'
+  + '<h1>Аналитика / Шансы</h1>'
+  + '<div class="sub">“Дороги” = симулированные случайные прохождения теста. Считается локально в браузере. (Упрощённая симуляция: базовые трейты/intent; без скрытых бонусов архетипа/MBTI из UI-логики.)</div>'
+  + '<div class="card"><div class="controls">'
+  + '<label>Рубеж<select id="milestone"><option value="15">15</option><option value="30">30</option><option value="50" selected>50</option></select></label>'
+  + '<label>Намерение<select id="intent"><option value="all" selected>Все (как в тесте, случайно)</option><option value="self">Только “похоже на меня”</option><option value="enhanced">Только “ярче/усиленная версия”</option><option value="opposite">Только “противоположность”</option></select></label>'
+  + '<label>Прогонов<select id="runs"><option>500</option><option selected>1500</option><option>3000</option><option>5000</option></select></label>'
+  + '<button id="run">Посчитать</button><span class="muted" id="status"></span>'
+  + '</div></div>'
+  + '<div class="card kpi" id="kpis"></div>'
+  + '<div class="grid"><div class="card"><h3 style="margin:0 0 8px">Классы</h3><div id="classes"></div></div><div class="card"><h3 style="margin:0 0 8px">Расы</h3><div id="races"></div></div></div>'
+  + '<div class="card"><h3 style="margin:0 0 8px">Выводы</h3><div id="insights" class="muted"></div></div>'
+  + '<script>'
+  + 'const SRC = ' + JSON.stringify(src) + ';'
+  + 'const QUESTIONS = SRC.QUESTIONS; const CLASSES = SRC.CLASSES; const RACES = SRC.RACES;'
+  + 'const state = {scores:{}, align:{law:0,good:0}, raceScores:{}, backstoryTag:null, itemTag:null, ruleset:"2014", homebrew:false, intent:"self", questionIds:[]};'
+  + 'function resetScores(){ state.scores={}; state.align={law:0,good:0}; state.raceScores={}; state.backstoryTag=null; state.itemTag=null; }'
+  + 'function buildQuestionIds(n){ const setup=QUESTIONS.filter(q=>q.pack===0).map(q=>q.id).sort((a,b)=>a-b); const rest=QUESTIONS.filter(q=>q.pack!==0).sort((a,b)=>a.pack-b.pack||a.id-b.id).map(q=>q.id); const need=Math.max(0,n-setup.length); return setup.concat(rest.slice(0,need)); }'
+  + 'function withIntentScores(scores){ if(state.intent==="opposite"){ const out={}; for(const k in (scores||{})) out[k]=-(scores[k]); return out; } if(state.intent==="enhanced"){ const out={}; for(const k in (scores||{})) out[k]=scores[k]*1.35; return out; } return Object.assign({}, scores||{}); }'
+  + 'function scoreClasses(){ const scores=withIntentScores(state.scores); return Object.values(CLASSES).map(function(cls){ let score=0; const tr=cls.traits||{}; for(const trait in tr) score += (scores[trait]||0)*tr[trait]; return {id:cls.id,name:cls.name,score:score}; }).sort(function(a,b){return b.score-a.score;}); }'
+  + 'function scoreRaces(){ const scores=withIntentScores(state.scores); return Object.values(RACES).map(function(r){ let score=(state.raceScores[r.id]||0)*2; const tr=r.traits||{}; for(const trait in tr) score += (scores[trait]||0)*tr[trait]*0.5; return {id:r.id,name:r.name,score:score}; }).sort(function(a,b){return b.score-a.score;}); }'
+  + 'function buildResult(){ const classes=scoreClasses(); const races=scoreRaces(); return {top:classes[0]||{id:"none",name:"None"}, races:races}; }'
+  + 'function simulate(n,runs,intentMode){ const classCounts={}, raceCounts={}; for(let i=0;i<runs;i++){ resetScores(); state.intent="self"; state.questionIds=buildQuestionIds(n); for(let qi=0;qi<state.questionIds.length;qi++){ const qid=state.questionIds[qi]; const q=QUESTIONS.find(function(x){return x.id===qid;}); if(!q) continue; const opt=q.options[Math.floor(Math.random()*q.options.length)]; if(opt.intent){ if(intentMode==="all") state.intent=opt.intent; else state.intent=intentMode; } if(opt.ruleset) state.ruleset=opt.ruleset; if(typeof opt.homebrew==="boolean") state.homebrew=opt.homebrew; const w=(typeof opt.w==="number"?opt.w:1); if(opt.scores){ for(const k in opt.scores){ const v=opt.scores[k]; state.scores[k]=(state.scores[k]||0)+(v*w); if(k==="faith") state.scores.divine=(state.scores.divine||0)+(v*w); if(k==="divine") state.scores.faith=(state.scores.faith||0)+(v*w); } } if(opt.align){ state.align.law += (opt.align.law||0)*w; state.align.good += (opt.align.good||0)*w; } if(opt.race){ state.raceScores[opt.race]=(state.raceScores[opt.race]||0)+(1*w); } if(opt.backstory) state.backstoryTag=opt.backstory; } if(intentMode!=="all") state.intent=intentMode; const r=buildResult(); const c=r.top&&r.top.id?r.top.id:"none"; const rc=r.races[0]&&r.races[0].id?r.races[0].id:"none"; classCounts[c]=(classCounts[c]||0)+1; raceCounts[rc]=(raceCounts[rc]||0)+1; } function fmt(obj,dict){ return Object.keys(obj).map(function(k){ return {id:k,name:(dict[k]&&dict[k].name)||k,count:obj[k],pct:+(obj[k]/runs*100).toFixed(2)}; }).sort(function(a,b){return b.count-a.count;}); } return {classRows:fmt(classCounts,CLASSES), raceRows:fmt(raceCounts,RACES)}; }'
+  + 'function renderTable(rows,runs){ const max=rows[0]?rows[0].pct:1; return "<table><thead><tr><th>Имя</th><th>График</th><th>%</th><th>Дорог</th></tr></thead><tbody>"+rows.map(function(r){ return "<tr><td>"+r.name+"</td><td><div class=\\"barwrap\\"><div class=\\"bar\\" style=\\"width:"+((r.pct/max*100).toFixed(1))+"%\\"></div></div></td><td>"+r.pct.toFixed(2)+"%</td><td>"+r.count+" / "+runs+"</td></tr>"; }).join("")+"</tbody></table>"; }'
+  + 'function run(){ const n=Number(document.getElementById("milestone").value); const intentMode=document.getElementById("intent").value; const runs=Number(document.getElementById("runs").value); const status=document.getElementById("status"); status.textContent="Считаю..."; setTimeout(function(){ const t0=performance.now(); const res=simulate(n,runs,intentMode); const ms=Math.round(performance.now()-t0); document.getElementById("classes").innerHTML=renderTable(res.classRows,runs); document.getElementById("races").innerHTML=renderTable(res.raceRows,runs); const topC=res.classRows[0]; const lowC=res.classRows[res.classRows.length-1]; const topR=res.raceRows[0]; const lowR=res.raceRows[res.raceRows.length-1]; document.getElementById("kpis").innerHTML = "<div class=\\"box\\"><div class=\\"n\\">"+runs+"</div><div class=\\"l\\">прогонов</div></div><div class=\\"box\\"><div class=\\"n\\">"+n+"</div><div class=\\"l\\">вопросов (рубеж)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topC?topC.name:"—")+"</div><div class=\\"l\\">топ класс ("+(topC?topC.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topR?topR.name:"—")+"</div><div class=\\"l\\">топ раса ("+(topR?topR.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+ms+"ms</div><div class=\\"l\\">время расчёта</div></div>"; const insights=[]; if(topC) insights.push("<span class=\\"pill\\">Класс-доминант</span> "+topC.name+": "+topC.pct.toFixed(2)+"% ("+topC.count+"/"+runs+")."); if(lowC) insights.push("<span class=\\"pill\\">Редкий класс</span> "+lowC.name+": "+lowC.pct.toFixed(2)+"% ("+lowC.count+"/"+runs+")."); if(topR) insights.push("<span class=\\"pill\\">Раса-доминант</span> "+topR.name+": "+topR.pct.toFixed(2)+"% ("+topR.count+"/"+runs+")."); if(lowR) insights.push("<span class=\\"pill\\">Редкая раса</span> "+lowR.name+": "+lowR.pct.toFixed(2)+"% ("+lowR.count+"/"+runs+")."); if(intentMode==="all") insights.push("<span class=\\"pill\\">Важно</span> Режим \\"Все\\" смешивает intent (self/enhanced/opposite), потому что вопрос intent выбирается случайно. Для чистого сравнения выбери конкретный intent."); else insights.push("<span class=\\"pill\\">Режим</span> Фиксирован intent = "+intentMode+"."); document.getElementById("insights").innerHTML = insights.map(function(x){ return "<div style=\\"margin:6px 0\\">"+x+"</div>"; }).join(""); status.textContent="Готово"; },20); }'
+  + 'document.getElementById("run").addEventListener("click", run); run();'
+  + '</' + 'script></body></html>';
   const w = window.open('', '_blank');
   if(!w){ alert('Popup blocked. Разреши pop-up для этой страницы.'); return; }
   w.document.write(html); w.document.close();
 }
-
 
 function openRefAnal(){
   const data = {
