@@ -1031,7 +1031,6 @@
 
           <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="window.toggleDebugOverlay && window.toggleDebugOverlay()">Debug</button>
           <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="openRoadsReport()">Шансы</button>
-          <details open style="margin:6px 0 0; font-size:11px; color:var(--muted); background:rgba(0,0,0,0.04); border:1px solid var(--line); border-radius:8px; padding:6px 8px;"><summary style="cursor:pointer; user-select:none; font-weight:700;">NOTE (Exp)</summary><div style="margin-top:4px; line-height:1.35;">Exp: полная версия (тест+конструктор+рандом+прототип). Логика старее Minimal/Stable; не синхронизирован с последними правками.</div></details>
 
           <div class="dev-menu-panel" id="devMenuPanel" style="min-width:320px;">
 
@@ -8888,6 +8887,11 @@ function openRoadsReport(){
 
 
 
+
+<details style="margin:10px 14px 18px; font-size:11px; color:#7a7268; opacity:.85;">
+  <summary style="cursor:pointer; user-select:none;">NOTE (Exp)</summary>
+  <div style="margin-top:6px; line-height:1.45; max-width:980px;">Логика: полная версия (тест+конструктор+рандом+прототип). Старее Minimal/Stable по скорингу (нет sqrt-сглаживания, нормализации бюджета трейтов, experience-фильтра, MBTI/архетип-бонусов в новом виде).<br>Работает: основной функционал exp, Шансы/Сравнение.<br>Риски: баланс/логика отличаются от обновлённого Minimal; возможны редкие/мёртвые исходы.<br>Связь: feature-rich версия; Minimal — тест; Stable — реструктурированный Minimal.</div>
+</details>
 </body>
 
 </html>
