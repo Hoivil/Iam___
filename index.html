@@ -497,7 +497,8 @@
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="toggleEditor()">🎨 Редактор</button>
         <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="clearCacheAndReload()" title="Очистит кэш импорта/настроек и перезагрузит страницу">↻ Сбросить кэш и обновить</button>
 <div class="dev-menu" id="devMenu">
-          <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="window.toggleDebugOverlay && window.toggleDebugOverlay()">Debug</button>
+          <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="window.toggleDebugOverlay && window.toggleDebugOverlay()">Debug</button>
+          <button class="btn" style="padding:7px 10px; font-size:13px;" onclick="openRoadsReport()">Шансы</button>
           <div class="dev-menu-panel" id="devMenuPanel" style="min-width:320px;">
             <div style="padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line);">Версии проекта</div>
             <a data-dev-target="minimal" href="./minimal/index.html" style="display:block; padding:10px 12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line);">
@@ -3576,6 +3577,67 @@ renderFigureSubcats();
 renderFigures();
 renderSavedCharacters();
 showScreen("home");
+
+function openRoadsReport(){
+  const snap = JSON.parse(JSON.stringify(state));
+  const runs = 1500;
+  const milestones = [15,30,50];
+  function simulate(n){
+    const classCounts={}, raceCounts={};
+    for(let i=0;i<runs;i++){
+      resetScores();
+      state.packSize=n; state.questionIds=buildQuestionIds(n); state.current=0; state.answers={}; state.intent=state.intent||'self';
+      for(const qid of state.questionIds){
+        const q=QUESTIONS.find(x=>x.id===qid); if(!q) continue;
+        const opt=q.options[Math.floor(Math.random()*q.options.length)];
+        state.answers[qid]=q.options.indexOf(opt);
+        if(opt.playAs) state.playAs=opt.playAs;
+        if(opt.intent) state.intent=opt.intent;
+        if(opt.ruleset) state.ruleset=opt.ruleset;
+        if(typeof opt.startLevel==='number') state.startLevel=opt.startLevel;
+        if(typeof opt.homebrew==='boolean') state.homebrew=opt.homebrew;
+        const w=(typeof opt.w==='number'?opt.w:1);
+        if(opt.scores){ for(const [k,v] of Object.entries(opt.scores)){ state.scores[k]=(state.scores[k]||0)+(v*w); if(k==='faith') state.scores.divine=(state.scores.divine||0)+(v*w); if(k==='divine') state.scores.faith=(state.scores.faith||0)+(v*w); } }
+        if(opt.align){ state.align.law += (opt.align.law||0)*w; state.align.good += (opt.align.good||0)*w; }
+        if(opt.race){ state.raceScores[opt.race]=(state.raceScores[opt.race]||0)+(1*w); }
+        if(opt.backstory) state.backstoryTag=opt.backstory;
+        if(opt.itemTag) state.itemTag=opt.itemTag;
+      }
+      const r=buildResult();
+      const c=r.top.id; const rc=r.races[0].id;
+      classCounts[c]=(classCounts[c]||0)+1; raceCounts[rc]=(raceCounts[rc]||0)+1;
+    }
+    const fmt = (obj)=>Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v,p:+(v/runs*100).toFixed(1)}));
+    return {n, classes:fmt(classCounts), races:fmt(raceCounts)};
+  }
+  let data;
+  try { data = milestones.map(simulate); }
+  finally {
+    for (const k of Object.keys(state)) delete state[k];
+    Object.assign(state, snap);
+  }
+  const esc2 = (s)=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  function table(title, rows){
+    const max = rows[0]?.p || 1;
+    return `<h3 style="margin:14px 0 8px">${esc2(title)}</h3>` + rows.map(r=>`
+      <div style="display:grid;grid-template-columns:120px 1fr 160px;gap:8px;align-items:center;margin:4px 0;">
+        <div style="font-size:12px">${esc2(r.k)}</div>
+        <div style="background:#efe7d8;border-radius:999px;height:12px;overflow:hidden"><div style="height:100%;width:${(r.p/max*100).toFixed(1)}%;background:#8b5e3c"></div></div>
+        <div style="font-size:12px;color:#6a6257">${r.p.toFixed(1)}% (${r.v}/${runs} дорог)</div>
+      </div>`).join('');
+  }
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Roads / Chances</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:20px;background:#f7f4ee;color:#2f2a24} .card{background:#fffaf2;border:1px solid #dccfb8;border-radius:12px;padding:16px;margin:12px 0} .muted{color:#6a6257;font-size:12px}</style></head>
+  <body>
+    <h1 style="margin:0 0 6px">Распределение результатов (Stable)</h1>
+    <div class="muted">"Дороги" = симулированные случайные прохождения теста. ${runs} прогонов на рубеж. % = доля прогонов, где класс/раса стал топ-результатом.</div>
+    ${data.map(d=>`<div class="card"><h2 style="margin:0 0 6px">Рубеж: ${d.n} вопросов</h2>${table('Классы', d.classes)}${table('Расы', d.races)}</div>`).join('')}
+  </body></html>`;
+  const w = window.open('', '_blank');
+  if(!w){ alert('Popup blocked. Разреши pop-up для этой страницы.'); return; }
+  w.document.write(html); w.document.close();
+}
+
 </script>
 <div id="vd-line-x"></div>
 <div id="vd-line-y"></div>
