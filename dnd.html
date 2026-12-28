@@ -5624,7 +5624,7 @@ function renderResult(){
   const baseBg = base && base.background ? base.background.name : null;
   const baseAlign = base ? base.align : null;
   const antipodeCard = antiTop ? `
-    <button onclick="toggleAntipodeView()" style="flex:0 0 200px; width:200px; min-width:180px; align-self:stretch; border:1px solid ${showingAntipode ? 'var(--accent)' : 'var(--line)'}; border-radius:18px; background:linear-gradient(180deg, var(--bg2), var(--card)); padding:16px; cursor:pointer; text-align:left; color:var(--ink); box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+    <button onclick="toggleAntipodeView()" style="flex:0 0 220px; width:220px; min-width:220px; aspect-ratio:1 / 1; align-self:flex-start; border:1px solid ${showingAntipode ? 'var(--accent)' : 'var(--line)'}; border-radius:18px; background:linear-gradient(180deg, var(--bg2), var(--card)); padding:16px; cursor:pointer; text-align:left; color:var(--ink); box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between; gap:10px; overflow:auto;">
       <div>
         <div class="small muted" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">${showingAntipode ? 'Ваш результат' : 'Антипод'}</div>
         <div style="font-weight:800; font-size:20px; line-height:1.2; margin-bottom:10px;">${escapeHtml(showingAntipode ? (base.top?.name||'—') : antiTop.name)}</div>
