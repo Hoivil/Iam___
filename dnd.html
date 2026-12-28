@@ -5686,14 +5686,9 @@ function renderResult(){
     </div>
 
         ${hasMore ? `
-    <div class="note" style="margin:12px 0 0; padding:12px 14px; border:1px solid var(--accent2); background:linear-gradient(180deg, var(--bg2), var(--card));">
-      <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
-        <div>
-          <div style="font-weight:700; margin-bottom:2px;">Можно точнее</div>
-          <div class="small muted">Ещё несколько вопросов — и образ станет точнее.</div>
-        </div>
-        <button class="btn primary" onclick="continueQuiz()">${nextLabel}</button>
-      </div>
+    <div class="note" role="button" tabindex="0" onclick="continueQuiz()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();continueQuiz();}" style="margin:12px 0 0; padding:12px 14px; border:1px solid var(--accent2); background:linear-gradient(180deg, var(--bg2), var(--card)); cursor:pointer;">
+      <div style="font-weight:700; margin-bottom:2px;">Можно точнее</div>
+      <div class="small muted">Ещё несколько вопросов — и образ станет точнее. Нажми, чтобы продолжить.</div>
     </div>` : ''}
 
     <details style="margin:12px 0 0;">
