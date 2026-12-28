@@ -5617,18 +5617,32 @@ function renderResult(){
 
   const antiData = (base && base.antipode) ? base.antipode : (r && r.antipode ? r.antipode : null);
   const antiTop = antiData && antiData.top ? antiData.top : null;
+  const antiRace = antiData && antiData.races && antiData.races[0] ? antiData.races[0].name : null;
+  const antiBg = antiData && antiData.background ? antiData.background.name : null;
+  const antiAlign = antiData ? antiData.align : null;
+  const baseRace = base && base.races && base.races[0] ? base.races[0].name : null;
+  const baseBg = base && base.background ? base.background.name : null;
+  const baseAlign = base ? base.align : null;
   const antipodeCard = antiTop ? `
-    <button onclick="toggleAntipodeView()" style="flex:0 0 170px; width:170px; min-height:170px; align-self:flex-start; border:1px solid ${showingAntipode ? 'var(--accent)' : 'var(--line)'}; border-radius:18px; background:linear-gradient(180deg, var(--bg2), var(--card)); padding:14px; cursor:pointer; text-align:left; color:var(--ink); box-shadow:0 4px 14px rgba(0,0,0,.04);">
-      <div class="small muted" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">${showingAntipode ? 'Ваш результат' : 'Антипод'}</div>
-      <div style="font-weight:800; font-size:18px; line-height:1.2; margin-bottom:6px;">${escapeHtml(showingAntipode ? (base.top?.name||'—') : antiTop.name)}</div>
-      <div class="small muted" style="line-height:1.45;">${showingAntipode ? 'Вернуться к своему образу' : 'Контрастный образ. Нажми, чтобы посмотреть.'}</div>
-      <div style="margin-top:12px; font-size:12px; font-weight:700; color:var(--accent);">${showingAntipode ? '← Назад' : 'Открыть →'}</div>
+    <button onclick="toggleAntipodeView()" style="flex:0 0 200px; width:200px; min-width:180px; align-self:stretch; border:1px solid ${showingAntipode ? 'var(--accent)' : 'var(--line)'}; border-radius:18px; background:linear-gradient(180deg, var(--bg2), var(--card)); padding:16px; cursor:pointer; text-align:left; color:var(--ink); box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+      <div>
+        <div class="small muted" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">${showingAntipode ? 'Ваш результат' : 'Антипод'}</div>
+        <div style="font-weight:800; font-size:20px; line-height:1.2; margin-bottom:10px;">${escapeHtml(showingAntipode ? (base.top?.name||'—') : antiTop.name)}</div>
+        <div class="small muted" style="line-height:1.7;">
+          <div><span style="color:var(--ink);">Раса:</span> ${escapeHtml(showingAntipode ? (baseRace||'—') : (antiRace||'—'))}</div>
+          <div><span style="color:var(--ink);">Мировоззрение:</span> ${escapeHtml(showingAntipode ? (baseAlign||'—') : (antiAlign||'—'))}</div>
+          <div><span style="color:var(--ink);">Предыстория:</span> ${escapeHtml(showingAntipode ? (baseBg||'—') : (antiBg||'—'))}</div>
+        </div>
+      </div>
+      <div style="font-size:12px; font-weight:700; color:var(--accent);">${showingAntipode ? '← Назад к своему' : 'Открыть антипод →'}</div>
     </button>` : '';
 
   document.getElementById("resultCard").innerHTML = `
     ${figureNote}
     ${showingAntipode ? `<div class="note" style="margin:0 0 12px; border-color:var(--accent2);"><strong>Режим антипода:</strong> это контрастный образ, собранный как зеркальная противоположность твоих ответов.</div>` : ``}
-    <div style="border:1px solid var(--line); border-radius:18px; overflow:hidden; background:linear-gradient(180deg, color-mix(in srgb, var(--bg2) 70%, transparent), var(--card));">
+    <div style="display:flex; gap:14px; align-items:stretch; flex-wrap:wrap;">
+    <div style="flex:1; min-width:min(100%, 560px);">
+    <div style="border:1px solid var(--line); border-radius:18px; overflow:hidden; background:linear-gradient(180deg, color-mix(in srgb, var(--bg2) 70%, transparent), var(--card)); height:100%;">
       <div style="padding:18px 18px 14px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:flex-start; justify-content:flex-start; flex-wrap:wrap;">
         <div style="display:flex; gap:14px; align-items:flex-start; min-width:0; flex:1 1 320px;">
           <div style="width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:32px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);flex:0 0 auto;">${cls.icon}</div>
@@ -5638,7 +5652,6 @@ function renderResult(){
             <p style="margin:6px 0 0; color:var(--muted);">${cls.tagline}</p>
           </div>
         </div>
-        ${antipodeCard}
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-start; margin-left:auto;">
           <span class="badge">⚔️ ${cls.difficulty}</span>
           <span class="badge">🧭 ${r.align}</span>
@@ -5667,6 +5680,9 @@ function renderResult(){
           <div class="small muted">${r.background ? r.background.desc : ''}</div>
         </div>
       </div>
+    </div>
+    </div>
+    ${antipodeCard}
     </div>
 
         ${hasMore ? `
