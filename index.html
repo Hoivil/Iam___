@@ -5624,7 +5624,7 @@ function renderResult(){
   const baseBg = base && base.background ? base.background.name : null;
   const baseAlign = base ? base.align : null;
   const antipodeCard = antiTop ? `
-    <button id="antipodeSquareBtn" onclick="toggleAntipodeView()" style="align-self:stretch; aspect-ratio:1 / 1; width:auto; min-width:140px; flex:0 0 auto; border:1px solid ${showingAntipode ? 'var(--accent)' : 'var(--line)'}; border-radius:18px; background:linear-gradient(180deg, var(--bg2), var(--card)); padding:16px; cursor:pointer; text-align:left; color:var(--ink); box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between; gap:10px; overflow:auto; box-sizing:border-box;">
+    <button id="antipodeSquareBtn" onclick="toggleAntipodeView()" style="align-self:stretch; aspect-ratio:1 / 1; width:auto; min-width:180px; flex:0 0 auto; border:1px solid ${showingAntipode ? 'var(--accent)' : 'var(--line)'}; border-radius:18px; background:linear-gradient(180deg, var(--bg2), var(--card)); padding:16px; cursor:pointer; text-align:left; color:var(--ink); box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between; gap:10px; overflow:auto; box-sizing:border-box;">
       <div>
         <div class="small muted" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">${showingAntipode ? 'Ваш результат' : 'Антипод'}</div>
         <div style="font-weight:800; font-size:20px; line-height:1.2; margin-bottom:10px;">${escapeHtml(showingAntipode ? (base.top?.name||'—') : antiTop.name)}</div>
@@ -5641,6 +5641,8 @@ function renderResult(){
     ${figureNote}
     ${showingAntipode ? `<div class="note" style="margin:0 0 12px; border-color:var(--accent2);"><strong>Режим антипода:</strong> это контрастный образ, собранный как зеркальная противоположность твоих ответов.</div>` : ``}
     <div style="border:1px solid var(--line); border-radius:18px; overflow:hidden; background:linear-gradient(180deg, color-mix(in srgb, var(--bg2) 70%, transparent), var(--card));">
+      <div style="display:flex; align-items:stretch; border-bottom:1px solid var(--line);">
+        <div id="resultMainCol" style="flex:1; min-width:0;">
       <div id="resultHeaderRow" style="padding:18px 18px 14px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:stretch; justify-content:flex-start; flex-wrap:wrap;">
         <div style="display:flex; gap:14px; align-items:flex-start; min-width:0; flex:1 1 320px;">
           <div style="width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:32px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);flex:0 0 auto;">${cls.icon}</div>
@@ -5650,14 +5652,13 @@ function renderResult(){
             <p style="margin:6px 0 0; color:var(--muted);">${cls.tagline}</p>
           </div>
         </div>
-        ${antipodeCard}
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-start; margin-left:auto;">
           <span class="badge">⚔️ ${cls.difficulty}</span>
           <span class="badge">🧭 ${r.align}</span>
         </div>
       </div>
 
-      <div style="padding:16px 18px; border-bottom:1px solid var(--line);">
+      <div style="padding:16px 18px;">
         <p style="margin:0 0 8px 0; font-size:15px; line-height:1.6;">${charDesc}</p>
         <p style="margin:0; color:var(--muted); line-height:1.6;">${whyLike}</p>
       </div>
@@ -5677,6 +5678,11 @@ function renderResult(){
           <div class="small muted" style="margin-bottom:6px;">📜 Предыстория</div>
           <div style="font-weight:700; margin-bottom:4px;">${r.background ? r.background.name.replace(/ \(.+\)/,'') : '—'}</div>
           <div class="small muted">${r.background ? r.background.desc : ''}</div>
+        </div>
+      </div>
+        </div>
+        <div style="flex:0 0 auto; padding:14px; border-left:1px solid var(--line); display:flex; align-items:stretch;">
+          ${antipodeCard}
         </div>
       </div>
     </div>
@@ -5716,14 +5722,17 @@ function renderResult(){
       <p style="margin:10px 0 0; color:var(--muted);">${r.items}</p>
     </details>
   `;
-  requestAnimationFrame(() => {
+  const sizeAntipode = () => {
     const btn = document.getElementById('antipodeSquareBtn');
-    const row = document.getElementById('resultHeaderRow');
-    if (btn && row) {
-      const h = Math.round(row.getBoundingClientRect().height - 36);
-      if (h > 120) { btn.style.width = h + 'px'; btn.style.minWidth = h + 'px'; btn.style.flex = '0 0 ' + h + 'px'; }
+    const col = document.getElementById('resultMainCol');
+    if (btn && col) {
+      const h = Math.round(col.getBoundingClientRect().height - 28);
+      if (h > 140) { btn.style.width = h + 'px'; btn.style.minWidth = h + 'px'; btn.style.maxWidth = h + 'px'; btn.style.flex = '0 0 ' + h + 'px'; btn.style.height = h + 'px'; }
     }
-  });
+  };
+  requestAnimationFrame(() => requestAnimationFrame(sizeAntipode));
+  setTimeout(sizeAntipode, 60);
+  setTimeout(sizeAntipode, 250);
 }
 
 
