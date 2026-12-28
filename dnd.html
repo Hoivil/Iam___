@@ -3094,11 +3094,11 @@ const ALIGNMENTS = [
       {text:"Положусь на интуицию и силу, которая сама просится наружу.", scores:{"arcane":1,"charm":1,"spotlight":2,"rage":1}}
     ]},
   { id:161, pack:1, tag:"nature",
-    text:"Тебя оставили одного на краю дикой местности. Что ты сделаешь?",
+    text:"Ты остаёшься один на один с дикой природой. Что для тебя естественная реакция?",
     options:[
       {text:"Спокойно прочитаю следы, ветер и местность.", scores:{"nature":2,"finesse":1,"martial":1}, race:"elf"},
       {text:"Разведу огонь, устрою лагерь и выживу любой ценой.", scores:{"nature":1,"guard":1,"martial":2,"rage":1}, race:"goliath"},
-      {text:"Почувствую это место как живое и найду с ним общий язык.", scores:{"nature":2,"faith":1,"charm":1}, race:"halfling"},
+      {text:"Остановлюсь, прислушаюсь к месту и постараюсь действовать в его ритме.", scores:{"nature":2,"faith":1,"charm":1}, race:"halfling"},
       {text:"Мне будет неуютно. Я лучше вернусь к людям и плану.", scores:{"social":1,"lore":1,"charm":1}, race:"human"}
     ]},
   { id:162, pack:1, tag:"identity",
@@ -5382,10 +5382,13 @@ function buildResult(){
   return result;
 }
 
+function toggleAntipodeView(){ state.showAntipode = !state.showAntipode; renderResult(); }
+
 function finishQuiz(){
 
 
   state.result = buildResult();
+  state.showAntipode = false;
 
 
   renderResult();
@@ -5406,12 +5409,16 @@ function finishQuiz(){
 function renderResult(){
 
 
-  const r = state.result;
+  const base = state.result;
+  const antipode = base && base.antipode;
+  const showingAntipode = !!state.showAntipode && !!antipode;
+  const r = showingAntipode ? { ...antipode, antipode: base, original: antipode.original || base.original, pickedFigure: null, backgrounds: antipode.backgrounds || null, items: antipode.items || null } : base;
   if (r && !r.backgrounds) {
     const bgList = scoreBackgrounds(r.top, r.races?.[0], r.align, r.backstoryTag).slice(0,3).map(x=>x.b);
     r.backgrounds = bgList;
     if (!r.background && bgList[0]) r.background = bgList[0];
   }
+  if (r && !r.items) r.items = starterItems(r.top, state.itemTag);
 
 
   const cls = r.top;
@@ -5608,8 +5615,21 @@ function renderResult(){
 
 
 
+  const antiData = (base && base.antipode) ? base.antipode : (r && r.antipode ? r.antipode : null);
+  const antiTop = antiData && antiData.top ? antiData.top : null;
+  const antipodeCard = antiTop ? `
+    <button onclick="toggleAntipodeView()" style="flex:0 0 170px; width:170px; min-height:170px; align-self:flex-start; border:1px solid ${showingAntipode ? 'var(--accent)' : 'var(--line)'}; border-radius:18px; background:linear-gradient(180deg, var(--bg2), var(--card)); padding:14px; cursor:pointer; text-align:left; color:var(--ink); box-shadow:0 4px 14px rgba(0,0,0,.04);">
+      <div class="small muted" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">${showingAntipode ? 'Ваш результат' : 'Антипод'}</div>
+      <div style="font-weight:800; font-size:18px; line-height:1.2; margin-bottom:6px;">${escapeHtml(showingAntipode ? (base.top?.name||'—') : antiTop.name)}</div>
+      <div class="small muted" style="line-height:1.45;">${showingAntipode ? 'Вернуться к своему образу' : 'Контрастный образ. Нажми, чтобы посмотреть.'}</div>
+      <div style="margin-top:12px; font-size:12px; font-weight:700; color:var(--accent);">${showingAntipode ? '← Назад' : 'Открыть →'}</div>
+    </button>` : '';
+
   document.getElementById("resultCard").innerHTML = `
+  <div style="display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;">
+    <div style="flex:1; min-width:min(100%, 620px);">
     ${figureNote}
+    ${showingAntipode ? `<div class="note" style="margin:0 0 12px; border-color:var(--accent2);"><strong>Режим антипода:</strong> это контрастный образ, собранный как зеркальная противоположность твоих ответов.</div>` : ``}
     <div style="border:1px solid var(--line); border-radius:18px; overflow:hidden; background:linear-gradient(180deg, color-mix(in srgb, var(--bg2) 70%, transparent), var(--card));">
       <div style="padding:18px 18px 14px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;">
         <div style="display:flex; gap:14px; align-items:flex-start; min-width:0;">
@@ -5650,26 +5670,7 @@ function renderResult(){
       </div>
     </div>
 
-        ${(() => {
-      const a = r.antipode;
-      if (!a || !a.top) return '';
-      const aRace = a.races && a.races[0] ? a.races[0].name : '—';
-      const aBg = a.background ? a.background.name : '—';
-      const same = a.top.id === cls.id ? ' (контраст мягкий — профиль получился очень ровным)' : '';
-      return `
-    <div class="note" style="margin:12px 0 0; padding:12px 14px; border:1px solid var(--line); background:linear-gradient(180deg, var(--bg2), var(--card));">
-      <div style="font-weight:700; margin-bottom:6px;">Антипод — контрастный образ${same}</div>
-      <div class="small muted" style="margin-bottom:8px;">Не твой результат, а зеркальный контраст по твоим ответам. Интересно, если хочется попробовать «поиграть не как я».</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <span class="pill">Класс: <strong>${escapeHtml(a.top.name)}</strong></span>
-        <span class="pill">Раса: <strong>${escapeHtml(aRace)}</strong></span>
-        <span class="pill">Мировоззрение: <strong>${escapeHtml(a.align||'—')}</strong></span>
-        <span class="pill">Предыстория: <strong>${escapeHtml(aBg)}</strong></span>
-      </div>
-    </div>`;
-    })()}
-
-${hasMore ? `
+        ${hasMore ? `
     <div class="note" style="margin:12px 0 0; padding:12px 14px; border:1px solid var(--accent2); background:linear-gradient(180deg, var(--bg2), var(--card));">
       <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
         <div>
@@ -5708,6 +5709,9 @@ ${hasMore ? `
       <summary style="cursor:pointer; font-weight:700; color:var(--muted);">Стартовое снаряжение</summary>
       <p style="margin:10px 0 0; color:var(--muted);">${r.items}</p>
     </details>
+    </div>
+    ${antipodeCard}
+  </div>
   `;
 }
 
