@@ -5626,21 +5626,20 @@ function renderResult(){
     </button>` : '';
 
   document.getElementById("resultCard").innerHTML = `
-  <div style="display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;">
-    <div style="flex:1; min-width:min(100%, 620px);">
     ${figureNote}
     ${showingAntipode ? `<div class="note" style="margin:0 0 12px; border-color:var(--accent2);"><strong>Режим антипода:</strong> это контрастный образ, собранный как зеркальная противоположность твоих ответов.</div>` : ``}
     <div style="border:1px solid var(--line); border-radius:18px; overflow:hidden; background:linear-gradient(180deg, color-mix(in srgb, var(--bg2) 70%, transparent), var(--card));">
-      <div style="padding:18px 18px 14px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;">
-        <div style="display:flex; gap:14px; align-items:flex-start; min-width:0;">
+      <div style="padding:18px 18px 14px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:flex-start; justify-content:flex-start; flex-wrap:wrap;">
+        <div style="display:flex; gap:14px; align-items:flex-start; min-width:0; flex:1 1 320px;">
           <div style="width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:32px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);flex:0 0 auto;">${cls.icon}</div>
           <div style="min-width:0;">
-            <div class="small muted" style="letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">Твой персонаж</div>
+            <div class="small muted" style="letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">${showingAntipode ? 'Антипод' : 'Твой персонаж'}</div>
             <h2 style="margin:0; font-size:30px; line-height:1.1;">${cls.name}</h2>
             <p style="margin:6px 0 0; color:var(--muted);">${cls.tagline}</p>
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-start;">
+        ${antipodeCard}
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-start; margin-left:auto;">
           <span class="badge">⚔️ ${cls.difficulty}</span>
           <span class="badge">🧭 ${r.align}</span>
         </div>
@@ -5709,9 +5708,6 @@ function renderResult(){
       <summary style="cursor:pointer; font-weight:700; color:var(--muted);">Стартовое снаряжение</summary>
       <p style="margin:10px 0 0; color:var(--muted);">${r.items}</p>
     </details>
-    </div>
-    ${antipodeCard}
-  </div>
   `;
 }
 
