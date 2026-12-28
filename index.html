@@ -7618,7 +7618,12 @@ renderSavedCharacters();
 showScreen("home");
 
 
-try{ window.state=state; window.QUESTIONS=QUESTIONS; window.CLASSES=CLASSES; window.RACES=RACES; window.ALIGNMENTS=ALIGNMENTS; }catch(e){}
+try{ window.state=state; }catch(e){}
+try{ window.QUESTIONS=QUESTIONS; }catch(e){}
+try{ window.CLASSES=CLASSES; }catch(e){}
+try{ window.RACES=RACES; }catch(e){}
+try{ window.ALIGNMENTS=ALIGNMENTS; }catch(e){}
+try{ window.buildResult=buildResult; }catch(e){}
 function openRoadsReport(){
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>Аналитика / Шансы</title>'
   + '<style>'
