@@ -1480,8 +1480,8 @@
       <div class="brand">
                 <span style="font-weight:700; font-size:14px; color:var(--muted);">Iam___</span>
         <div style="display:inline-flex; gap:6px; align-items:center; margin-left:8px;">
-          <a href="https://hoivil.github.io/Iam___/minimal/" style="padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--bg2); color:var(--muted); font-size:12px; font-weight:700; text-decoration:none;">Minimal</a>
-          <a href="https://hoivil.github.io/Iam___/stable/" style="padding:4px 10px; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); font-size:12px; font-weight:700; text-decoration:none;">Old</a>
+          <a href="https://hoivil.github.io/Iam___/minimal/" style="padding:4px 10px; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); font-size:12px; font-weight:700; text-decoration:none;">Minimal</a>
+          <a href="https://hoivil.github.io/Iam___/stable/" style="padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--bg2); color:var(--muted); font-size:12px; font-weight:700; text-decoration:none;">Old</a>
           <a href="https://hoivil.github.io/Iam___/" style="padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--bg2); color:var(--muted); font-size:12px; font-weight:700; text-decoration:none;">Stable</a>
         </div>
 
@@ -2723,14 +2723,6 @@ const ALIGNMENTS = [
 
 
 ﻿const QUESTIONS = [
-  { id:88, pack:0, tag:"setup",
-    text:"Сколько у тебя опыта с D&D?",
-    options:[
-      {text:"Вообще не знаю ничего про D&D.", experience:"new", ruleset:"2014", homebrew:false},
-      {text:"Немного играл(а), базу знаю.", experience:"some"},
-      {text:"Опыт есть, люблю сложные штуки.", experience:"exp"}
-    ]},
-
   { id:90, pack:0, tag:"setup",
     text:"Какая редакция правил нужна?",
     options:[
@@ -2746,292 +2738,286 @@ const ALIGNMENTS = [
       {text:"Да, homebrew ок (обсудим с мастером)", homebrew:true},
       {text:"Не знаю / решит мастер", homebrew:true},
     ]},
-  { id:100, pack:1, tag:"self", text:"Кого ты хочешь получить в результате?",
-    options:[
-      {text:"Похоже на меня — как будто это я в мире D&D.", intent:"self", scores:{"social": 1}},
-      {text:"Меня, но ярче — усилить черты, добавить смелости и чёткости.", intent:"enhanced", scores:{"charm": 1, "martial": 1}},
-      {text:"Полную противоположность — хочу примерить другого человека.", intent:"opposite", scores:{"shadow": 1, "arcane": 1}}
-    ]},
-  { id:101, pack:1, tag:"mbti", text:"После тяжёлого дня ты восстанавливаешься скорее...", textChar:"После тяжёлого дня твой персонаж восстанавливается скорее...",
+  { id:101, pack:1, tag:"mbti", text:"После тяжёлого дня ты восстанавливаешься скорее...",
     options:[
       {text:"В компании, разговоре, общем деле.", scores:{"charm": 2, "social": 1, "spotlight": 1, "mbti_e": 2}},
       {text:"В тишине, один на один со своими мыслями.", scores:{"lore": 2, "shadow": 1, "mbti_i": 2}},
       {text:"С одним близким человеком, но не с толпой.", scores:{"faith": 1, "nature": 1, "mbti_i": 1}}
     ]},
-  { id:102, pack:1, tag:"mbti", text:"Когда появляется новая идея, тебе интереснее...", textChar:"Когда появляется новая идея, твоему персонажу интереснее...",
+  { id:102, pack:1, tag:"mbti", text:"Когда появляется новая идея, тебе интереснее...",
     options:[
       {text:"Как применить её прямо сейчас, на практике.", scores:{"guard": 1, "martial": 1, "mbti_s": 2}},
       {text:"Что она значит и какие открывает возможности.", scores:{"arcane": 2, "lore": 1, "mbti_n": 2}},
       {text:"Как она повлияет на людей и историю.", scores:{"charm": 1, "faith": 1, "mbti_n": 1, "mbti_f": 1}}
     ]},
-  { id:103, pack:1, tag:"mbti", text:"В споре ты чаще опираешься на...", textChar:"В споре твой персонаж чаще опирается на...",
+  { id:103, pack:1, tag:"mbti", text:"В споре ты чаще опираешься на...",
     options:[
       {text:"Логику, факты и последствия.", scores:{"lore": 2, "arcane": 1, "mbti_t": 2}},
       {text:"Ценности, чувства людей и то, что будет по-человечески правильно.", scores:{"faith": 2, "charm": 1, "mbti_f": 2}},
       {text:"Интуицию момента: чувствую, где правда.", scores:{"nature": 1, "shadow": 1, "mbti_f": 1, "mbti_n": 1}}
     ]},
-  { id:104, pack:1, tag:"mbti", text:"Как тебе комфортнее действовать?", textChar:"Как твоему персонажу комфортнее действовать?",
+  { id:104, pack:1, tag:"mbti", text:"Как тебе комфортнее действовать?",
     options:[
       {text:"С планом, договорённостями и понятным порядком.", scores:{"guard": 2, "faith": 1, "mbti_j": 2}},
       {text:"Свободно, по ситуации, оставляя место импровизации.", scores:{"finesse": 2, "nature": 1, "mbti_p": 2}},
       {text:"Нужен общий курс, но детали я решу по ходу.", scores:{"lore": 1, "social": 1, "mbti_j": 1, "mbti_p": 1}}
     ]},
-  { id:105, pack:1, tag:"archetype", text:"Что тебя сильнее всего зовёт в приключении?", textChar:"Что сильнее всего зовёт твоего персонажа в приключении?",
+  { id:105, pack:1, tag:"archetype", text:"Что тебя сильнее всего зовёт в приключении?",
     options:[
       {text:"Защитить тех, кто не может защититься сам.", scores:{"guard": 2, "faith": 1, "arch_hero": 2, "arch_caregiver": 1}},
       {text:"Понять тайну мира и найти скрытый смысл.", scores:{"arcane": 2, "lore": 2, "arch_sage": 2, "arch_magician": 1}},
       {text:"Увидеть неизведанное и переступить границы.", scores:{"nature": 2, "finesse": 1, "arch_explorer": 2}},
       {text:"Сломать несправедливые правила и сыграть по-своему.", scores:{"shadow": 2, "rage": 1, "arch_rebel": 2}}
     ]},
-  { id:106, pack:1, tag:"archetype", text:"В компании ты естественно становишься тем, кто...", textChar:"В компании твой персонаж естественно становится тем, кто...",
+  { id:106, pack:1, tag:"archetype", text:"В компании ты естественно становишься тем, кто...",
     options:[
       {text:"Берёт ответственность и задаёт направление.", scores:{"guard": 1, "charm": 1, "spotlight": 1, "arch_ruler": 2, "arch_hero": 1}},
       {text:"Поддерживает, лечит, вдохновляет и замечает настроение.", scores:{"faith": 2, "nature": 1, "arch_caregiver": 2}},
       {text:"Замечает детали, риски и умные ходы.", scores:{"lore": 2, "finesse": 1, "arch_sage": 2}},
       {text:"Разряжает напряжение и делает момент живым.", scores:{"charm": 2, "social": 1, "arch_jester": 2}}
     ]},
-  { id:107, pack:1, tag:"archetype", text:"Какая внутренняя сила в тебе самая заметная?", textChar:"Какая внутренняя сила у твоего персонажа самая заметная?",
+  { id:107, pack:1, tag:"archetype", text:"Какая внутренняя сила в тебе самая заметная?",
     options:[
-      {text:"Воля. Я выдерживаю и не сдаюсь.", textChar:"Воля. Персонаж выдерживает и не сдаётся.", scores:{"guard": 2, "rage": 1, "arch_hero": 2}},
-      {text:"Знание. Я понимаю, как всё устроено.", textChar:"Знание. Персонаж понимает, как всё устроено.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
-      {text:"Чутьё. Я чувствую людей, природу и скрытые токи.", textChar:"Чутьё. Персонаж чувствует людей, природу и скрытые токи.", scores:{"nature": 2, "faith": 1, "arch_magician": 1, "arch_caregiver": 1}},
-      {text:"Свобода. Я не даю себя запереть в рамку.", textChar:"Свобода. Персонаж не даёт запереть себя в рамку.", scores:{"finesse": 1, "shadow": 1, "rage": 1, "arch_rebel": 2, "arch_explorer": 1}}
+      {text:"Воля. Я выдерживаю и не сдаюсь.", scores:{"guard": 2, "rage": 1, "arch_hero": 2}},
+      {text:"Знание. Я понимаю, как всё устроено.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
+      {text:"Чутьё. Я чувствую людей, природу и скрытые токи.", scores:{"nature": 2, "faith": 1, "arch_magician": 1, "arch_caregiver": 1}},
+      {text:"Свобода. Я не даю себя запереть в рамку.", scores:{"finesse": 1, "shadow": 1, "rage": 1, "arch_rebel": 2, "arch_explorer": 1}}
     ]},
-  { id:108, pack:1, tag:"shadow", text:"Твоя тёмная сторона чаще проявляется как...", textChar:"Тёмная сторона твоего персонажа чаще проявляется как...",
+  { id:108, pack:1, tag:"shadow", text:"Твоя тёмная сторона чаще проявляется как...",
     options:[
-      {text:"Контроль: мне сложно доверить важное другим.", textChar:"Контроль: персонажу сложно доверить важное другим.", scores:{"guard": 1, "lore": 1, "arch_ruler": 1, "mbti_j": 1}},
-      {text:"Избегание: я ухожу в одиночество или фантазии.", textChar:"Избегание: персонаж уходит в одиночество или фантазии.", scores:{"arcane": 1, "shadow": 1, "mbti_i": 1, "mbti_n": 1}},
-      {text:"Импульс: сначала делаю, потом думаю.", textChar:"Импульс: сначала действует, потом думает.", scores:{"rage": 2, "finesse": 1, "mbti_p": 1}},
-      {text:"Угодничество: слишком долго думаю о чужих ожиданиях.", textChar:"Угодничество: слишком долго думает о чужих ожиданиях.", scores:{"faith": 1, "charm": 1, "mbti_f": 1}}
+      {text:"Контроль: мне сложно доверить важное другим.", scores:{"guard": 1, "lore": 1, "arch_ruler": 1, "mbti_j": 1}},
+      {text:"Избегание: я ухожу в одиночество или фантазии.", scores:{"arcane": 1, "shadow": 1, "mbti_i": 1, "mbti_n": 1}},
+      {text:"Импульс: сначала делаю, потом думаю.", scores:{"rage": 2, "finesse": 1, "mbti_p": 1}},
+      {text:"Угодничество: слишком долго думаю о чужих ожиданиях.", scores:{"faith": 1, "charm": 1, "mbti_f": 1}}
     ]},
-  { id:109, pack:1, tag:"shadow", text:"Что для тебя самое страшное в приключении?", textChar:"Что для твоего персонажа самое страшное в приключении?",
+  { id:109, pack:1, tag:"shadow", text:"Что для тебя самое страшное в приключении?",
     options:[
       {text:"Потерять близких или не успеть их защитить.", scores:{"guard": 2, "faith": 1, "arch_caregiver": 1, "arch_hero": 1}},
       {text:"Быть обманутым и не увидеть правду.", scores:{"lore": 2, "shadow": 1, "arch_sage": 1}},
       {text:"Потерять свободу и оказаться запертым.", scores:{"nature": 1, "rage": 1, "finesse": 1, "arch_explorer": 1, "arch_rebel": 1}},
       {text:"Стать никем и не оставить следа.", scores:{"charm": 1, "spotlight": 1, "arch_ruler": 1, "arch_hero": 1}}
     ]},
-  { id:110, pack:1, tag:"psych", text:"Когда впереди неизвестность, ты обычно...", textChar:"Когда впереди неизвестность, твой персонаж обычно...",
+  { id:110, pack:2, tag:"psych", text:"Когда впереди неизвестность, ты обычно...",
     options:[
       {text:"Сначала наблюдаю и ищу слабое место или безопасный вход.", scores:{"finesse": 2, "shadow": 1, "mbti_s": 1, "arch_explorer": 1}},
       {text:"Беру ответственность на себя и иду первым(ой).", scores:{"guard": 2, "martial": 1, "arch_hero": 2}},
       {text:"Пытаюсь понять скрытую логику происходящего.", scores:{"arcane": 2, "lore": 1, "arch_sage": 1, "arch_magician": 1}},
       {text:"Ищу союзников и влияние — через людей решается многое.", scores:{"charm": 2, "social": 1, "arch_ruler": 1}}
     ]},
-  { id:111, pack:1, tag:"psych", text:"Что для тебя ощущается настоящим подарком?", textChar:"Что для твоего персонажа ощущается настоящим подарком?",
+  { id:111, pack:2, tag:"psych", text:"Что для тебя ощущается настоящим подарком?",
     options:[
       {text:"Чувство, что на тебя можно опереться и ты не подводишь.", scores:{"martial": 1, "guard": 2, "arch_hero": 1}},
       {text:"Знание или идея, которая меняет взгляд на мир.", scores:{"arcane": 2, "lore": 2, "arch_sage": 2}},
       {text:"Момент, когда ты зажигаешь людей и чувствуешь связь.", scores:{"charm": 2, "spotlight": 1, "arch_jester": 1}},
       {text:"Свобода выбрать свой путь без чужого разрешения.", scores:{"nature": 2, "finesse": 1, "arch_explorer": 2}}
     ]},
-  { id:112, pack:2, tag:"dnd", text:"Что в магии привлекает тебя больше?", textChar:"Что в магии привлекает твоего персонажа больше?",
+  { id:112, pack:2, tag:"dnd", text:"Что в магии привлекает тебя больше?",
     options:[
       {text:"Сила менять реальность.", scores:{"arcane": 2, "rage": 1, "arch_magician": 2}},
       {text:"Понимание законов мира.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
       {text:"Исцеление, защита и надежда.", scores:{"faith": 2, "guard": 1, "arch_caregiver": 2}},
       {text:"Магия мне интересна меньше, чем воля и сталь.", scores:{"martial": 2, "guard": 1, "mbti_s": 1}}
     ]},
-  { id:113, pack:2, tag:"dnd", text:"Твой идеальный союзник в партии — это...", textChar:"Идеальный союзник для твоего персонажа — это...",
+  { id:113, pack:2, tag:"dnd", text:"Твой идеальный союзник в партии — это...",
     options:[
       {text:"Тот, кому можно доверить спину в бою.", scores:{"guard": 2, "martial": 1, "mbti_t": 1}},
       {text:"Тот, кто поймёт шутку и поддержит разговор.", scores:{"charm": 2, "social": 1, "mbti_f": 1}},
       {text:"Тот, кто видит глубже и мыслит нестандартно.", scores:{"arcane": 1, "lore": 2, "mbti_n": 1}},
       {text:"Тот, кто не мешает идти своим путём, но появляется в нужный момент.", scores:{"shadow": 1, "nature": 1, "finesse": 1, "mbti_i": 1}}
     ]},
-  { id:114, pack:2, tag:"dnd", text:"Если бы ты был расой D&D по внутреннему ощущению, то ближе...", textChar:"Если бы твой персонаж был расой DnD по внутреннему ощущению, то ближе...",
+  { id:114, pack:2, tag:"dnd", text:"Если бы ты был расой D&D по внутреннему ощущению, то ближе...",
     options:[
       {text:"Человек — гибкость, амбиция, выбор.", scores:{"social": 1, "charm": 1, "arch_hero": 1}, race:"human"},
       {text:"Эльф — красота, долгий взгляд, интуиция.", scores:{"arcane": 1, "nature": 1, "lore": 1, "mbti_n": 1}, race:"elf"},
       {text:"Дварф — стойкость, ремесло, верность.", scores:{"guard": 2, "faith": 1, "mbti_s": 1}, race:"dwarf"},
       {text:"Тифлинг — сложность, огонь, чужая метка и своя сила.", scores:{"shadow": 2, "charm": 1, "arch_rebel": 1}, race:"tiefling"}
     ]},
-  { id:115, pack:2, tag:"dnd", text:"А какой стиль героя тебе ближе по характеру?", textChar:"А какой стиль героя ближе твоему персонажу по характеру?",
+  { id:115, pack:2, tag:"dnd", text:"А какой стиль героя тебе ближе по характеру?",
     options:[
       {text:"Паладин/клирик — служение, клятва, свет.", scores:{"faith": 2, "guard": 2, "arch_caregiver": 1, "arch_hero": 1}},
       {text:"Плут/следопыт — ловкость, путь, наблюдение.", scores:{"finesse": 2, "nature": 1, "shadow": 1, "arch_explorer": 1}},
       {text:"Волшебник/чародей — знание и сила.", scores:{"arcane": 2, "lore": 1, "arch_magician": 1, "arch_sage": 1}},
       {text:"Бард/колдун — влияние, тайна, личный магнетизм.", scores:{"charm": 2, "shadow": 1, "spotlight": 1, "arch_jester": 1, "arch_rebel": 1}}
     ]},
-  { id:116, pack:3, tag:"deep", text:"Что в тебе больше: свет или тень?", textChar:"Что в твоём персонаже больше: свет или тень?",
+  { id:116, pack:3, tag:"deep", text:"Что в тебе больше: свет или тень?",
     options:[
-      {text:"Свет — даже когда трудно, я выбираю заботу.", textChar:"Свет — даже когда трудно, персонаж выбирает заботу.", scores:{"faith": 2, "guard": 1, "mbti_f": 1}},
-      {text:"Тень — я знаю цену боли и умею с ней говорить.", textChar:"Тень — персонаж знает цену боли и умеет с ней говорить.", scores:{"shadow": 2, "lore": 1, "arch_rebel": 1}},
-      {text:"Баланс — во мне есть и то, и другое.", textChar:"Баланс — в персонаже есть и то, и другое.", scores:{"nature": 1, "arcane": 1, "social": 1}},
-      {text:"Зависит от ситуации: я не люблю простые ярлыки.", textChar:"Зависит от ситуации: персонаж не любит простые ярлыки.", scores:{"finesse": 1, "charm": 1, "mbti_p": 1}}
+      {text:"Свет — даже когда трудно, я выбираю заботу.", scores:{"faith": 2, "guard": 1, "mbti_f": 1}},
+      {text:"Тень — я знаю цену боли и умею с ней говорить.", scores:{"shadow": 2, "lore": 1, "arch_rebel": 1}},
+      {text:"Баланс — во мне есть и то, и другое.", scores:{"nature": 1, "arcane": 1, "social": 1}},
+      {text:"Зависит от ситуации: я не люблю простые ярлыки.", scores:{"finesse": 1, "charm": 1, "mbti_p": 1}}
     ]},
-  { id:117, pack:3, tag:"deep", text:"Когда кто-то плачет рядом, твоя первая реакция...", textChar:"Когда кто-то плачет рядом, первая реакция твоего персонажа...",
+  { id:117, pack:3, tag:"deep", text:"Когда кто-то плачет рядом, твоя первая реакция...",
     options:[
       {text:"Обнять, успокоить, быть рядом.", scores:{"faith": 2, "arch_caregiver": 2, "mbti_f": 1}},
       {text:"Понять причину и предложить решение.", scores:{"lore": 2, "mbti_t": 1, "arch_sage": 1}},
       {text:"Снять напряжение шуткой или отвлечь.", scores:{"charm": 2, "arch_jester": 1}},
       {text:"Дать пространство, но незаметно присмотреть.", scores:{"shadow": 1, "nature": 1, "mbti_i": 1}}
     ]},
-  { id:118, pack:3, tag:"deep", text:"Как ты относишься к правилам?", textChar:"Как твой персонаж относится к правилам?",
+  { id:118, pack:3, tag:"deep", text:"Как ты относишься к правилам?",
     options:[
       {text:"Они держат мир и защищают людей.", scores:{"guard": 2, "faith": 1, "mbti_j": 1}, align:{"law": 2, "good": 1}},
       {text:"Они полезны, пока не становятся клеткой.", scores:{"social": 1, "finesse": 1, "mbti_p": 1}},
-      {text:"Я доверяю своему моральному компасу больше, чем букве закона.", textChar:"Персонаж доверяет своему моральному компасу больше, чем букве закона.", scores:{"nature": 1, "charm": 1, "arch_rebel": 1}, align:{"law": -1, "good": 1}},
+      {text:"Я доверяю своему моральному компасу больше, чем букве закона.", scores:{"nature": 1, "charm": 1, "arch_rebel": 1}, align:{"law": -1, "good": 1}},
       {text:"Правила — инструмент. Важно, кто и зачем их использует.", scores:{"shadow": 1, "lore": 1, "mbti_t": 1}}
     ]},
-  { id:119, pack:3, tag:"deep", text:"Твоя форма храбрости — это...", textChar:"Форма храбрости твоего персонажа — это...",
+  { id:119, pack:3, tag:"deep", text:"Твоя форма храбрости — это...",
     options:[
       {text:"Сказать правду, когда всем удобно молчать.", scores:{"faith": 1, "guard": 1, "arch_hero": 1}, align:{"good": 1}},
       {text:"Пойти в неизвестность первым.", scores:{"nature": 2, "arch_explorer": 2, "mbti_p": 1}},
       {text:"Признать свою ошибку и измениться.", scores:{"lore": 1, "faith": 1, "arch_sage": 1}},
       {text:"Защитить слабого, даже если страшно.", scores:{"guard": 2, "arch_caregiver": 1, "arch_hero": 1}, align:{"good": 2}}
     ]},
-  { id:120, pack:3, tag:"deep", text:"Какое место силы тебе ближе?", textChar:"Какое место силы ближе твоему персонажу?",
+  { id:120, pack:3, tag:"deep", text:"Какое место силы тебе ближе?",
     options:[
       {text:"Библиотека при свечах, где шепчут страницы.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
       {text:"Шумная таверна, где рождаются легенды.", scores:{"charm": 2, "social": 1, "arch_jester": 1}},
       {text:"Старый лес, где дышит земля.", scores:{"nature": 2, "faith": 1, "arch_explorer": 1}},
       {text:"Крыша под дождём, где можно быть собой.", scores:{"shadow": 1, "finesse": 1, "mbti_i": 1, "arch_rebel": 1}}
     ]},
-  { id:121, pack:3, tag:"deep", text:"Если бы у тебя был тёмный дар, что бы это было?", textChar:"Если бы у твоего персонажа был тёмный дар, что бы это было?",
+  { id:121, pack:4, tag:"deep", text:"Если бы у тебя был тёмный дар, что бы это было?",
     options:[
       {text:"Читать мысли — опасно, но честно.", scores:{"lore": 1, "shadow": 1, "arcane": 1, "arch_sage": 1}},
       {text:"Исчезать в любой момент.", scores:{"finesse": 2, "shadow": 1, "arch_explorer": 1}},
       {text:"Заставлять людей слушаться.", scores:{"charm": 1, "guard": 1, "arch_ruler": 2}},
       {text:"Возвращать время назад.", scores:{"faith": 1, "lore": 1, "arch_caregiver": 1}}
     ]},
-  { id:122, pack:3, tag:"deep", text:"Что для тебя «победа»?", textChar:"Что для твоего персонажа значит «победа»?",
+  { id:122, pack:4, tag:"deep", text:"Что для тебя «победа»?",
     options:[
-      {text:"Все живы, и я сдержал(а) слово.", textChar:"Все живы, и персонаж сдержал слово.", scores:{"guard": 2, "faith": 1, "arch_hero": 1}},
-      {text:"Я понял(а) правду и сделал(а) правильный вывод.", textChar:"Персонаж понял правду и сделал правильный вывод.", scores:{"lore": 2, "arcane": 1, "arch_sage": 1}},
-      {text:"Мы стали свободнее, чем были вчера.", textChar:"Группа стала свободнее, чем была вчера.", scores:{"shadow": 1, "nature": 1, "arch_rebel": 1, "arch_explorer": 1}},
-      {text:"Нас стало больше, и между нами есть связь.", textChar:"Союзников стало больше, и между ними есть связь.", scores:{"charm": 2, "faith": 1, "arch_caregiver": 1}}
+      {text:"Все живы, и я сдержал(а) слово.", scores:{"guard": 2, "faith": 1, "arch_hero": 1}},
+      {text:"Я понял(а) правду и сделал(а) правильный вывод.", scores:{"lore": 2, "arcane": 1, "arch_sage": 1}},
+      {text:"Мы стали свободнее, чем были вчера.", scores:{"shadow": 1, "nature": 1, "arch_rebel": 1, "arch_explorer": 1}},
+      {text:"Нас стало больше, и между нами есть связь.", scores:{"charm": 2, "faith": 1, "arch_caregiver": 1}}
     ]},
-  { id:123, pack:3, tag:"deep", text:"Какая у тебя роль в истории друзей?", textChar:"Какая роль у твоего персонажа в истории друзей/партии?",
+  { id:123, pack:4, tag:"deep", text:"Какая у тебя роль в истории друзей?",
     options:[
-      {text:"Опора. На меня можно опереться.", textChar:"Опора. На персонажа можно опереться.", scores:{"guard": 2, "faith": 1, "arch_caregiver": 1}},
-      {text:"Мозг. Я вижу связи и варианты.", textChar:"Мозг. Персонаж видит связи и варианты.", scores:{"lore": 2, "arcane": 1, "arch_sage": 1}},
-      {text:"Искра. Я двигаю, вдохновляю, встряхиваю.", textChar:"Искра. Персонаж двигает, вдохновляет, встряхивает.", scores:{"charm": 2, "rage": 1, "arch_jester": 1, "arch_hero": 1}},
-      {text:"Странник. Я рядом, но иду своим маршрутом.", textChar:"Странник. Персонаж рядом, но идёт своим маршрутом.", scores:{"nature": 1, "shadow": 1, "finesse": 1, "arch_explorer": 1}}
+      {text:"Опора. На меня можно опереться.", scores:{"guard": 2, "faith": 1, "arch_caregiver": 1}},
+      {text:"Мозг. Я вижу связи и варианты.", scores:{"lore": 2, "arcane": 1, "arch_sage": 1}},
+      {text:"Искра. Я двигаю, вдохновляю, встряхиваю.", scores:{"charm": 2, "rage": 1, "arch_jester": 1, "arch_hero": 1}},
+      {text:"Странник. Я рядом, но иду своим маршрутом.", scores:{"nature": 1, "shadow": 1, "finesse": 1, "arch_explorer": 1}}
     ]},
-  { id:124, pack:3, tag:"mbti", text:"Когда ты учишься новому, тебе проще...", textChar:"Когда твой персонаж учится новому, ему/ей проще...",
+  { id:124, pack:4, tag:"mbti", text:"Когда ты учишься новому, тебе проще...",
     options:[
       {text:"Попробовать руками и понять на опыте.", scores:{"martial": 1, "finesse": 1, "mbti_s": 2, "guard": 1}},
       {text:"Сначала собрать общую картину и смысл.", scores:{"arcane": 1, "lore": 2, "mbti_n": 2}},
       {text:"Обсудить с кем-то и услышать разные взгляды.", scores:{"charm": 1, "social": 2, "mbti_e": 1}}
     ]},
-  { id:125, pack:3, tag:"mbti", text:"В неожиданной ситуации ты обычно...", textChar:"В неожиданной ситуации твой персонаж обычно...",
+  { id:125, pack:4, tag:"mbti", text:"В неожиданной ситуации ты обычно...",
     options:[
-      {text:"Быстро принимаешь решение и действуешь.", scores:{"martial": 1, "rage": 1, "mbti_p": 1, "mbti_e": 1, "arch_hero": 1}},
+      {text:"Быстро принимаешь решение и действуешь.", scores:{"martial": 1, "rage": 2, "mbti_p": 1, "mbti_e": 1, "arch_hero": 1}},
       {text:"Замечаешь детали и ищешь безопасный ход.", scores:{"finesse": 2, "lore": 1, "mbti_s": 1, "mbti_i": 1}},
       {text:"Считываешь людей и настроение сцены.", scores:{"charm": 2, "faith": 1, "mbti_f": 1}}
     ]},
-  { id:126, pack:3, tag:"archetype", text:"Какая фраза больше похожа на тебя?", textChar:"Какая фраза больше похожа на твоего персонажа?",
+  { id:126, pack:4, tag:"archetype", text:"Какая фраза больше похожа на тебя?",
     options:[
       {text:"«Я выдержу».", scores:{"guard": 2, "martial": 1, "arch_hero": 2}},
       {text:"«Я пойму».", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
       {text:"«Я найду путь».", scores:{"nature": 2, "finesse": 1, "arch_explorer": 2}},
       {text:"«Я буду рядом».", scores:{"faith": 2, "charm": 1, "arch_caregiver": 2}}
     ]},
-  { id:127, pack:3, tag:"archetype", text:"Что для тебя настоящая магия?", textChar:"Что для твоего персонажа настоящая магия?",
+  { id:127, pack:4, tag:"archetype", text:"Что для тебя настоящая магия?",
     options:[
       {text:"Момент, когда знание превращается в чудо.", scores:{"arcane": 2, "lore": 1, "arch_magician": 2}},
       {text:"Когда люди чувствуют себя живыми рядом с тобой.", scores:{"charm": 2, "social": 1, "arch_jester": 1}},
       {text:"Когда сломанное удаётся исцелить.", scores:{"faith": 2, "nature": 1, "arch_caregiver": 2}},
       {text:"Когда закрытая дверь вдруг открывается.", scores:{"shadow": 2, "finesse": 1, "arch_rebel": 1}}
     ]},
-  { id:128, pack:3, tag:"dnd", text:"В бою ты чувствуешь себя увереннее всего, когда...", textChar:"В бою твой персонаж чувствует себя увереннее всего, когда...",
+  { id:128, pack:5, tag:"dnd", text:"В бою ты чувствуешь себя увереннее всего, когда...",
     options:[
       {text:"Стоишь впереди и держишь линию.", scores:{"guard": 2, "martial": 2, "arch_hero": 1}},
       {text:"Атакуешь точно, быстро и с умом.", scores:{"finesse": 2, "martial": 1, "shadow": 1}},
       {text:"Контролируешь поле магией и знаниями.", scores:{"arcane": 2, "lore": 1, "arch_magician": 1}},
       {text:"Поддерживаешь союзников и меняешь ход боя.", scores:{"faith": 2, "charm": 1, "arch_caregiver": 1}}
     ]},
-  { id:129, pack:3, tag:"dnd", text:"Какая опасность тебе «по душе»?", textChar:"Какая опасность «по душе» твоему персонажу?",
+  { id:129, pack:5, tag:"dnd", text:"Какая опасность тебе «по душе»?",
     options:[
-      {text:"Монстр в лоб — всё честно и понятно.", scores:{"martial": 2, "rage": 1, "mbti_s": 1}},
+      {text:"Монстр в лоб — всё честно и понятно.", scores:{"martial": 2, "rage": 2, "mbti_s": 1}},
       {text:"Древнее проклятие, которое надо разгадать.", scores:{"arcane": 2, "lore": 2, "mbti_n": 1}},
       {text:"Интрига при дворе, где слова опаснее клинков.", scores:{"charm": 2, "shadow": 1, "social": 1}},
       {text:"Дикие земли, где выживает внимательный.", scores:{"nature": 2, "finesse": 1, "arch_explorer": 1}}
     ]},
-  { id:130, pack:3, tag:"dnd", text:"Что тебе ближе: клятва, сделка или инстинкт?", textChar:"Что ближе твоему персонажу: клятва, сделка или инстинкт?",
+  { id:130, pack:5, tag:"dnd", text:"Что тебе ближе: клятва, сделка или инстинкт?",
     options:[
       {text:"Клятва. Слово имеет вес.", scores:{"faith": 2, "guard": 1, "mbti_j": 1, "arch_hero": 1}},
       {text:"Сделка. Всё имеет цену и условия.", scores:{"shadow": 2, "charm": 1, "mbti_t": 1, "arch_rebel": 1}},
       {text:"Инстинкт. Я чувствую, что правильно.", scores:{"nature": 2, "rage": 1, "mbti_p": 1}},
       {text:"Знание. Я выбираю то, что работает.", scores:{"lore": 2, "arcane": 1, "mbti_t": 1}}
     ]},
-  { id:131, pack:3, tag:"backstory", text:"Какое прошлое больше отзывается?", textChar:"Какое прошлое больше отзывается твоему персонажу?",
+  { id:131, pack:5, tag:"backstory", text:"Какое прошлое больше отзывается?",
     options:[
       {text:"Я учился(ась) долго и тихо, собирая знания.", scores:{"lore": 2, "arcane": 1, "arch_sage": 1}, backstory:"sage"},
       {text:"Я вырос(ла) среди улиц, шума и чужих секретов.", scores:{"shadow": 2, "finesse": 1, "arch_rebel": 1}, backstory:"urchin"},
       {text:"Я защищал(а) дом, общину или присягу.", scores:{"guard": 2, "faith": 1, "arch_hero": 1}, backstory:"soldier"},
       {text:"Я странствовал(а), меняя дороги и лица.", scores:{"nature": 1, "charm": 1, "finesse": 1, "arch_explorer": 1}, backstory:"outlander"}
     ]},
-  { id:132, pack:3, tag:"backstory", text:"Что тебя ранило сильнее в прошлом?", textChar:"Что ранило твоего персонажа сильнее в прошлом?",
+  { id:132, pack:5, tag:"backstory", text:"Что тебя ранило сильнее в прошлом?",
     options:[
       {text:"Предательство.", scores:{"shadow": 1, "lore": 1, "mbti_t": 1}},
       {text:"Одиночество.", scores:{"charm": 1, "faith": 1, "mbti_f": 1}},
       {text:"Бессилие.", scores:{"guard": 1, "martial": 1, "rage": 1, "arch_hero": 1}},
       {text:"Потеря смысла.", scores:{"arcane": 1, "lore": 1, "nature": 1, "arch_sage": 1}}
     ]},
-  { id:133, pack:3, tag:"race", text:"Какое «фэнтези-ощущение» тебе ближе?", textChar:"Какое «фэнтези-ощущение» ближе твоему персонажу?",
+  { id:133, pack:6, tag:"race", text:"Какое «фэнтези-ощущение» тебе ближе?",
     options:[
       {text:"Тёплый очаг, крепкие стены и надёжные руки.", scores:{"guard": 1, "faith": 1, "martial": 1}, race:"dwarf"},
       {text:"Лунный свет, древние тайны и тонкая красота.", scores:{"arcane": 2, "nature": 1, "lore": 1}, race:"elf"},
       {text:"Смех, хитрость, быстрые ноги и лёгкое сердце.", scores:{"finesse": 2, "charm": 1, "arch_jester": 1}, race:"halfling"},
       {text:"Тёмный огонь, взгляд поверх масок, чужая судьба.", scores:{"shadow": 2, "charm": 1, "arcane": 1}, race:"tiefling"}
     ]},
-  { id:134, pack:3, tag:"race", text:"Если бы в тебе была нечеловеческая черта, это было бы...", textChar:"Если бы в твоём персонаже была нечеловеческая черта, это было бы...",
+  { id:134, pack:6, tag:"race", text:"Если бы в тебе была нечеловеческая черта, это было бы...",
     options:[
       {text:"Драконья кровь — гордость и сила.", scores:{"martial": 1, "charm": 1, "rage": 1, "arch_ruler": 1}, race:"dragonborn"},
       {text:"Звериная чуткость — инстинкт и движение.", scores:{"nature": 2, "finesse": 1, "arch_explorer": 1}, race:"tabaxi"},
       {text:"Ангельский отсвет — сострадание и долг.", scores:{"faith": 2, "guard": 1, "arch_caregiver": 1}, race:"aasimar"},
       {text:"Странная магия в крови — хаос и искра.", scores:{"arcane": 2, "shadow": 1, "arch_magician": 1}, race:"genasi"}
     ]},
-  { id:135, pack:3, tag:"values", text:"Что ты ценишь в людях больше всего?", textChar:"Что твой персонаж ценит в людях больше всего?",
+  { id:135, pack:6, tag:"values", text:"Что ты ценишь в людях больше всего?",
     options:[
       {text:"Верность.", scores:{"guard": 1, "faith": 1, "mbti_j": 1}},
       {text:"Честность.", scores:{"lore": 1, "faith": 1, "mbti_t": 1}},
       {text:"Свободу.", scores:{"nature": 1, "shadow": 1, "mbti_p": 1, "arch_rebel": 1}},
       {text:"Доброту.", scores:{"faith": 2, "charm": 1, "mbti_f": 1, "arch_caregiver": 1}}
     ]},
-  { id:136, pack:3, tag:"values", text:"Что тебя раздражает сильнее?", textChar:"Что раздражает твоего персонажа сильнее?",
+  { id:136, pack:6, tag:"values", text:"Что тебя раздражает сильнее?",
     options:[
       {text:"Хаос и безответственность.", scores:{"guard": 1, "lore": 1, "mbti_j": 1}},
       {text:"Жёсткие рамки и тупые правила.", scores:{"shadow": 1, "rage": 1, "mbti_p": 1, "arch_rebel": 1}},
       {text:"Холодная бесчувственность.", scores:{"faith": 1, "charm": 1, "mbti_f": 1}},
       {text:"Поверхностность и глупость.", scores:{"arcane": 1, "lore": 1, "mbti_t": 1}}
     ]},
-  { id:137, pack:3, tag:"deep", text:"Твой внутренний монолог чаще похож на...", textChar:"Внутренний монолог твоего персонажа чаще похож на...",
+  { id:137, pack:6, tag:"deep", text:"Твой внутренний монолог чаще похож на...",
     options:[
       {text:"«Нужно сделать так, чтобы всё было хорошо».", scores:{"guard": 1, "faith": 1, "arch_caregiver": 1}},
       {text:"«Интересно, а что если?..»", scores:{"arcane": 2, "lore": 1, "mbti_n": 1}},
       {text:"«Я справлюсь, даже если будет больно».", scores:{"martial": 1, "rage": 1, "arch_hero": 1}},
       {text:"«Никто не скажет мне, кем быть».", scores:{"shadow": 1, "finesse": 1, "arch_rebel": 2}}
     ]},
-  { id:138, pack:3, tag:"deep", text:"Какой ты союзник в долгом походе?", textChar:"Какой твой персонаж союзник в долгом походе?",
+  { id:138, pack:6, tag:"deep", text:"Какой ты союзник в долгом походе?",
     options:[
       {text:"Тот, кто держит ритм и не даёт сломаться.", scores:{"guard": 2, "faith": 1}},
       {text:"Тот, кто замечает опасность раньше всех.", scores:{"finesse": 2, "nature": 1, "lore": 1}},
       {text:"Тот, кто делает путь легче словами и теплом.", scores:{"charm": 2, "faith": 1}},
       {text:"Тот, кто найдёт неожиданное решение в тупике.", scores:{"arcane": 2, "shadow": 1, "mbti_n": 1}}
     ]},
-  { id:139, pack:3, tag:"deep", text:"Когда мир несправедлив, ты...", textChar:"Когда мир несправедлив, твой персонаж...",
+  { id:139, pack:7, tag:"deep", text:"Когда мир несправедлив, ты...",
     options:[
       {text:"Встаёшь между злом и слабыми.", scores:{"guard": 2, "faith": 1, "arch_hero": 2}, align:{"good": 2}},
       {text:"Ищешь систему, которая это исправит.", scores:{"lore": 1, "guard": 1, "arch_ruler": 1}, align:{"law": 1}},
       {text:"Ломаешь то, что причиняет боль.", scores:{"rage": 2, "shadow": 1, "arch_rebel": 2}, align:{"chaos": 2}},
       {text:"Спасаешь тех, кого можешь, здесь и сейчас.", scores:{"nature": 1, "faith": 1, "arch_caregiver": 2}, align:{"good": 1}}
     ]},
-  { id:140, pack:3, tag:"deep", text:"Тебе ближе какая роль в легенде?", textChar:"Какая роль в легенде ближе твоему персонажу?",
+  { id:140, pack:7, tag:"deep", text:"Тебе ближе какая роль в легенде?",
     options:[
       {text:"Тот, кто вернулся с мечом и историей.", scores:{"martial": 2, "arch_hero": 2, "spotlight": 1}},
       {text:"Тот, кто знал правду с самого начала.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
       {text:"Тот, кого никто не заметил — но именно он всё решил.", scores:{"shadow": 2, "finesse": 1, "mbti_i": 1}},
       {text:"Тот, кто объединил людей вокруг себя.", scores:{"charm": 2, "faith": 1, "arch_ruler": 1, "arch_caregiver": 1}}
     ]},
-  { id:141, pack:3, tag:"self", text:"Последний вопрос: кем тебе хочется быть в этой истории?", textChar:"Последний вопрос: кем хочется быть твоему персонажу в этой истории?",
+  { id:141, pack:7, tag:"self", text:"Последний вопрос: кем тебе хочется быть в этой истории?",
     options:[
-      {text:"Собой — но в мире, где моя сила видна.", textChar:"Собой — но в мире, где сила персонажа видна.", scores:{"arch_hero": 1, "charm": 1, "faith": 1}},
+      {text:"Собой — но в мире, где моя сила видна.", scores:{"arch_hero": 1, "charm": 1, "faith": 1}},
       {text:"Версией себя смелее и свободнее.", scores:{"arch_explorer": 1, "rage": 1, "finesse": 1}},
       {text:"Версией себя мудрее и спокойнее.", scores:{"arch_sage": 1, "lore": 1, "arcane": 1}},
-      {text:"Кем-то совсем иным. Мне нужна маска.", textChar:"Кем-то совсем иным. Персонажу нужна маска.", scores:{"shadow": 1, "charm": 1, "arch_rebel": 1}}
+      {text:"Кем-то совсем иным. Мне нужна маска.", scores:{"shadow": 1, "charm": 1, "arch_rebel": 1}}
     ]},
 
   { id:142, pack:3, tag:"values",
@@ -3042,7 +3028,7 @@ const ALIGNMENTS = [
       {text:"Движение, тело, дело — через действие.", scores:{"martial": 2, "nature": 1}},
       {text:"Разговор с человеком, которому доверяю.", scores:{"charm": 1, "social": 2, "faith": 1}}
     ]},
-  { id:143, pack:3, tag:"values",
+  { id:143, pack:5, tag:"values",
     text:"Что для тебя важнее в обещании?",
     options:[
       {text:"Святость слова. Если сказал(а) — значит сделаю.", scores:{"faith": 2, "divine": 1, "guard": 1, "mbti_j": 1}, align:{"law": 1, "good": 1}},
@@ -3054,7 +3040,7 @@ const ALIGNMENTS = [
     text:"В опасной ситуации что в тебе включается первым?",
     options:[
       {text:"Хладнокровная техника: шаг, стойка, точный удар.", scores:{"martial":2,"finesse":1,"guard":1}},
-      {text:"Вспышка ярости. Лучше выпустить её наружу, чем замереть.", scores:{"rage":2,"martial":1}, race:"halforc"},
+      {text:"Вспышка ярости. Лучше выпустить её наружу, чем замереть.", scores:{"rage":3,"martial":1, race:"orc"}, race:"halforc"},
       {text:"Держу дистанцию, ищу уязвимое место и действую умно.", scores:{"finesse":2,"nature":1,"shadow":1}, race:"elf"},
       {text:"Внутренний ритм: дыхание, фокус, одно верное движение.", scores:{"guard":2,"finesse":1,"lore":1}, race:"human"}
     ]},
@@ -3066,15 +3052,15 @@ const ALIGNMENTS = [
       {text:"Живая, земная — как ветер, зверь, корни и дорога.", scores:{"nature":2,"guard":1,"finesse":1}, race:"halfling"},
       {text:"Мне ближе сталь, инструмент или слово, чем магия.", scores:{"martial":2,"guard":1,"finesse":1}, race:"dwarf"}
     ]},
-  { id:152, pack:2, tag:"social",
+  { id:152, pack:3, tag:"social",
     text:"В незнакомой компании ты скорее...",
     options:[
       {text:"Стану своим человеком для всех — быстро и легко.", scores:{"charm":2,"social":2,"spotlight":1}, race:"halfelf"},
       {text:"Буду наблюдать со стороны, пока не пойму правила.", scores:{"shadow":2,"lore":1,"finesse":1}},
       {text:"Найду того, кому нужна помощь, и окажусь рядом.", scores:{"faith":1,"guard":2,"charm":1}, race:"aasimar"},
-      {text:"Не буду подстраиваться. Пусть лучше видят меня настоящего.", scores:{"rage":1,"martial":1,"guard":1,"social":1}, race:"dragonborn"}
+      {text:"Не буду подстраиваться. Пусть лучше видят меня настоящего.", scores:{"rage":2,"martial":1,"guard":1,"social":1}, race:"dragonborn"}
     ]},
-  { id:153, pack:2, tag:"adventure",
+  { id:153, pack:3, tag:"adventure",
     text:"Какой путь зовёт тебя сильнее?",
     options:[
       {text:"Дальняя дорога, следы, костёр и неизвестность за холмом.", scores:{"nature":2,"finesse":1,"shadow":1}, race:"elf"},
@@ -3082,40 +3068,40 @@ const ALIGNMENTS = [
       {text:"Тайные тропы, полезные связи и свобода от правил.", scores:{"shadow":2,"charm":1,"finesse":1}, race:"tabaxi"},
       {text:"Мастерская, книга или храм — место, где можно расти.", scores:{"lore":2,"arcane":1,"faith":1}, race:"gnome"}
     ]},
-  { id:154, pack:3, tag:"combat",
+  { id:154, pack:4, tag:"combat",
     text:"Когда команда решает, как идти в бой, твоя ставка?",
     options:[
       {text:"План и позиция. Побеждает тот, кто подготовился.", scores:{"martial":2,"guard":1,"lore":1}},
-      {text:"Импульс и давление. Давим, пока враг не сломался.", scores:{"rage":2,"martial":1,"spotlight":1}, race:"orc"},
+      {text:"Импульс и давление. Давим, пока враг не сломался.", scores:{"rage":3,"martial":1,"spotlight":1, race:"goliath"}, race:"orc"},
       {text:"Ловкость и точность — один шанс, один точный ход.", scores:{"finesse":2,"martial":1,"shadow":1}},
       {text:"Защищать своих. Я выдержу удар, если надо.", scores:{"guard":2,"faith":1,"martial":1}, race:"dwarf"}
     ]},
-  { id:155, pack:3, tag:"identity",
+  { id:155, pack:4, tag:"identity",
     text:"Какая черта в тебе самая “необычная” для окружающих?",
     options:[
       {text:"Я легко вписываюсь куда угодно и меняю роль.", scores:{"charm":1,"social":2,"lore":1}, race:"human"},
-      {text:"Во мне есть тяжёлая сила, которую я учусь держать.", scores:{"rage":2,"guard":1,"martial":1}, race:"halforc"},
+      {text:"Во мне есть тяжёлая сила, которую я учусь держать.", scores:{"rage":2,"guard":1,"martial":1, race:"halforc"}, race:"halforc"},
       {text:"Я чувствую магию/настроение вокруг как погоду.", scores:{"arcane":1,"nature":1,"faith":1,"charm":1}, race:"genasi"},
       {text:"Во мне странная смесь упрямства и тепла.", scores:{"guard":1,"faith":1,"charm":1,"martial":1}, race:"dwarf"}
     ]},
 
-  { id:160, pack:2, tag:"combat",
+  { id:160, pack:1, tag:"combat",
     text:"Перед тобой тяжёлое испытание. Как ты пройдёшь его?",
     options:[
-      {text:"Соберу волю в кулак и пройду через боль.", scores:{"rage":2,"martial":2,"guard":1}, race:"halforc"},
+      {text:"Соберу волю в кулак и пройду через боль.", scores:{"rage":3,"martial":2,"guard":1, race:"orc"}, race:"halforc"},
       {text:"Буду тренироваться, пока тело и техника не станут точными.", scores:{"martial":2,"finesse":2,"guard":1}},
       {text:"Найду хитрый способ обойти препятствие.", scores:{"shadow":2,"lore":1,"finesse":1}},
       {text:"Положусь на интуицию и силу, которая сама просится наружу.", scores:{"arcane":1,"charm":1,"spotlight":2,"rage":1}}
     ]},
-  { id:161, pack:2, tag:"nature",
-    text:"Тебя оставили одного на краю дикой местности. Что ты сделаешь?",
+  { id:161, pack:1, tag:"nature",
+    text:"Ты остаёшься один на один с дикой природой. Что для тебя естественная реакция?",
     options:[
       {text:"Спокойно прочитаю следы, ветер и местность.", scores:{"nature":2,"finesse":1,"martial":1}, race:"elf"},
       {text:"Разведу огонь, устрою лагерь и выживу любой ценой.", scores:{"nature":1,"guard":1,"martial":2,"rage":1}, race:"goliath"},
-      {text:"Почувствую это место как живое и найду с ним общий язык.", scores:{"nature":2,"faith":1,"charm":1}, race:"halfling"},
+      {text:"Остановлюсь, прислушаюсь к месту и постараюсь действовать в его ритме.", scores:{"nature":2,"faith":1,"charm":1}, race:"halfling"},
       {text:"Мне будет неуютно. Я лучше вернусь к людям и плану.", scores:{"social":1,"lore":1,"charm":1}, race:"human"}
     ]},
-  { id:162, pack:2, tag:"identity",
+  { id:162, pack:1, tag:"identity",
     text:"Какая сила в тебе самая естественная?",
     options:[
       {text:"Сила удара, стойка и прямое столкновение.", scores:{"martial":3,"guard":1}, race:"dragonborn"},
@@ -3123,7 +3109,7 @@ const ALIGNMENTS = [
       {text:"Харизма и яркость — люди сами смотрят на меня.", scores:{"charm":2,"spotlight":2,"arcane":1}},
       {text:"Стойкость и ответственность за других.", scores:{"guard":2,"faith":1,"martial":1}, race:"dwarf"}
     ]},
-  { id:163, pack:2, tag:"magic",
+  { id:163, pack:1, tag:"magic",
     text:"Если магия есть в тебе, то как она проявляется?",
     options:[
       {text:"Стихийно и громко — я не всегда могу её сдержать.", scores:{"arcane":2,"spotlight":1,"charm":1,"rage":1}},
@@ -3148,7 +3134,7 @@ const ALIGNMENTS = [
       {text:"Смущаюсь, но держусь достойно.", scores:{"guard":1,"charm":1,"social":1}, race:"human"},
       {text:"Предпочитаю исчезнуть из внимания.", scores:{"shadow":2,"lore":1,"nature":1}}
     ]},
-  { id:166, pack:3, tag:"magic",
+  { id:166, pack:4, tag:"magic",
     text:"Твоя магия (если бы была) — откуда бы она бралась?",
     options:[
       {text:"Из крови и характера — она просто часть меня.", scores:{"arcane":2,"charm":1,"spotlight":2,"rage":1}},
@@ -3156,7 +3142,7 @@ const ALIGNMENTS = [
       {text:"Из веры, клятвы или служения.", scores:{"faith":2,"guard":1,"arcane":1}},
       {text:"Из книг, формул и долгой практики.", scores:{"lore":3,"arcane":2}}
     ]},
-  { id:167, pack:3, tag:"identity",
+  { id:167, pack:5, tag:"identity",
     text:"Что делает тебя \"своим\" для людей?",
     options:[
       {text:"Я умею быть понятным и обычным — и в этом моя сила.", scores:{"social":2,"charm":1,"guard":1}, race:"human"},
@@ -3173,7 +3159,7 @@ const ALIGNMENTS = [
       {text:"Мне приятнее светить не один, а вместе с командой.", scores:{"social":2,"guard":1,"charm":1}},
       {text:"Я терплю, но внутри хочу обратно в тень.", scores:{"shadow":2,"nature":1,"lore":1}}
     ]},
-  { id:169, pack:3, tag:"magic",
+  { id:169, pack:4, tag:"magic",
     text:"Тебе предлагают силу ценой риска. Что ближе?",
     options:[
       {text:"Если это моё — я возьму и разберусь на ходу.", scores:{"arcane":2,"spotlight":1,"rage":1,"charm":1}},
@@ -3198,7 +3184,7 @@ const ALIGNMENTS = [
       {text:"Сила — это ресурс. Главное — не упустить.", align:{law:1,good:-2}, scores:{"shadow":1,"arcane":1,"lore":1}},
       {text:"Сломаю правила, если так будет свободнее для всех.", align:{law:-2,good:1}, scores:{"rage":1,"charm":1,"nature":1}}
     ]},
-  { id:172, pack:3, tag:"moral",
+  { id:172, pack:4, tag:"moral",
     text:"Друг провинился, но наказание будет слишком жёстким.",
     options:[
       {text:"Спрячу его и помогу сбежать. Потом разберёмся.", align:{law:-2,good:1}, scores:{"shadow":1,"charm":1,"faith":1}},
@@ -3206,7 +3192,7 @@ const ALIGNMENTS = [
       {text:"Пусть ответит. Милосердие не отменяет ответственности.", align:{law:2,good:-1}, scores:{"guard":1,"martial":1,"lore":1}},
       {text:"Это не моя проблема.", align:{law:0,good:-2}, scores:{"shadow":2,"lore":1}}
     ]},
-  { id:173, pack:3, tag:"moral",
+  { id:173, pack:5, tag:"moral",
     text:"Ты видишь сломанную систему — она жестокая, но стабильная.",
     options:[
       {text:"Разрушу её, даже если будет хаос. Люди важнее порядка.", align:{law:-2,good:2}, scores:{"rage":2,"charm":1}},
@@ -3829,7 +3815,6 @@ const state = {
 
   playAs: "self",
   intent: "self",
-  experience: "exp",
 
 
   variantSeed: Math.random().toString(36).slice(2),
@@ -4324,15 +4309,15 @@ function pickFigure(index, opts = {}){
 
 
 function buildQuestionIds(n){
-  // 3 слоя: 15 = широкие мазки, 30 = уточнение, 50 = точная доводка (все вопросы).
+  // pack 0 = setup (always included), then core questions in order.
+  // 15/30 = slices, 50 = full pass (all questions) to avoid dead/unused signals.
   const setup = QUESTIONS.filter(q => q.pack === 0).sort((a,b)=>a.id-b.id);
   const rest = QUESTIONS.filter(q => q.pack !== 0).sort((a,b)=>a.pack-b.pack || a.id-b.id);
-  if (n >= 50) return [...setup.map(q=>q.id), ...rest.map(q=>q.id)]; // 50 = все доступные вопросы
+  if (n >= 50) return [...setup.map(q=>q.id), ...rest.map(q=>q.id)];
   const total = Math.max(1, Math.min(n, setup.length + rest.length));
   const need = Math.max(0, total - setup.length);
   return [...setup.map(q=>q.id), ...rest.slice(0, need).map(q=>q.id)];
 }
-
 
 function startQuiz(n){
 
@@ -4732,23 +4717,10 @@ function pickOption(optionIndex){
 
 
       state.current++;
-      while (state.current < state.questionIds.length - 1 && shouldSkipQuestion(getQ(state.questionIds[state.current]))) {
-        // auto-apply defaults for skipped setup questions
-        const sq = getQ(state.questionIds[state.current]);
-        if (sq && sq.id === 90 && !state.ruleset) state.ruleset = '2014';
-        if (sq && sq.id === 92 && typeof state.homebrew !== 'boolean') state.homebrew = false;
-        state.current++;
-      }
-      // if last is skippable and we're at end, finish
-      if (state.current === state.questionIds.length - 1 && shouldSkipQuestion(getQ(state.questionIds[state.current]))) {
-        const sq = getQ(state.questionIds[state.current]);
-        if (sq && sq.id === 90 && !state.ruleset) state.ruleset = '2014';
-        if (sq && sq.id === 92 && typeof state.homebrew !== 'boolean') state.homebrew = false;
-        finishQuiz();
-      } else {
-        renderQuestion();
-        renderPathPanel();
-      }
+
+
+      renderQuestion();
+      renderPathPanel();
 
 
     } else {
@@ -4772,12 +4744,7 @@ function pickOption(optionIndex){
 function prevQuestion(){
 
 
-  if (state.current > 0) {
-    state.current--;
-    while (state.current > 0 && shouldSkipQuestion(getQ(state.questionIds[state.current]))) state.current--;
-    if (shouldSkipQuestion(getQ(state.questionIds[state.current]))) { goHome(); return; }
-    renderQuestion(); renderPathPanel();
-  }
+  if (state.current > 0) { state.current--; renderQuestion(); renderPathPanel(); }
 
 
   else { goHome(); }
@@ -4829,11 +4796,7 @@ function recomputeFromAnswers(){
     if (typeof opt.homebrew === "boolean") state.homebrew = opt.homebrew;
 
 
-    if (opt.experience) state.experience = opt.experience;
-
-
-    const packW = (q && q.pack >= 3) ? 1.3 : (q && q.pack === 2) ? 1.15 : 1.0;
-    const w = (typeof opt.w === "number" ? opt.w : 1) * packW;
+    const w = (typeof opt.w === "number" ? opt.w : 1);
 
 
     if (opt.scores) {
@@ -5026,24 +4989,27 @@ function mbtiRaceBonus(raceId){
 function scoreClasses(){
 
 
-  const pool = Object.values(CLASSES).filter(c => rulesAllowed(c));
-  const list = pool.length ? pool : Object.values(CLASSES);
-  return list.map(cls => {
+  return Object.values(CLASSES).map(cls => {
 
 
     let score = 0;
 
 
+    let sigBonus = 0;
     for (const [trait, weight] of Object.entries(cls.traits)) {
 
 
       const tv = (state.scores[trait] || 0);
       // Diminishing returns (saturation): sqrt compresses runaway stacks.
       // This keeps discrimination but prevents one high-sum trait axis from burying others.
-      score += Math.sign(tv) * Math.sqrt(Math.abs(tv)) * weight * 2;
+      const contrib = Math.sign(tv) * Math.sqrt(Math.abs(tv)) * weight * 2;
+      score += contrib;
+      // Signature emphasis: reward classes when their strongest identity traits are present.
+      if (weight >= 3) sigBonus += Math.sign(tv) * Math.sqrt(Math.abs(tv)) * 0.9;
 
 
     }
+    score += sigBonus;
 
 
     // archetype/MBTI hidden bias (guides result toward psychological profile)
@@ -5054,6 +5020,15 @@ function scoreClasses(){
     // Normalize by trait budget so classes with more/larger trait weights don't auto-dominate.
     const traitBudget = Object.values(cls.traits||{}).reduce((a,b)=>a+b,0) || 1;
     score = score / Math.sqrt(traitBudget);
+
+    // Identity nudges (keep normal-distribution: helps tails be reachable, doesn't flatten tops)
+    const sv = (k)=> (state.scores[k]||0);
+    if (cls.id==='barbarian') score += Math.max(0, sv('rage') - Math.max(sv('martial'), sv('guard'))) * 0.35;
+    if (cls.id==='monk') score += Math.max(0, Math.min(sv('finesse'), sv('nature')) - sv('shadow')*0.5) * 0.18;
+    if (cls.id==='ranger') score += Math.max(0, Math.min(sv('nature'), sv('finesse')) - sv('arcane')*0.3) * 0.18;
+    if (cls.id==='sorcerer') score += Math.max(0, Math.min(sv('arcane'), sv('charm')) - sv('lore')*0.4) * 0.18;
+    if (cls.id==='warlock') score += Math.max(0, Math.min(sv('shadow'), sv('charm')) - sv('lore')*0.4) * 0.18;
+    if (cls.id==='fighter') score += Math.max(0, Math.min(sv('martial'), sv('guard')) - sv('divine')*0.5) * 0.12;
 
 
     // small bonuses from direct tags
@@ -5096,15 +5071,26 @@ function pickAlignment(){
 
 
   const {law, good} = state.align;
+  const qn = state.questionIds ? state.questionIds.length : 50;
+  const t = qn <= 20 ? 1 : 2;
 
 
   // Map to 3x3
 
 
-  const lawAxis = law >= 2 ? "lawful" : (law <= -2 ? "chaotic" : "neutral");
+  let lawAxis = law >= t ? "lawful" : (law <= -t ? "chaotic" : "neutral");
 
 
-  const goodAxis = good >= 2 ? "good" : (good <= -2 ? "evil" : "neutral");
+  let goodAxis = good >= t ? "good" : (good <= -t ? "evil" : "neutral");
+
+  // Short runs have weak alignment signal; when truly on the fence, make a small seeded nudge.
+  // Center-biased (normal-distribution-like): neutral/common outcomes more likely, extremes rarer.
+  if (qn <= 20 && Math.abs(law) < t && Math.abs(good) < t) {
+    const rand = seededRand((state.variantSeed||'x')+'|align|'+qn+'|'+law+'|'+good+'|'+(state.backstoryTag||''));
+    const r1 = rand(); const r2 = rand();
+    if (lawAxis === 'neutral') lawAxis = r1 < 0.18 ? 'lawful' : (r1 < 0.36 ? 'chaotic' : 'neutral');
+    if (goodAxis === 'neutral') goodAxis = r2 < 0.28 ? 'good' : (r2 < 0.38 ? 'evil' : 'neutral');
+  }
 
 
   const map = {
@@ -5122,24 +5108,7 @@ function pickAlignment(){
   };
 
 
-  let picked = map[`${lawAxis}-${goodAxis}`] || "Истинно нейтральный";
-  if (!experienceAllowed(picked)) {
-    const exp = state.experience || 'exp';
-    const safe = exp === 'new'
-      ? ["Законно-добрый","Нейтрально-добрый","Законно-нейтральный","Истинно нейтральный"]
-      : ["Законно-добрый","Нейтрально-добрый","Законно-нейтральный","Истинно нейтральный","Хаотично-добрый","Нейтрально-злой","Хаотично-нейтральный"];
-    // pick closest by keeping good/law axis preference
-    const fallbacks = {
-      "Хаотично-злой": ["Хаотично-нейтральный","Нейтрально-злой","Истинно нейтральный"],
-      "Законно-злой": ["Законно-нейтральный","Нейтрально-злой","Истинно нейтральный"],
-      "Нейтрально-злой": ["Истинно нейтральный","Хаотично-нейтральный","Нейтрально-добрый"],
-      "Хаотично-нейтральный": ["Истинно нейтральный","Нейтрально-добрый","Хаотично-добрый"],
-      "Хаотично-добрый": ["Нейтрально-добрый","Истинно нейтральный"]
-    };
-    const prefs = (fallbacks[picked]||[]).concat(safe);
-    picked = prefs.find(a => experienceAllowed(a)) || "Истинно нейтральный";
-  }
-  return picked;
+  return map[`${lawAxis}-${goodAxis}`] || "Истинно нейтральный";
 
 
 }
@@ -5383,55 +5352,97 @@ function pickBackground(cls, race, alignName, backstoryTag){
   return (scored[0] && scored[0].b) || pool[0] || null;
 }
 
-function getIntent(){ return state.intent || 'self'; }
-function withIntentScores(fn){
-  const intent = getIntent();
-  if (intent === 'self') return fn();
-  const rawScores = {...state.scores};
-  const rawAlign = {...state.align};
-  if (intent === 'opposite'){
-    for (const k of Object.keys(state.scores)){
-      state.scores[k] = -(state.scores[k] || 0);
-    }
-    state.align = { law: -(rawAlign.law||0), good: -(rawAlign.good||0) };
-  } else if (intent === 'enhanced'){
-    for (const k of Object.keys(state.scores)){
-      const v = state.scores[k] || 0;
-      state.scores[k] = v >= 0 ? Math.ceil(v * 1.25) : Math.floor(v * 1.25);
-    }
-    state.align = { law: Math.round((rawAlign.law||0) * 1.25), good: Math.round((rawAlign.good||0) * 1.25) };
-  }
-  try { return fn(); } finally {
-    state.scores = rawScores;
-    state.align = rawAlign;
-  }
+function withScoresSnapshot(rawScores, rawAlign, fn){
+  const prevScores = state.scores;
+  const prevAlign = state.align;
+  state.scores = rawScores;
+  state.align = rawAlign;
+  try { return fn(); }
+  finally { state.scores = prevScores; state.align = prevAlign; }
 }
+
+function seededRand(seed){
+  let h = 2166136261;
+  for (let i=0;i<seed.length;i++){ h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return function(){ h += 0x6D2B79F5; let t = Math.imul(h ^ (h >>> 15), 1 | h); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+function pickClose(ranked, key, n){
+  if (!ranked.length) return {picked:null, alts:[]};
+  const topScore = ranked[0].score;
+  // 15 questions = wide tie window, 30 = medium, 50/all = tight (mostly real winner)
+  const qn = state.questionIds ? state.questionIds.length : n;
+  // Normal-distribution mindset: center/common outcomes dominate, tails rare but possible.
+  // Short runs = wider window (cheat a little among close results). Long runs = tighter.
+  const factor = qn <= 18 ? 0.22 : (qn <= 35 ? 0.12 : 0.07);
+  const minScore = topScore - Math.max(0.8, Math.abs(topScore) * factor);
+  const close = ranked.filter(x => x.score >= minScore);
+  const pool = close.slice(0, Math.max(3, Math.min(close.length, qn <= 18 ? 7 : (qn <= 35 ? 5 : 3))));
+  const rand = seededRand((state.variantSeed || 'x') + '|' + key + '|' + qn + '|' + pool.map(x=>x.cls?.id||x.race?.id||x.b?.id||'').join(','));
+  // Weighted pick among close ones (higher score still more likely)
+  const weights = pool.map(x => Math.max(0.05, (x.score - minScore + 0.5)));
+  const sum = weights.reduce((a,b)=>a+b,0);
+  let r = rand() * sum;
+  let picked = pool[0];
+  for (let i=0;i<pool.length;i++){ r -= weights[i]; if (r <= 0){ picked = pool[i]; break; } }
+  // Tiny tail-chance (normal-distribution tail): very rarely allow a non-close but valid result,
+  // so nothing is mathematically dead. Keeps distribution bell-shaped.
+  const tailRoll = rand();
+  const tailChance = qn <= 18 ? 0.06 : (qn <= 35 ? 0.03 : 0.015);
+  if (tailRoll < tailChance && ranked.length > pool.length) {
+    const tail = ranked.slice(pool.length);
+    // pick among tail weighted by rank (closer to top of tail = more likely)
+    const tw = tail.map((_, i) => 1 / (1 + i * 0.35));
+    const tsum = tw.reduce((a,b)=>a+b,0);
+    let tr = rand() * tsum;
+    picked = tail[tail.length-1];
+    for (let i=0;i<tail.length;i++){ tr -= tw[i]; if (tr <= 0){ picked = tail[i]; break; } }
+  }
+  const rest = ranked.filter(x => (x.cls?.id||x.race?.id||x.b?.id) !== (picked.cls?.id||picked.race?.id||picked.b?.id));
+  return {picked, alts: rest};
+}
+
+function buildProfileResult(){
+  const ranked = scoreClasses();
+  const rankedComfort = scoreClassesComfort();
+  const classPick = pickClose(ranked, 'class', state.packSize);
+  const top = (classPick.picked || ranked[0]).cls;
+  const comfortTop = rankedComfort[0].cls;
+  const alts = (classPick.alts.length ? classPick.alts : ranked.slice(1)).slice(0,4).map(x=>x.cls);
+  const comfortAlts = rankedComfort.slice(1,4).map(x=>x.cls);
+  const rankedRaces = scoreRaces();
+  const racePick = pickClose(rankedRaces, 'race', state.packSize);
+  const topRace = (racePick.picked || rankedRaces[0]).race;
+  const races = [topRace, ...(racePick.alts.length?racePick.alts:rankedRaces.slice(1)).slice(0,3).map(x=>x.race)].filter(Boolean).slice(0,3);
+  const align = pickAlignment();
+  const backstoryTag = state.backstoryTag || "road";
+  const background = pickBackground(top, races[0], align, backstoryTag);
+  const backgrounds = scoreBackgrounds(top, races[0], align, backstoryTag).slice(0,3).map(x=>x.b);
+  const items = starterItems(top, state.itemTag);
+  return { top, comfortTop, alts, comfortAlts, races, align, backstoryTag, background, backgrounds, items, ranked, rankedComfort, original: { classId: top.id, raceId: races[0]?.id, align } };
+}
+
+function buildAntipodeResult(){
+  const invScores = {};
+  const keys = new Set([...Object.keys(state.scores || {}), ...TRAITS]);
+  for (const k of keys) invScores[k] = -((state.scores[k] || 0) * 0.75);
+  const invAlign = { law: -((state.align?.law||0) * 0.75), good: -((state.align?.good||0) * 0.75) };
+  return withScoresSnapshot(invScores, invAlign, () => buildProfileResult());
+}
+
 function buildResult(){
-  return withIntentScores(() => {
-    const ranked = scoreClasses();
-    const rankedComfort = scoreClassesComfort();
-    const top = ranked[0].cls;
-    const comfortTop = rankedComfort[0].cls;
-    const alts = ranked.slice(1,4).map(x=>x.cls);
-    const comfortAlts = rankedComfort.slice(1,4).map(x=>x.cls);
-    const races = scoreRaces().slice(0,3).map(x=>x.race);
-    const align = pickAlignment();
-    const backstoryTag = state.backstoryTag || "road";
-    const background = pickBackground(top, races[0], align, backstoryTag);
-    const backgrounds = scoreBackgrounds(top, races[0], align, backstoryTag).slice(0,3).map(x=>x.b);
-    const items = starterItems(top, state.itemTag);
-    return { top, comfortTop, alts, comfortAlts, races, align, backstoryTag, background, backgrounds, items, ranked, rankedComfort, original: { classId: top.id, raceId: races[0]?.id, align } };
-  });
+  const result = buildProfileResult();
+  try { result.antipode = buildAntipodeResult(); } catch(e) { result.antipode = null; }
+  return result;
 }
 
-
-
-
+function toggleAntipodeView(){ state.showAntipode = !state.showAntipode; renderResult(); }
 
 function finishQuiz(){
 
 
   state.result = buildResult();
+  state.showAntipode = false;
 
 
   renderResult();
@@ -5452,12 +5463,16 @@ function finishQuiz(){
 function renderResult(){
 
 
-  const r = state.result;
+  const base = state.result;
+  const antipode = base && base.antipode;
+  const showingAntipode = !!state.showAntipode && !!antipode;
+  const r = showingAntipode ? { ...antipode, antipode: base, original: antipode.original || base.original, pickedFigure: null, backgrounds: antipode.backgrounds || null, items: antipode.items || null } : base;
   if (r && !r.backgrounds) {
     const bgList = scoreBackgrounds(r.top, r.races?.[0], r.align, r.backstoryTag).slice(0,3).map(x=>x.b);
     r.backgrounds = bgList;
     if (!r.background && bgList[0]) r.background = bgList[0];
   }
+  if (r && !r.items) r.items = starterItems(r.top, state.itemTag);
 
 
   const cls = r.top;
@@ -5556,27 +5571,17 @@ function renderResult(){
   })() : "";
 
 
-  const intent = getIntent();
-  const intentLine = intent === 'opposite'
-    ? 'Ты попросил(а) <mark style="background:color-mix(in srgb, var(--accent2) 28%, transparent); padding:0 3px; border-radius:4px;">полную противоположность</mark> — поэтому этот персонаж собран как зеркало наоборот: в нём вынесено наружу то, что в обычной жизни уходит в тень.'
-    : (intent === 'enhanced'
-      ? 'Ты хотел(а) <mark style="background:color-mix(in srgb, var(--accent2) 28%, transparent); padding:0 3px; border-radius:4px;">версию себя поярче</mark> — поэтому здесь взяты твои настоящие черты, но усилены и собраны в более смелый, цельный образ.'
-      : 'Ты хотел(а) персонажа, <mark style="background:color-mix(in srgb, var(--accent2) 28%, transparent); padding:0 3px; border-radius:4px;">похожего на тебя</mark> — поэтому в основе этого образа не маска, а то, как ты обычно думаешь, чувствуешь и действуешь.');
   const charDesc = r.pickedFigure
     ? `Это образ в духе ${r.pickedFigure.name}. ${cls.desc}`
     : `${cls.tagline}. ${cls.desc}`;
   const whyLike = r.pickedFigure
     ? `Почему это может зайти: такой герой сразу даёт понятный стиль игры и ощущение, ради чего его интересно вести в приключении.`
-    : `${intentLine} В партии такой персонаж обычно раскрывается через «${cls.name.toLowerCase()}»: ${cls.playstyle || cls.desc}`;
+    : `В основе этого образа — то, как ты обычно думаешь, действуешь и что тебе по-настоящему близко в приключении. В партии такой персонаж раскрывается через «${cls.name.toLowerCase()}»: ${cls.playstyle || cls.desc}`;
   const hasMore = state.questionIds.length < QUESTIONS.length && state.packSize < 50 && state.packSize !== 0;
   const nextLabel = state.packSize < 30 ? "Уточнить (до 30 вопросов)" : "Уточнить (до 50 вопросов)";
   const why = r.pickedFigure
     ? `Ядро образа: ${r.pickedFigure.name}. В игре это естественно ложится на класс «${cls.name}».`
-    : (intent === 'opposite'
-        ? 'Этот результат собран как твоя противоположность — не случайно, а по тому, как сложились твои ответы.'
-        : (intent === 'enhanced'
-          ? 'Этот результат похож на тебя, но собран чуть ярче и смелее — как усиленная версия твоих сильных сторон.'
-          : 'Этот результат собран по твоим ответам — похоже, в приключении тебе было бы естественно играть именно так.'));
+    : 'Этот результат собран по твоим ответам — похоже, в приключении тебе было бы естественно играть именно так.';
   const profileBlock = '';
 
 
@@ -5637,7 +5642,7 @@ function renderResult(){
     ? `<div class="note" style="margin:10px 0 0; border-color:var(--accent);"><strong>Про комфорт в игре:</strong> по характеру и образу этот класс подходит, но он может требовать инициативы и разговоров. Если хочется спокойнее — посмотри альтернативы (Волшебник / Плут / Следопыт / Жрец).</div>`
 
 
-    : (!showDual && state.playAs === 'self' && spotlight <= 0 && (cls.traits.charm||0) >= 2)
+    : (!showDual && spotlight <= 0 && (cls.traits.charm||0) >= 2)
 
 
       ? `<div class="note" style="margin:10px 0 0; border-color:var(--accent);"><strong>Про комфорт в игре:</strong> этот класс силён в общении. Если играть “собой” и это некомфортно — можно взять тот же дух, но более спокойный класс.</div>`
@@ -5664,25 +5669,50 @@ function renderResult(){
 
 
 
+  const antiData = (base && base.antipode) ? base.antipode : (r && r.antipode ? r.antipode : null);
+  const antiTop = antiData && antiData.top ? antiData.top : null;
+  const antiRace = antiData && antiData.races && antiData.races[0] ? antiData.races[0].name : null;
+  const antiBg = antiData && antiData.background ? antiData.background.name : null;
+  const antiAlign = antiData ? antiData.align : null;
+  const baseRace = base && base.races && base.races[0] ? base.races[0].name : null;
+  const baseBg = base && base.background ? base.background.name : null;
+  const baseAlign = base ? base.align : null;
+  const antipodeCard = antiTop ? `
+    <button id="antipodeSquareBtn" onclick="toggleAntipodeView()" style="align-self:stretch; aspect-ratio:1 / 1; width:auto; min-width:180px; flex:0 0 auto; border:1px solid ${showingAntipode ? 'var(--accent)' : 'var(--line)'}; border-radius:18px; background:linear-gradient(180deg, var(--bg2), var(--card)); padding:16px; cursor:pointer; text-align:left; color:var(--ink); box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between; gap:10px; overflow:auto; box-sizing:border-box;">
+      <div>
+        <div class="small muted" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">${showingAntipode ? 'Ваш результат' : 'Антипод'}</div>
+        <div style="font-weight:800; font-size:20px; line-height:1.2; margin-bottom:10px;">${escapeHtml(showingAntipode ? (base.top?.name||'—') : antiTop.name)}</div>
+        <div class="small muted" style="line-height:1.7;">
+          <div><span style="color:var(--ink);">Раса:</span> ${escapeHtml(showingAntipode ? (baseRace||'—') : (antiRace||'—'))}</div>
+          <div><span style="color:var(--ink);">Мировоззрение:</span> ${escapeHtml(showingAntipode ? (baseAlign||'—') : (antiAlign||'—'))}</div>
+          <div><span style="color:var(--ink);">Предыстория:</span> ${escapeHtml(showingAntipode ? (baseBg||'—') : (antiBg||'—'))}</div>
+        </div>
+      </div>
+      <div style="font-size:12px; font-weight:700; color:var(--accent);">${showingAntipode ? '← Назад к своему' : 'Открыть антипод →'}</div>
+    </button>` : '';
+
   document.getElementById("resultCard").innerHTML = `
     ${figureNote}
+    ${showingAntipode ? `<div class="note" style="margin:0 0 12px; border-color:var(--accent2);"><strong>Режим антипода:</strong> это контрастный образ, собранный как зеркальная противоположность твоих ответов.</div>` : ``}
     <div style="border:1px solid var(--line); border-radius:18px; overflow:hidden; background:linear-gradient(180deg, color-mix(in srgb, var(--bg2) 70%, transparent), var(--card));">
-      <div style="padding:18px 18px 14px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;">
-        <div style="display:flex; gap:14px; align-items:flex-start; min-width:0;">
+      <div style="display:flex; align-items:stretch; border-bottom:1px solid var(--line);">
+        <div id="resultMainCol" style="flex:1; min-width:0;">
+      <div id="resultHeaderRow" style="padding:18px 18px 14px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:stretch; justify-content:flex-start; flex-wrap:wrap;">
+        <div style="display:flex; gap:14px; align-items:flex-start; min-width:0; flex:1 1 320px;">
           <div style="width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:32px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);flex:0 0 auto;">${cls.icon}</div>
           <div style="min-width:0;">
-            <div class="small muted" style="letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">Твой персонаж</div>
+            <div class="small muted" style="letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">${showingAntipode ? 'Антипод' : 'Твой персонаж'}</div>
             <h2 style="margin:0; font-size:30px; line-height:1.1;">${cls.name}</h2>
             <p style="margin:6px 0 0; color:var(--muted);">${cls.tagline}</p>
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-start;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-start; margin-left:auto;">
           <span class="badge">⚔️ ${cls.difficulty}</span>
           <span class="badge">🧭 ${r.align}</span>
         </div>
       </div>
 
-      <div style="padding:16px 18px; border-bottom:1px solid var(--line);">
+      <div style="padding:16px 18px;">
         <p style="margin:0 0 8px 0; font-size:15px; line-height:1.6;">${charDesc}</p>
         <p style="margin:0; color:var(--muted); line-height:1.6;">${whyLike}</p>
       </div>
@@ -5704,17 +5734,17 @@ function renderResult(){
           <div class="small muted">${r.background ? r.background.desc : ''}</div>
         </div>
       </div>
+        </div>
+        <div style="flex:0 0 auto; padding:14px; border-left:1px solid var(--line); display:flex; align-items:stretch;">
+          ${antipodeCard}
+        </div>
+      </div>
     </div>
 
-    ${hasMore ? `
-    <div class="note" style="margin:12px 0 0; padding:12px 14px; border:1px solid var(--accent2); background:linear-gradient(180deg, var(--bg2), var(--card));">
-      <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
-        <div>
-          <div style="font-weight:700; margin-bottom:2px;">Можно точнее</div>
-          <div class="small muted">Ещё несколько вопросов — и образ станет точнее.</div>
-        </div>
-        <button class="btn primary" onclick="continueQuiz()">${nextLabel}</button>
-      </div>
+        ${hasMore ? `
+    <div class="note" role="button" tabindex="0" onclick="continueQuiz()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();continueQuiz();}" style="margin:12px 0 0; padding:12px 14px; border:1px solid var(--accent2); background:linear-gradient(180deg, var(--bg2), var(--card)); cursor:pointer;">
+      <div style="font-weight:700; margin-bottom:2px;">Можно точнее</div>
+      <div class="small muted">Ещё несколько вопросов — и образ станет точнее. Нажми, чтобы продолжить.</div>
     </div>` : ''}
 
     <details style="margin:12px 0 0;">
@@ -5746,6 +5776,17 @@ function renderResult(){
       <p style="margin:10px 0 0; color:var(--muted);">${r.items}</p>
     </details>
   `;
+  const sizeAntipode = () => {
+    const btn = document.getElementById('antipodeSquareBtn');
+    const col = document.getElementById('resultMainCol');
+    if (btn && col) {
+      const h = Math.round(col.getBoundingClientRect().height - 28);
+      if (h > 140) { btn.style.width = h + 'px'; btn.style.minWidth = h + 'px'; btn.style.maxWidth = h + 'px'; btn.style.flex = '0 0 ' + h + 'px'; btn.style.height = h + 'px'; }
+    }
+  };
+  requestAnimationFrame(() => requestAnimationFrame(sizeAntipode));
+  setTimeout(sizeAntipode, 60);
+  setTimeout(sizeAntipode, 250);
 }
 
 
@@ -6212,32 +6253,9 @@ function homebrewAllowed(entry){
   if (entry.homebrew && !state.homebrew) return false;
   return true;
 }
-function experienceAllowed(entry){
-  if (!entry) return true;
-  const exp = state.experience || 'exp';
-  if (exp === 'exp') return true;
-  const id = entry.id || entry;
-  const hardClasses = new Set(['wizard','artificer','warlock','druid','sorcerer']);
-  const midClasses = new Set(['bard','cleric']);
-  const hardRaces = new Set(['tiefling','aasimar','goliath','genasi','tabaxi']);
-  const midRaces = new Set(['dragonborn','halforc']);
-  const hardAlignments = new Set(['Хаотично-злой','Законно-злой','Хаотично-нейтральный','Нейтрально-злой']);
-  const midAlignments = new Set(['Хаотично-злой','Законно-злой']);
-  if (exp === 'new') {
-    if (hardClasses.has(id) || midClasses.has(id)) return false;
-    if (hardRaces.has(id) || midRaces.has(id)) return false;
-    if (typeof entry === 'string' && hardAlignments.has(entry)) return false;
-  } else if (exp === 'some') {
-    if (hardClasses.has(id)) return false;
-    if (hardRaces.has(id)) return false;
-    if (typeof entry === 'string' && midAlignments.has(entry)) return false;
-  }
-  return true;
-}
 function rulesAllowed(entry){
   if (!entry) return true;
   if (!homebrewAllowed(entry)) return false;
-  if (!experienceAllowed(entry)) return false;
   const rs = entry.rulesets || entry.ruleset || entry.editions;
   if (!rs) return true;
   const cur = getRuleset();
@@ -10299,13 +10317,6 @@ function renderPathPanel(){
   `;
 }
 
-function getQ(id){ return QUESTIONS.find(q => q.id === id); }
-function shouldSkipQuestion(q){
-  if (!q) return false;
-  // Для совсем новичков пропускаем вопросы про редакцию/хоумбрю — ставим безопасные дефолты.
-  if ((state.experience || 'exp') === 'new' && (q.id === 90 || q.id === 92)) return true;
-  return false;
-}
 try{ window.state=state; window.QUESTIONS=QUESTIONS; window.CLASSES=CLASSES; window.RACES=RACES; window.ALIGNMENTS=ALIGNMENTS; }catch(e){}
 function openRoadsReport(){
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>Аналитика / Шансы</title>'
@@ -10327,7 +10338,6 @@ function openRoadsReport(){
   + '<div class="sub">“Дороги” = симулированные случайные прохождения теста. Считается локально в браузере по реальной логике страницы.</div>'
   + '<div class="card"><div class="controls">'
   + '<label>Рубеж<select id="milestone"><option value="15">15</option><option value="30">30</option><option value="50" selected>50</option></select></label>'
-  + '<label>Намерение<select id="intent"><option value="all" selected>Все (как в тесте, случайно)</option><option value="self">Только “похоже на меня”</option><option value="enhanced">Только “ярче/усиленная версия”</option><option value="opposite">Только “противоположность”</option></select></label>'
   + '<label>Прогонов<select id="runs"><option>500</option><option selected>1500</option><option>3000</option><option>5000</option></select></label>'
   + '<button id="run">Посчитать</button><span class="muted" id="status"></span>'
   + '</div></div>'
@@ -10340,11 +10350,11 @@ function openRoadsReport(){
   + 'if(!P){ document.body.innerHTML = "<p>Нет доступа к основной странице (window.opener). Открой аналитику из приложения.</p>"; } else {'
   + 'const QUESTIONS=P.QUESTIONS, CLASSES=P.CLASSES, RACES=P.RACES, BACKGROUNDS=P.BACKGROUNDS, ALIGNMENTS=P.ALIGNMENTS;'
   + 'const state = P.state;'
-  + 'function buildQuestionIds(n){ const setup=QUESTIONS.filter(q=>q.pack===0).map(q=>q.id).sort((a,b)=>a-b); const rest=QUESTIONS.filter(q=>q.pack!==0).sort((a,b)=>a.pack-b.pack||a.id-b.id).map(q=>q.id); if(n>=50) return setup.concat(rest); const need=Math.max(0,n-setup.length); return setup.concat(rest.slice(0,need)); }'
-  + 'function resetScores(){ state.scores={}; state.align={law:0,good:0}; state.raceScores={}; state.backstoryTag=null; state.itemTag=null; state.ruleset="2014"; state.homebrew=false; state.intent="self"; state.experience="exp"; state.questionIds=[]; state.answers={}; state.current=0; state.packSize=15; }'
-  + 'function simulate(n,runs,intentMode){ const classCounts={}, raceCounts={}, alignCounts={}; for(const k in CLASSES) classCounts[k]=0; for(const k in RACES) raceCounts[k]=0; for(const k in ALIGNMENTS){ const a=ALIGNMENTS[k]; const nm=(a&&(a.name||a.id||a))||k; alignCounts[nm]=0; } const saved=JSON.parse(JSON.stringify({scores:state.scores,align:state.align,raceScores:state.raceScores,backstoryTag:state.backstoryTag,itemTag:state.itemTag,ruleset:state.ruleset,homebrew:state.homebrew,intent:state.intent,questionIds:state.questionIds,answers:state.answers,current:state.current,packSize:state.packSize,startLevel:state.startLevel})); for(let i=0;i<runs;i++){ resetScores(); state.packSize=n; state.questionIds=buildQuestionIds(n); for(let qi=0;qi<state.questionIds.length;qi++){ const qid=state.questionIds[qi]; const q=QUESTIONS.find(function(x){return x.id===qid;}); if(!q) continue; const opt=q.options[Math.floor(Math.random()*q.options.length)]; if(opt.intent){ if(intentMode==="all") state.intent=opt.intent; else state.intent=intentMode; } if(opt.ruleset) state.ruleset=opt.ruleset; if(typeof opt.startLevel==="number") state.startLevel=opt.startLevel; if(typeof opt.homebrew==="boolean") state.homebrew=opt.homebrew; if(opt.experience) state.experience=opt.experience; const packW=(q&&q.pack>=3)?1.3:(q&&q.pack===2)?1.15:1.0; const w=(typeof opt.w==="number"?opt.w:1)*packW; if(opt.scores){ for(const k in opt.scores){ const v=opt.scores[k]; state.scores[k]=(state.scores[k]||0)+(v*w); if(k==="faith") state.scores.divine=(state.scores.divine||0)+(v*w); if(k==="divine") state.scores.faith=(state.scores.faith||0)+(v*w); } } if(opt.align){ state.align.law += (opt.align.law||0)*w; state.align.good += (opt.align.good||0)*w; } if(opt.race){ state.raceScores[opt.race]=(state.raceScores[opt.race]||0)+(1*w); } if(opt.backstory) state.backstoryTag=opt.backstory; if(opt.itemTag) state.itemTag=opt.itemTag; } if(intentMode!=="all") state.intent=intentMode; const r=P.buildResult(); const c=r.top&&r.top.id?r.top.id:"none"; const rc=r.races[0]&&r.races[0].id?r.races[0].id:"none"; const al=r.align||r.alignment||"Не определено"; classCounts[c]=(classCounts[c]||0)+1; raceCounts[rc]=(raceCounts[rc]||0)+1; alignCounts[al]=(alignCounts[al]||0)+1; } Object.assign(state, saved); function fmt(obj,dict){ return Object.keys(obj).map(function(k){ var name=k; if(dict && dict[k] && dict[k].name) name=dict[k].name; else { for(const dk in (dict||{})){ const dv=dict[dk]; if(dv && (dv.id===k || dv.name===k)) { name=dv.name||k; break; } } } return {id:k,name:name,count:obj[k],pct:+(obj[k]/runs*100).toFixed(2)}; }).sort(function(a,b){return b.count-a.count || String(a.name).localeCompare(String(b.name),"ru");}); } return {classRows:fmt(classCounts,CLASSES), raceRows:fmt(raceCounts,RACES), alignRows:fmt(alignCounts,ALIGNMENTS)}; }'
+  + 'function buildQuestionIds(n){ const setup=QUESTIONS.filter(q=>q.pack===0).map(q=>q.id).sort((a,b)=>a-b); const rest=QUESTIONS.filter(q=>q.pack!==0).sort((a,b)=>a.pack-b.pack||a.id-b.id).map(q=>q.id); const need=Math.max(0,n-setup.length); return setup.concat(rest.slice(0,need)); }'
+  + 'function resetScores(){ state.scores={}; state.align={law:0,good:0}; state.raceScores={}; state.backstoryTag=null; state.itemTag=null; state.ruleset="2014"; state.homebrew=false; state.intent="self"; state.questionIds=[]; state.answers={}; state.current=0; state.packSize=15; }'
+  + 'function simulate(n,runs,intentMode){ const classCounts={}, raceCounts={}, alignCounts={}; for(const k in CLASSES) classCounts[k]=0; for(const k in RACES) raceCounts[k]=0; for(const k in ALIGNMENTS){ const a=ALIGNMENTS[k]; const nm=(a&&(a.name||a.id||a))||k; alignCounts[nm]=0; } const saved=JSON.parse(JSON.stringify({scores:state.scores,align:state.align,raceScores:state.raceScores,backstoryTag:state.backstoryTag,itemTag:state.itemTag,ruleset:state.ruleset,homebrew:state.homebrew,intent:state.intent,questionIds:state.questionIds,answers:state.answers,current:state.current,packSize:state.packSize,startLevel:state.startLevel})); for(let i=0;i<runs;i++){ resetScores(); state.packSize=n; state.questionIds=buildQuestionIds(n); for(let qi=0;qi<state.questionIds.length;qi++){ const qid=state.questionIds[qi]; const q=QUESTIONS.find(function(x){return x.id===qid;}); if(!q) continue; const opt=q.options[Math.floor(Math.random()*q.options.length)]; if(opt.intent){ if(intentMode==="all") state.intent=opt.intent; else state.intent=intentMode; } if(opt.ruleset) state.ruleset=opt.ruleset; if(typeof opt.startLevel==="number") state.startLevel=opt.startLevel; if(typeof opt.homebrew==="boolean") state.homebrew=opt.homebrew; const w=(typeof opt.w==="number"?opt.w:1); if(opt.scores){ for(const k in opt.scores){ const v=opt.scores[k]; state.scores[k]=(state.scores[k]||0)+(v*w); if(k==="faith") state.scores.divine=(state.scores.divine||0)+(v*w); if(k==="divine") state.scores.faith=(state.scores.faith||0)+(v*w); } } if(opt.align){ state.align.law += (opt.align.law||0)*w; state.align.good += (opt.align.good||0)*w; } if(opt.race){ state.raceScores[opt.race]=(state.raceScores[opt.race]||0)+(1*w); } if(opt.backstory) state.backstoryTag=opt.backstory; if(opt.itemTag) state.itemTag=opt.itemTag; } if(intentMode!=="all") state.intent=intentMode; const r=P.buildResult(); const c=r.top&&r.top.id?r.top.id:"none"; const rc=r.races[0]&&r.races[0].id?r.races[0].id:"none"; const al=r.align||r.alignment||"Не определено"; classCounts[c]=(classCounts[c]||0)+1; raceCounts[rc]=(raceCounts[rc]||0)+1; alignCounts[al]=(alignCounts[al]||0)+1; } Object.assign(state, saved); function fmt(obj,dict){ return Object.keys(obj).map(function(k){ var name=k; if(dict && dict[k] && dict[k].name) name=dict[k].name; else { for(const dk in (dict||{})){ const dv=dict[dk]; if(dv && (dv.id===k || dv.name===k)) { name=dv.name||k; break; } } } return {id:k,name:name,count:obj[k],pct:+(obj[k]/runs*100).toFixed(2)}; }).sort(function(a,b){return b.count-a.count || String(a.name).localeCompare(String(b.name),"ru");}); } return {classRows:fmt(classCounts,CLASSES), raceRows:fmt(raceCounts,RACES), alignRows:fmt(alignCounts,ALIGNMENTS)}; }'
   + 'function renderTable(rows,runs){ const max=rows[0]?rows[0].pct:1; return "<table><thead><tr><th>Имя</th><th>График</th><th>%</th><th>Дорог</th></tr></thead><tbody>"+rows.map(function(r){ return "<tr><td>"+r.name+"</td><td><div class=\\"barwrap\\"><div class=\\"bar\\" style=\\"width:"+((r.pct/max*100).toFixed(1))+"%\\"></div></div></td><td>"+r.pct.toFixed(2)+"%</td><td>"+r.count+" / "+runs+"</td></tr>"; }).join("")+"</tbody></table>"; }'
-  + 'function run(){ const n=Number(document.getElementById("milestone").value); const intentMode=document.getElementById("intent").value; const runs=Number(document.getElementById("runs").value); const status=document.getElementById("status"); status.textContent="Считаю..."; setTimeout(function(){ const t0=performance.now(); const res=simulate(n,runs,intentMode); const ms=Math.round(performance.now()-t0); document.getElementById("classes").innerHTML=renderTable(res.classRows,runs); document.getElementById("races").innerHTML=renderTable(res.raceRows,runs); document.getElementById("alignments").innerHTML=renderTable(res.alignRows||[],runs); const topC=res.classRows[0]; const lowC=res.classRows[res.classRows.length-1]; const topR=res.raceRows[0]; const lowR=res.raceRows[res.raceRows.length-1]; const topA=(res.alignRows||[])[0]; document.getElementById("kpis").innerHTML = "<div class=\\"box\\"><div class=\\"n\\">"+runs+"</div><div class=\\"l\\">прогонов</div></div><div class=\\"box\\"><div class=\\"n\\">"+n+"</div><div class=\\"l\\">вопросов (рубеж)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topC?topC.name:"—")+"</div><div class=\\"l\\">топ класс ("+(topC?topC.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topR?topR.name:"—")+"</div><div class=\\"l\\">топ раса ("+(topR?topR.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topA?topA.name:"—")+"</div><div class=\\"l\\">топ мировоззрение ("+(topA?topA.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+ms+"ms</div><div class=\\"l\\">время расчёта</div></div>"; const insights=[]; if(topC) insights.push("<span class=\\"pill\\">Класс-доминант</span> "+topC.name+": "+topC.pct.toFixed(2)+"% ("+topC.count+"/"+runs+")."); if(lowC) insights.push("<span class=\\"pill\\">Редкий класс</span> "+lowC.name+": "+lowC.pct.toFixed(2)+"% ("+lowC.count+"/"+runs+")."); if(topR) insights.push("<span class=\\"pill\\">Раса-доминант</span> "+topR.name+": "+topR.pct.toFixed(2)+"% ("+topR.count+"/"+runs+")."); if(lowR) insights.push("<span class=\\"pill\\">Редкая раса</span> "+lowR.name+": "+lowR.pct.toFixed(2)+"% ("+lowR.count+"/"+runs+")."); if(topA) insights.push("<span class=\\"pill\\">Мировоззрение-доминант</span> "+topA.name+": "+topA.pct.toFixed(2)+"% ("+topA.count+"/"+runs+")."); if(intentMode==="all") insights.push("<span class=\\"pill\\">Важно</span> Режим \\"Все\\" смешивает intent (self/enhanced/opposite), потому что вопрос intent выбирается случайно. Для чистого сравнения выбери конкретный intent."); else insights.push("<span class=\\"pill\\">Режим</span> Фиксирован intent = "+intentMode+"."); document.getElementById("insights").innerHTML = insights.map(function(x){ return "<div style=\\"margin:6px 0\\">"+x+"</div>"; }).join(""); status.textContent="Готово"; },20); }'
+  + 'function run(){ const n=Number(document.getElementById("milestone").value); const intentMode="all"; const runs=Number(document.getElementById("runs").value); const status=document.getElementById("status"); status.textContent="Считаю..."; setTimeout(function(){ const t0=performance.now(); const res=simulate(n,runs,intentMode); const ms=Math.round(performance.now()-t0); document.getElementById("classes").innerHTML=renderTable(res.classRows,runs); document.getElementById("races").innerHTML=renderTable(res.raceRows,runs); document.getElementById("alignments").innerHTML=renderTable(res.alignRows||[],runs); const topC=res.classRows[0]; const lowC=res.classRows[res.classRows.length-1]; const topR=res.raceRows[0]; const lowR=res.raceRows[res.raceRows.length-1]; const topA=(res.alignRows||[])[0]; document.getElementById("kpis").innerHTML = "<div class=\\"box\\"><div class=\\"n\\">"+runs+"</div><div class=\\"l\\">прогонов</div></div><div class=\\"box\\"><div class=\\"n\\">"+n+"</div><div class=\\"l\\">вопросов (рубеж)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topC?topC.name:"—")+"</div><div class=\\"l\\">топ класс ("+(topC?topC.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topR?topR.name:"—")+"</div><div class=\\"l\\">топ раса ("+(topR?topR.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topA?topA.name:"—")+"</div><div class=\\"l\\">топ мировоззрение ("+(topA?topA.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+ms+"ms</div><div class=\\"l\\">время расчёта</div></div>"; const insights=[]; if(topC) insights.push("<span class=\\"pill\\">Класс-доминант</span> "+topC.name+": "+topC.pct.toFixed(2)+"% ("+topC.count+"/"+runs+")."); if(lowC) insights.push("<span class=\\"pill\\">Редкий класс</span> "+lowC.name+": "+lowC.pct.toFixed(2)+"% ("+lowC.count+"/"+runs+")."); if(topR) insights.push("<span class=\\"pill\\">Раса-доминант</span> "+topR.name+": "+topR.pct.toFixed(2)+"% ("+topR.count+"/"+runs+")."); if(lowR) insights.push("<span class=\\"pill\\">Редкая раса</span> "+lowR.name+": "+lowR.pct.toFixed(2)+"% ("+lowR.count+"/"+runs+")."); if(topA) insights.push("<span class=\\"pill\\">Мировоззрение-доминант</span> "+topA.name+": "+topA.pct.toFixed(2)+"% ("+topA.count+"/"+runs+")."); if(intentMode==="all") insights.push("<span class=\\"pill\\">Важно</span> Режим \\"Все\\" смешивает intent (self/enhanced/opposite), потому что вопрос intent выбирается случайно. Для чистого сравнения выбери конкретный intent."); else insights.push("<span class=\\"pill\\">Режим</span> Фиксирован intent = "+intentMode+"."); document.getElementById("insights").innerHTML = insights.map(function(x){ return "<div style=\\"margin:6px 0\\">"+x+"</div>"; }).join(""); status.textContent="Готово"; },20); }'
   + 'document.getElementById("run").addEventListener("click", run); run();'
   + '}'
   + '<' + '/script></body></html>';
@@ -12230,8 +12240,8 @@ function openRefAnal(){
 
 
 <details style="margin:10px 14px 18px; font-size:11px; color:#7a7268; opacity:.85;">
-  <summary style="cursor:pointer; user-select:none;">NOTE (Old)</summary>
-  <div style="margin-top:6px; line-height:1.45; max-width:980px;">Логика: копия Minimal + реструктуризация. 15 = широкие мазки, 30 = уточнение, 50 = точная доводка (50 = ВСЕ вопросы). Поздние слои: веса x1.15/x1.3. Остальное как Minimal (intent, MBTI/архетип, фильтры, sqrt, нормализация, мягкий opposite).<br>Работает: полный проход 15/30/все, Шансы/Сравнение, опыт новичка пропускает редакцию/хоумбрю.<br>Риски: веса/слои эвристические; редкие исходы всё ещё возможны; кнопка пока называется “50”.<br>Связь: структурированная версия поверх Minimal. Раньше называлась Stable (старая).</div>
+  <summary style="cursor:pointer; user-select:none;">NOTE (Minimal)</summary>
+  <div style="margin-top:6px; line-height:1.45; max-width:980px;">Логика: только тест. 15/30/50 (50 = 50 вопросов, не “все”). Вопросы в единой формулировке «ты в ситуации / что тебе ближе» (без выбора “играть себя/противоположность”). Результат — твой образ; рядом показывается контрастный антипод. Скрытые MBTI/архетип-бонусы, фильтры ruleset/homebrew/experience, sqrt-сглаживание + нормализация бюджета трейтов.<br>Работает: тест→результат→лист, Шансы/Сравнение.<br>Риски: пакеты не разложены строго по слоям broad→точность; на 50 есть неиспользуемый хвост; редкие исходы в self-режиме возможны.<br>Связь: база логики; Old скопирован отсюда и реструктурирован по слоям. Главная версия теперь Stable (бывш. Exp).</div>
 </details>
 </body>
 
