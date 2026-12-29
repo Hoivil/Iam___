@@ -2656,6 +2656,7 @@ const CLASSES = {
   shaman:{ id:"shaman", name:"Шаман (Homebrew)", icon:"🪶", tagline:"Голоса духов, обряды и дикая мудрость.", desc:"Ты посредник между миром людей и миром духов: лечишь, предупреждаешь и направляешь силу природы через ритуалы.", play:"Если тебе близка природа, интуиция, обряды и роль проводника между обычным и невидимым.", difficulty:"Средне", prime:["WIS","CON"], stats:{str:10,dex:12,con:14,int:10,wis:16,cha:12}, gear:"Посох или дубинка, кожаная броня, тотем/фокус, набор травника, дорожный мешок.", tips:"Держи баланс между поддержкой и мистикой. Твоя сила — в знаках, духах и знании природы.", traits:{nature:2,faith:2,arcane:1,guard:1}, homebrew:true, homebrewSource:"custom_local"},
   witch:{ id:"witch", name:"Ведьма (Homebrew)", icon:"🧹", tagline:"Зелья, проклятия, familiars и народная магия.", desc:"Ты работаешь с магией, которая живёт в траве, костях, шёпоте и договорах. Ведьма — это не про академию, а про знание, цену и характер.", play:"Если тебе нравятся зелья, проклятия, поддержка и немного тёмной бытовой магии.", difficulty:"Средне", prime:["INT","WIS"], stats:{str:8,dex:12,con:13,int:16,wis:14,cha:10}, gear:"Кинжал или посох, котёл/набор травника, книга обрядов, плащ, дорожный мешок.", tips:"Готовься заранее: зелья и проклятия сильны, когда ты выбираешь момент. Держи дистанцию и играй умно.", traits:{arcane:2,nature:2,shadow:1,lore:2,faith:1}, homebrew:true, homebrewSource:"custom_local"},
   bloodhunter:{ id:"bloodhunter", name:"Кровавый охотник (Homebrew)", icon:"🩸", tagline:"Охота на монстров, кровь как цена силы.", desc:"Ты охотишься на то, что прячется в темноте, и используешь запретные ритуалы против самой тьмы. Сила есть — но у неё всегда цена.", play:"Если нравится мрачный охотник на чудовищ: риск, подготовка, давление и стиль.", difficulty:"Сложно", prime:["DEX/STR","INT"], stats:{str:12,dex:16,con:13,int:14,wis:10,cha:8}, gear:"Меч/два оружия, лёгкая броня, набор алхимика, охотничьи инструменты, плащ.", tips:"Готовься к цели заранее. Ты силён против монстров и ужасов, но не расходуй ресурсы зря.", traits:{martial:2,shadow:2,lore:1,nature:1,rage:1}, homebrew:true, homebrewSource:"critical_role"},
+  inquisitor:{ id:"inquisitor", name:"Инквизитор (Homebrew)", icon:"⚖️", tagline:"Вера, допрос и охота на ересь.", desc:"Ты не просто веришь — ты действуешь. Инквизитор ищет коррупцию, ложь и тьму там, где другие предпочитают не смотреть.", play:"Если нравится жёсткий следователь/охотник на порчу с верой и сталью.", difficulty:"Средне", prime:["WIS","STR/DEX"], stats:{str:13,dex:12,con:14,int:10,wis:16,cha:10}, gear:"Булава/меч, щит или арбалет, средняя броня, символ веры, набор для допроса/дороги.", tips:"Дави не только силой, но и знанием. Ты хорош там, где нужно вскрыть ложь и выстоять против ужаса.", traits:{faith:2,guard:2,martial:1,lore:1,shadow:1}, homebrew:true, homebrewSource:"grim_hollow"},
 
 };
 
@@ -2764,7 +2765,8 @@ const SUBCLASSES = {
   artificer: [{id:"alchemist", name:"Алхимик", desc:"Зелья, поддержка и реактивные решения."}, {id:"armorer", name:"Бронник", desc:"Магическая броня и защита."}, {id:"battle_smith", name:"Боевой кузнец", desc:"Конструкт-помощник и зачарённое оружие."}],
   shaman: [{id:"spirit_guide", name:"Проводник духов", desc:"Поддержка, советы духов, защита и лечение."}, {id:"totem_warrior_spirit", name:"Тотемный воитель", desc:"Боевой шаманизм, ярость природы и духи предков."}, {id:"curse_speaker", name:"Говорящий с проклятиями", desc:"Порча, страх, тёмные обряды и контроль."}],
   witch: [{id:"hedge_witch", name:"Домашняя ведьма", desc:"Зелья, обереги, помощь и народная магия."}, {id:"curse_witch", name:"Ведьма проклятий", desc:"Порча, сглаз, контроль и тёмные сделки."}, {id:"moon_witch", name:"Лунная ведьма", desc:"Тайны, пророчества, ночная магия и странные видения."}],
-  bloodhunter: [{id:"ghostslayer", name:"Истребитель призраков", desc:"Охота на нежить и духов."}, {id:"mutant", name:"Мутант", desc:"Алхимические мутагены и рискованная сила."}, {id:"lycan", name:"Ликантроп", desc:"Звериная ярость под контролем охотника."}]
+  bloodhunter: [{id:"ghostslayer", name:"Истребитель призраков", desc:"Охота на нежить и духов."}, {id:"mutant", name:"Мутант", desc:"Алхимические мутагены и рискованная сила."}, {id:"lycan", name:"Ликантроп", desc:"Звериная ярость под контролем охотника."}],
+  inquisitor: [{id:"zealot", name:"Фанатик веры", desc:"Неумолимый охотник на порчу и ересь."}, {id:"infiltrator", name:"Инфильтратор", desc:"Скрытные расследования и удары изнутри."}, {id:"exorcist", name:"Экзорцист", desc:"Защита от одержимости и тёмных сил."}]
 
 
 };
@@ -7237,7 +7239,7 @@ const SPELLS = [
   {name:"Свет", lvl:0, classes:["cleric","wizard","bard","artificer","shaman"], ritual:false},
 
 
-  {name:"Священное пламя", lvl:0, classes:["cleric"], ritual:false},
+  {name:"Священное пламя", lvl:0, classes:["cleric","inquisitor"], ritual:false},
 
 
   {name:"Тауматургия", lvl:0, classes:["cleric"], ritual:false},
@@ -7282,7 +7284,7 @@ const SPELLS = [
   {name:"Щит веры", lvl:1, classes:["cleric","paladin"], ritual:false},
 
 
-  {name:"Приказ", lvl:1, classes:["cleric","paladin"], ritual:false},
+  {name:"Приказ", lvl:1, classes:["cleric","paladin","inquisitor"], ritual:false},
 
 
   {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin","artificer","druid","shaman"], ritual:true},
