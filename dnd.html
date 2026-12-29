@@ -2653,7 +2653,7 @@ const CLASSES = {
   artificer: {id:"artificer", name:"Изобретатель", icon:"⚙️", tagline:"Ум, инструменты и магия, собранная своими руками.", desc:"Ты решаешь проблемы через изобретательность: зелья, устройства, зачарённые предметы и точный расчёт. Изобретатель — это интеллект, превращённый в действие.", play:"Техничный и гибкий класс. Подходит тем, кто любит подготовку, инструменты и нестандартные решения.", difficulty:"Средне", prime:["Интеллект","Телосложение"], stats:{str:8,dex:13,con:14,int:16,wis:12,cha:10}, gear:"Лёгкий арбалет, инструмент ремесленника, кожаная броня, набор изобретателя, припасы.", tips:"Думай как мастер: что можно усилить, починить или собрать до боя. Твоя сила — подготовка и полезные предметы.", compat:["Воин","Плут","Волшебник"], traits:{lore:3,arcane:2,finesse:1,guard:1}},
 
 
-  shaman:{ id:"shaman", name:"Шаман (Homebrew)", icon:"🪶", tagline:"Голоса духов, обряды и дикая мудрость.", desc:"Ты посредник между миром людей и миром духов: лечишь, предупреждаешь и направляешь силу природы через ритуалы.", play:"Если тебе близка природа, интуиция, обряды и роль проводника между обычным и невидимым.", difficulty:"Средне", prime:["WIS","CON"], stats:{str:10,dex:12,con:14,int:10,wis:16,cha:12}, gear:"Посох или дубинка, кожаная броня, тотем/фокус, набор травника, дорожный мешок.", tips:"Держи баланс между поддержкой и мистикой. Твоя сила — в знаках, духах и знании природы.", traits:{nature:2,faith:2,arcane:1,guard:1}, homebrew:true},
+  shaman:{ id:"shaman", name:"Шаман (Homebrew)", icon:"🪶", tagline:"Голоса духов, обряды и дикая мудрость.", desc:"Ты посредник между миром людей и миром духов: лечишь, предупреждаешь и направляешь силу природы через ритуалы.", play:"Если тебе близка природа, интуиция, обряды и роль проводника между обычным и невидимым.", difficulty:"Средне", prime:["WIS","CON"], stats:{str:10,dex:12,con:14,int:10,wis:16,cha:12}, gear:"Посох или дубинка, кожаная броня, тотем/фокус, набор травника, дорожный мешок.", tips:"Держи баланс между поддержкой и мистикой. Твоя сила — в знаках, духах и знании природы.", traits:{nature:2,faith:2,arcane:1,guard:1}, homebrew:true, homebrewSource:"custom_local"},
 
 };
 
@@ -2701,9 +2701,16 @@ const RACES = {
 
 
   orc: {id:"orc", name:"Орк", icon:"🪓", desc:"Прямой, мощный, живой импульс. Часто варвар, воин или следопыт.", bonus:"Сила, напор, выживание", traits:{rage:2,martial:1,nature:1}},
-  beastfolk: {id:"beastfolk", name:"Зверолюд (Homebrew)", icon:"🐾", desc:"Человек со звериными чертами: острые чувства, быстрые инстинкты и связь с дикой стороной мира.", bonus:"Инстинкты и чувства", traits:{nature:2,finesse:1,rage:1}, homebrew:true},
-  changeling: {id:"changeling", name:"Чейнджлинг (Homebrew)", icon:"🎭", desc:"Меняющий облик и маски. Живёт через обаяние, тайну и адаптацию.", bonus:"Смена облика", traits:{shadow:2,charm:1,social:1}, homebrew:true},
-  fairy: {id:"fairy", name:"Фея (Homebrew)", icon:"🧚", desc:"Маленькая магическая сущность с причудливым характером и врождённой волшебной природой.", bonus:"Магия фей и полёт фантазии", traits:{arcane:2,charm:1,nature:1}, homebrew:true},
+  beastfolk: {id:"beastfolk", name:"Зверолюд (Homebrew)", icon:"🐾", desc:"Человек со звериными чертами: острые чувства, быстрые инстинкты и связь с дикой стороной мира.", bonus:"Инстинкты и чувства", traits:{nature:2,finesse:1,rage:1}, homebrew:true, homebrewSource:"custom_local"},
+  changeling: {id:"changeling", name:"Чейнджлинг (Homebrew)", icon:"🎭", desc:"Меняющий облик и маски. Живёт через обаяние, тайну и адаптацию.", bonus:"Смена облика", traits:{shadow:2,charm:1,social:1}, homebrew:true, homebrewSource:"custom_local"},
+  fairy: {id:"fairy", name:"Фея (Homebrew)", icon:"🧚", desc:"Маленькая магическая сущность с причудливым характером и врождённой волшебной природой.", bonus:"Магия фей и полёт фантазии", traits:{arcane:2,charm:1,nature:1}, homebrew:true, homebrewSource:"custom_local"},
+  // Source-tagged homebrew races (representative packs)
+  humblewood_birdfolk: {id:"humblewood_birdfolk", name:"Птицелюд (Humblewood, Homebrew)", icon:"🐦", desc:"Пернатый народ лесов и утёсов. Быстрый взгляд, лёгкость и тяга к небу.", bonus:"Зоркость и мобильность", traits:{finesse:2,social:1,nature:1}, homebrew:true, homebrewSource:"humblewood"},
+  humblewood_hedge: {id:"humblewood_hedge", name:"Ёж-лесовик (Humblewood, Homebrew)", icon:"🦔", desc:"Маленький, но упрямый и добрый защитник своего дома.", bonus:"Стойкость и тепло", traits:{guard:2,nature:1,charm:1}, homebrew:true, homebrewSource:"humblewood"},
+  grim_hollow_dhampir: {id:"grim_hollow_dhampir", name:"Дампир (Grim Hollow, Homebrew)", icon:"🩸", desc:"Полуживое существо между жизнью и голодом тьмы. Опасный, но не обречённый.", bonus:"Тёмное наследие и живучесть", traits:{shadow:2,rage:1,guard:1}, homebrew:true, homebrewSource:"grim_hollow"},
+  drakkenheim_mutant: {id:"drakkenheim_mutant", name:"Мутант Делириума (Drakkenheim, Homebrew)", icon:"☢️", desc:"Выживший после контакта с космической порчей. Тело изменилось, но воля осталась.", bonus:"Мутации и стойкость", traits:{rage:1,guard:1,arcane:1,shadow:1}, homebrew:true, homebrewSource:"drakkenheim"},
+  cr_hollow_one: {id:"cr_hollow_one", name:"Пустой (Exandria/CR, Homebrew)", icon:"🕯️", desc:"Тот, кто вернулся с края смерти и сохранил связь с пустотой.", bonus:"Связь со смертью", traits:{shadow:2,faith:1,guard:1}, homebrew:true, homebrewSource:"critical_role"},
+  kp_gearforged: {id:"kp_gearforged", name:"Кованый (Kobold Press, Homebrew)", icon:"⚙️", desc:"Живой разум в механическом теле. Созданный, но способный выбирать свой путь.", bonus:"Конструкция и выносливость", traits:{guard:2,lore:1,martial:1}, homebrew:true, homebrewSource:"kobold_press"},
 };
 
 
@@ -6410,10 +6417,34 @@ const BACKGROUNDS = [
   {id:"wayfarer_2024", name:"Странник (Wayfarer)", rulesets:["2024"], desc:"Дорога, удача и умение выжить где угодно.", align:{law:-2,good:0}, classes:["rogue","ranger","bard","monk"], races:["human","tiefling","tabaxi"], tags:["shadow","nature"]},
 
   // Homebrew
-  {id:"hb_witch_apprentice", name:"Ученик ведьмы (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, desc:"Ты учился у странного наставника на краю мира: травы, знаки, шёпот духов и чужие суеверия.", align:{law:-1,good:0}, classes:["warlock","druid","wizard","sorcerer","shaman"], races:["human","elf","tiefling","halfling"], tags:["arcane","nature","shadow"]},
-  {id:"hb_arena_fighter", name:"Боец арены (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, desc:"Шум толпы, ставки и бои, где важны не только сила, но и шоу.", align:{law:0,good:0}, classes:["fighter","barbarian","bard","paladin"], races:["human","halforc","dragonborn","goliath"], tags:["martial","spotlight"]},
-  {id:"hb_street_medic", name:"Уличный лекарь (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, desc:"Ты лечил тех, до кого не доходили храмы и стража: быстро, тихо и без лишних вопросов.", align:{law:-1,good:1}, classes:["cleric","druid","rogue","artificer","shaman"], races:["human","halfling","halfelf","gnome"], tags:["faith","shadow","guard"]},
-  {id:"hb_planar_exile", name:"Изгой иных миров (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, desc:"Ты не совсем отсюда: чужие обычаи, странные знания и чувство, что за реальностью есть ещё что-то.", align:{law:0,good:0}, classes:["sorcerer","warlock","wizard","bard"], races:["tiefling","elf","changeling","fairy"], tags:["arcane","shadow","charm"]},
+   {id:"hb_witch_apprentice", name:"Ученик ведьмы (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"custom_local", desc:"Ты учился у странного наставника на краю мира: травы, знаки, шёпот духов и чужие суеверия.", align:{law:-1,good:0}, classes:["warlock","druid","wizard","sorcerer","shaman"], races:["human","elf","tiefling","halfling"], tags:["arcane","nature","shadow"]},
+   {id:"hb_arena_fighter", name:"Боец арены (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"custom_local", desc:"Шум толпы, ставки и бои, где важны не только сила, но и шоу.", align:{law:0,good:0}, classes:["fighter","barbarian","bard","paladin"], races:["human","halforc","dragonborn","goliath"], tags:["martial","spotlight"]},
+   {id:"hb_street_medic", name:"Уличный лекарь (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"custom_local", desc:"Ты лечил тех, до кого не доходили храмы и стража: быстро, тихо и без лишних вопросов.", align:{law:-1,good:1}, classes:["cleric","druid","rogue","artificer","shaman"], races:["human","halfling","halfelf","gnome"], tags:["faith","shadow","guard"]},
+   {id:"hb_planar_exile", name:"Изгой иных миров (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"custom_local", desc:"Ты не совсем отсюда: чужие обычаи, странные знания и чувство, что за реальностью есть ещё что-то.", align:{law:0,good:0}, classes:["sorcerer","warlock","wizard","bard"], races:["tiefling","elf","changeling","fairy"], tags:["arcane","shadow","charm"]},
+  // Critical Role / Exandria
+  {id:"cr_mercenary_veteran", name:"Наёмник Лиги (Exandria, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"critical_role", desc:"Ты прошёл через грязные контракты, чужие войны и кампании, где выживали не герои, а полезные.", align:{law:-1,good:0}, classes:["fighter","rogue","ranger","bard"], races:["human","half-orc","dragonborn"], tags:["martial","shadow","social"]},
+  {id:"cr_grinner", name:"Улыбка восстания (Exandria, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"critical_role", desc:"Ты умеешь прятать бунт за шуткой, песней или невинным лицом.", align:{law:-2,good:1}, classes:["bard","rogue","sorcerer"], races:["human","halfling","tiefling"], tags:["charm","shadow","social"]},
+  // Kobold Press
+  {id:"kp_monster_hunter", name:"Охотник на чудовищ (Kobold Press, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"kobold_press", desc:"Ты изучал следы, яды и слабости тварей, о которых горожане предпочитают не говорить.", align:{law:0,good:1}, classes:["ranger","fighter","cleric","artificer"], races:["human","elf","dwarf"], tags:["nature","lore","martial"]},
+  {id:"kp_occult_scholar", name:"Оккультный исследователь (Kobold Press, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"kobold_press", desc:"Запретные книги и странные карты — твоя дорога к силе и беде.", align:{law:0,good:-1}, classes:["wizard","warlock","bard"], races:["human","tiefling","gnome"], tags:["arcane","lore","shadow"]},
+  // Grim Hollow
+  {id:"gh_survivor", name:"Выживший в проклятых землях (Grim Hollow, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"grim_hollow", desc:"Ты знаешь, как жить там, где надежда умирает первой. Осторожность стала твоей бронёй.", align:{law:0,good:0}, classes:["ranger","rogue","cleric","fighter"], races:["human","grim_hollow_dhampir","halfling"], tags:["shadow","guard","nature"]},
+  {id:"gh_inquisitor", name:"Охотник ереси (Grim Hollow, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"grim_hollow", desc:"Ты видел, во что превращаются люди под влиянием тьмы — и решил не смотреть молча.", align:{law:2,good:0}, classes:["cleric","paladin","fighter"], races:["human","aasimar","dwarf"], tags:["faith","martial","guard"]},
+  // Valda's Spire of Secrets
+  {id:"vs_tinkerer", name:"Уличный изобретатель (Valda's, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"valdas_spire", desc:"Ты собираешь странные штуки из того, что другие считают мусором.", align:{law:-1,good:0}, classes:["artificer","wizard","rogue"], races:["gnome","human","dwarf"], tags:["lore","arcane","finesse"]},
+  {id:"vs_show_duelist", name:"Дуэлянт сцены (Valda's, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"valdas_spire", desc:"Бой для тебя — это стиль, дерзость и публика, даже если публика — три бандита в переулке.", align:{law:-1,good:0}, classes:["fighter","bard","rogue"], races:["human","half-elf","tiefling"], tags:["spotlight","finesse","charm"]},
+  // Steinhardt's
+  {id:"sh_eldritch_hunter", name:"Охотник за eldritch-ужасом (Steinhardt's, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"steinhardt", desc:"Ты привык смотреть в безумие и не моргать первым. Почти.", align:{law:0,good:1}, classes:["ranger","fighter","warlock","cleric"], races:["human","elf","half-orc"], tags:["shadow","martial","lore"]},
+  // Crooked Moon
+  {id:"cm_folk_horror", name:"Дитя фольклорного ужаса (Crooked Moon, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"crooked_moon", desc:"Ты вырос среди историй, которые были не сказками, а предупреждениями.", align:{law:-1,good:0}, classes:["druid","warlock","bard","ranger"], races:["human","halfling","changeling"], tags:["nature","shadow","arcane"]},
+  // LaserLlama
+  {id:"ll_self_taught", name:"Самоучка-экспериментатор (LaserLlama, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"laserllama", desc:"Ты не учился в академии — ты просто пробовал, ломал, чинил и снова пробовал.", align:{law:-1,good:0}, classes:["artificer","fighter","rogue","wizard"], races:["human","gnome","half-elf"], tags:["lore","finesse","arcane"]},
+  // Humblewood
+  {id:"hw_forest_messenger", name:"Лесной гонец (Humblewood, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"humblewood", desc:"Ты носишь вести между поселениями, где дорога проходит по веткам, корням и воздуху.", align:{law:1,good:1}, classes:["ranger","bard","druid","rogue"], races:["humblewood_birdfolk","humblewood_hedge","human"], tags:["nature","social","finesse"]},
+  // Drakkenheim
+  {id:"dk_contamination_scout", name:"Разведчик заражённых руин (Drakkenheim, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"drakkenheim", desc:"Ты знаешь, как двигаться по руинам, где воздух сам может быть врагом.", align:{law:-1,good:0}, classes:["rogue","ranger","fighter","warlock"], races:["human","drakkenheim_mutant","elf"], tags:["shadow","nature","lore"]},
+  // MCDM
+  {id:"mcdm_company_founder", name:"Основатель отряда (MCDM, Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, homebrewSource:"strongholds", desc:"Ты думаешь не только о приключении, но и о людях, базе, знамени и том, что останется после.", align:{law:1,good:0}, classes:["fighter","paladin","bard","cleric"], races:["human","dwarf","dragonborn"], tags:["social","guard","martial"]},
 ];
 
 
@@ -7206,12 +7237,31 @@ const SPELLS = [
   {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin","artificer","druid","shaman"], ritual:true},
 
   // Homebrew
-  {name:"Искра хаоса (Homebrew)", lvl:0, classes:["sorcerer","warlock","bard"], ritual:false, homebrew:true},
-  {name:"Звериный шёпот (Homebrew)", lvl:0, classes:["druid","ranger","shaman"], ritual:false, homebrew:true},
-  {name:"Клинок лунного света (Homebrew)", lvl:1, classes:["paladin","ranger","warlock"], ritual:false, homebrew:true},
-  {name:"Маска тысячи лиц (Homebrew)", lvl:1, classes:["bard","rogue","warlock","sorcerer"], ritual:false, homebrew:true},
-  {name:"Пульс земли (Homebrew)", lvl:1, classes:["druid","ranger","cleric","shaman"], ritual:false, homebrew:true},
-  {name:"Домашний оберег (Homebrew)", lvl:1, classes:["wizard","artificer","cleric","shaman"], ritual:true, homebrew:true},
+  {name:"Искра хаоса (Homebrew)", lvl:0, classes:["sorcerer","warlock","bard"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Звериный шёпот (Homebrew)", lvl:0, classes:["druid","ranger","shaman"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Клинок лунного света (Homebrew)", lvl:1, classes:["paladin","ranger","warlock"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Маска тысячи лиц (Homebrew)", lvl:1, classes:["bard","rogue","warlock","sorcerer"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Пульс земли (Homebrew)", lvl:1, classes:["druid","ranger","cleric","shaman"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Домашний оберег (Homebrew)", lvl:1, classes:["wizard","artificer","cleric","shaman"], ritual:true, homebrew:true, homebrewSource:"custom_local"},
+  // Source-tagged homebrew spells (representative)
+  {name:"Шёпот сомнения (Exandria, Homebrew)", lvl:0, classes:["bard","warlock","sorcerer"], ritual:false, homebrew:true, homebrewSource:"critical_role"},
+  {name:"Метка Лиги (Exandria, Homebrew)", lvl:1, classes:["ranger","paladin","bard"], ritual:false, homebrew:true, homebrewSource:"critical_role"},
+  {name:"Алхимическая вспышка (Kobold Press, Homebrew)", lvl:1, classes:["artificer","wizard"], ritual:false, homebrew:true, homebrewSource:"kobold_press"},
+  {name:"Круг охотника (Kobold Press, Homebrew)", lvl:1, classes:["ranger","druid"], ritual:true, homebrew:true, homebrewSource:"kobold_press"},
+  {name:"Осколок тьмы (Grim Hollow, Homebrew)", lvl:1, classes:["warlock","cleric","sorcerer"], ritual:false, homebrew:true, homebrewSource:"grim_hollow"},
+  {name:"Клятва выжившего (Grim Hollow, Homebrew)", lvl:1, classes:["paladin","cleric"], ritual:false, homebrew:true, homebrewSource:"grim_hollow"},
+  {name:"Пружинный рывок (Valda's, Homebrew)", lvl:1, classes:["artificer","wizard","sorcerer"], ritual:false, homebrew:true, homebrewSource:"valdas_spire"},
+  {name:"Дуэльная искра (Valda's, Homebrew)", lvl:0, classes:["bard","sorcerer","warlock"], ritual:false, homebrew:true, homebrewSource:"valdas_spire"},
+  {name:"Зов пустоты (Steinhardt's, Homebrew)", lvl:1, classes:["warlock","wizard"], ritual:false, homebrew:true, homebrewSource:"steinhardt"},
+  {name:"Охотничий знак (Steinhardt's, Homebrew)", lvl:1, classes:["ranger","paladin","cleric"], ritual:false, homebrew:true, homebrewSource:"steinhardt"},
+  {name:"Шёпот тыквенного поля (Crooked Moon, Homebrew)", lvl:1, classes:["druid","warlock","bard"], ritual:true, homebrew:true, homebrewSource:"crooked_moon"},
+  {name:"Нить страха (Crooked Moon, Homebrew)", lvl:0, classes:["warlock","sorcerer","bard"], ritual:false, homebrew:true, homebrewSource:"crooked_moon"},
+  {name:"Импровизированный заряд (LaserLlama, Homebrew)", lvl:1, classes:["artificer","wizard"], ritual:false, homebrew:true, homebrewSource:"laserllama"},
+  {name:"Боевая формула (LaserLlama, Homebrew)", lvl:0, classes:["artificer","wizard"], ritual:false, homebrew:true, homebrewSource:"laserllama"},
+  {name:"Песня пернатых (Humblewood, Homebrew)", lvl:1, classes:["bard","druid","ranger"], ritual:false, homebrew:true, homebrewSource:"humblewood"},
+  {name:"Уютный очаг (Humblewood, Homebrew)", lvl:1, classes:["cleric","druid","bard"], ritual:true, homebrew:true, homebrewSource:"humblewood"},
+  {name:"Загрязнённый импульс (Drakkenheim, Homebrew)", lvl:1, classes:["sorcerer","warlock","wizard"], ritual:false, homebrew:true, homebrewSource:"drakkenheim"},
+  {name:"Сигнал отряда (MCDM, Homebrew)", lvl:1, classes:["bard","paladin","cleric"], ritual:false, homebrew:true, homebrewSource:"strongholds"},
 
 
   {name:"Волшебная стрела", lvl:1, classes:["wizard"], ritual:false},
