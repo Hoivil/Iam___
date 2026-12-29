@@ -4791,11 +4791,15 @@ function pickOption(optionIndex){
   renderQuestion();
   renderPathPanel();
 
+  const isHomebrewSetup = (q && q.id === 92 && !!state.homebrew && typeof openHomebrewModal === 'function');
+  if (isHomebrewSetup) { setTimeout(()=>openHomebrewModal(), 60); }
+
 
   setTimeout(() => {
 
 
     if (state.answers[q.id] !== optionIndex) return;
+    if (isHomebrewSetup) return; // modal open; advance on close
 
 
     if (state.current < state.questionIds.length - 1) {
@@ -6615,7 +6619,18 @@ function openHomebrewModal(){
   renderHomebrewModal();
   modal.style.display='flex';
 }
-function closeHomebrewModal(){ const m=document.getElementById('homebrewModal'); if(m) m.style.display='none'; syncHomebrewUI(); populateSelects(); renderAbilities(); renderMagic(); syncSheet(); }
+function closeHomebrewModal(){ 
+  const m=document.getElementById('homebrewModal'); if(m) m.style.display='none'; 
+  syncHomebrewUI(); if (typeof populateSelects==='function') try{populateSelects();}catch(e){} if (typeof renderAbilities==='function') try{renderAbilities();}catch(e){} if (typeof renderMagic==='function') try{renderMagic();}catch(e){} if (typeof syncSheet==='function') try{syncSheet();}catch(e){}
+  // If we opened from q92 during quiz, continue after choosing sources.
+  try {
+    const q = (typeof currentQuestion==='function') ? currentQuestion() : null;
+    if (state && state.screen === 'quiz' && q && q.id === 92 && state.answers && state.answers[92] !== undefined) {
+      if (state.current < state.questionIds.length - 1) { state.current++; renderQuestion(); renderPathPanel(); }
+      else { finishQuiz(); }
+    }
+  } catch(e) {}
+}
 function markAllHomebrew(on){ setHomebrewSources(on ? HOMEBREW_SOURCES.map(s=>s.id) : []); renderHomebrewModal(); }
 function renderHomebrewModal(){
   const list = document.getElementById('homebrewSourceList'); if(!list) return;
@@ -12543,29 +12558,6 @@ function openRefAnal(){
 })();
 
 
-// q92 homebrew sources quick-config
-(function(){
-  if (typeof renderQuestion !== 'function') return;
-  const _rq = renderQuestion;
-  renderQuestion = function(){
-    _rq();
-    try {
-      const q = (typeof currentQuestion === 'function') ? currentQuestion() : null;
-      if (q && q.id === 92) {
-        const area = document.getElementById('questionArea');
-        if (area && !document.getElementById('openHbFromQuiz')) {
-          const wrap = document.createElement('div');
-          wrap.style.marginTop = '10px';
-          wrap.innerHTML = '<button type="button" class="btn-secondary" id="openHbFromQuiz">Настроить источники homebrew…</button>'
-            + '<div class="small muted" style="margin-top:6px">Можно выбрать конкретные источники (CR, Kobold Press, Grim Hollow и др.) — или оставить пресет.</div>';
-          area.appendChild(wrap);
-          const b = document.getElementById('openHbFromQuiz');
-          if (b) b.onclick = () => { if (typeof openHomebrewModal==='function') openHomebrewModal(); };
-        }
-      }
-    } catch(e) {}
-  };
-})();
 
 </script>
 
