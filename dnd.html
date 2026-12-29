@@ -6652,6 +6652,8 @@ function closeHomebrewModal(){
     if (state && state.screen === 'quiz' && q && q.id === 92 && state.answers && state.answers[92] !== undefined) {
       if (state.current < state.questionIds.length - 1) { state.current++; renderQuestion(); renderPathPanel(); }
       else { finishQuiz(); }
+    } else if (state && state.screen === 'result' && typeof renderResult==='function') {
+      renderResult();
     }
   } catch(e) {}
 }
@@ -12579,6 +12581,37 @@ function openRefAnal(){
   setTimeout(addBlockNames, 1500);
 
 
+})();
+
+// result: show active homebrew sources + quick config
+(function(){
+  if (typeof renderResult !== 'function') return;
+  const _rr = renderResult;
+  renderResult = function(){
+    _rr();
+    try {
+      const root = document.getElementById('screen-result') || document.getElementById('result');
+      if (!root) return;
+      let box = document.getElementById('hbSourcesResultBox');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'hbSourcesResultBox';
+        box.style.margin = '10px 0 0 0';
+        const anchor = root.querySelector('.result-hero') || root.querySelector('.card') || root.firstElementChild;
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+        else root.appendChild(box);
+      }
+      const allowed = (typeof homebrewAllowed === 'function') ? homebrewAllowed() : !!state.homebrew;
+      const names = (state.homebrewSources||[]).map(id => ((typeof HOMEBREW_SOURCES!=='undefined' && HOMEBREW_SOURCES.find(s=>s.id===id))||{}).label || id);
+      box.innerHTML = '<div class="small muted" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);">'
+        + '<b>Редакция:</b> ' + (typeof rulesetLabel==='function' ? rulesetLabel(state.rulesetDetail||state.ruleset) : (state.ruleset||'2014'))
+        + ' &nbsp;·&nbsp; <b>Homebrew:</b> ' + (allowed ? (names.length ? names.join(', ') : 'вкл') : 'только официальное')
+        + ' <button type="button" class="btn-secondary" id="openHbFromResult" style="margin-left:8px;padding:4px 8px;font-size:12px">Настроить…</button>'
+        + '</div>';
+      const b = document.getElementById('openHbFromResult');
+      if (b) b.onclick = () => { if (typeof openHomebrewModal==='function') openHomebrewModal(); };
+    } catch(e) {}
+  };
 })();
 
 
