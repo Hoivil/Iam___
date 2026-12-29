@@ -2597,6 +2597,8 @@ const CLASSES = {
   artificer: {id:"artificer", name:"Изобретатель", icon:"⚙️", tagline:"Ум, инструменты и магия, собранная своими руками.", desc:"Ты решаешь проблемы через изобретательность: зелья, устройства, зачарённые предметы и точный расчёт. Изобретатель — это интеллект, превращённый в действие.", play:"Техничный и гибкий класс. Подходит тем, кто любит подготовку, инструменты и нестандартные решения.", difficulty:"Средне", prime:["Интеллект","Телосложение"], stats:{str:8,dex:13,con:14,int:16,wis:12,cha:10}, gear:"Лёгкий арбалет, инструмент ремесленника, кожаная броня, набор изобретателя, припасы.", tips:"Думай как мастер: что можно усилить, починить или собрать до боя. Твоя сила — подготовка и полезные предметы.", compat:["Воин","Плут","Волшебник"], traits:{lore:3,arcane:2,finesse:1,guard:1}},
 
 
+  shaman:{ id:"shaman", name:"Шаман (Homebrew)", icon:"🪶", tagline:"Голоса духов, обряды и дикая мудрость.", desc:"Ты посредник между миром людей и миром духов: лечишь, предупреждаешь и направляешь силу природы через ритуалы.", play:"Если тебе близка природа, интуиция, обряды и роль проводника между обычным и невидимым.", difficulty:"Средне", prime:["WIS","CON"], stats:{str:10,dex:12,con:14,int:10,wis:16,cha:12}, gear:"Посох или дубинка, кожаная броня, тотем/фокус, набор травника, дорожный мешок.", tips:"Держи баланс между поддержкой и мистикой. Твоя сила — в знаках, духах и знании природы.", traits:{nature:2,faith:2,arcane:1,guard:1}, homebrew:true},
+
 };
 
 
@@ -2642,9 +2644,10 @@ const RACES = {
   goliath: {id:"goliath", name:"Голиаф", icon:"🏔️", desc:"Горный великан с духом соперничества и выносливостью.", bonus:"Сила и стойкость", traits:{martial:2,guard:1,nature:1}},
 
 
-  orc: {id:"orc", name:"Орк", icon:"🪓", desc:"Прямой, мощный, живой импульс. Часто варвар, воин или следопыт.", bonus:"Сила, напор, выживание", traits:{rage:2,martial:1,nature:1}}
-
-
+  orc: {id:"orc", name:"Орк", icon:"🪓", desc:"Прямой, мощный, живой импульс. Часто варвар, воин или следопыт.", bonus:"Сила, напор, выживание", traits:{rage:2,martial:1,nature:1}},
+  beastfolk: {id:"beastfolk", name:"Зверолюд (Homebrew)", icon:"🐾", desc:"Человек со звериными чертами: острые чувства, быстрые инстинкты и связь с дикой стороной мира.", bonus:"Инстинкты и чувства", traits:{nature:2,finesse:1,rage:1}, homebrew:true},
+  changeling: {id:"changeling", name:"Чейнджлинг (Homebrew)", icon:"🎭", desc:"Меняющий облик и маски. Живёт через обаяние, тайну и адаптацию.", bonus:"Смена облика", traits:{shadow:2,charm:1,social:1}, homebrew:true},
+  fairy: {id:"fairy", name:"Фея (Homebrew)", icon:"🧚", desc:"Маленькая магическая сущность с причудливым характером и врождённой волшебной природой.", bonus:"Магия фей и полёт фантазии", traits:{arcane:2,charm:1,nature:1}, homebrew:true},
 };
 
 
@@ -2690,7 +2693,9 @@ const SUBCLASSES = {
   sorcerer: [{id:"draconic", name:"Драконья кровь", desc:"Сила драконов и стойкость."}, {id:"wild_magic", name:"Дикая магия", desc:"Хаос и сюрпризы."}, {id:"shadow_magic", name:"Теневая магия", desc:"Мрак, выживание, странность."}],
 
 
-  warlock: [{id:"fiend", name:"Исчадие", desc:"Огонь, риск, тёмная сделка."}, {id:"archfey", name:"Архифея", desc:"Обман, очарование и причуды фей."}, {id:"great_old_one", name:"Великий Древний", desc:"Запретные знания и безуминка."}]
+  warlock: [{id:"fiend", name:"Исчадие", desc:"Огонь, риск, тёмная сделка."}, {id:"archfey", name:"Архифея", desc:"Обман, очарование и причуды фей."}, {id:"great_old_one", name:"Великий Древний", desc:"Запретные знания и безуминка."}],
+  artificer: [{id:"alchemist", name:"Алхимик", desc:"Зелья, поддержка и реактивные решения."}, {id:"armorer", name:"Бронник", desc:"Магическая броня и защита."}, {id:"battle_smith", name:"Боевой кузнец", desc:"Конструкт-помощник и зачарённое оружие."}],
+  shaman: [{id:"spirit_guide", name:"Проводник духов", desc:"Поддержка, советы духов, защита и лечение."}, {id:"totem_warrior_spirit", name:"Тотемный воитель", desc:"Боевой шаманизм, ярость природы и духи предков."}, {id:"curse_speaker", name:"Говорящий с проклятиями", desc:"Порча, страх, тёмные обряды и контроль."}]
 
 
 };
@@ -3058,7 +3063,7 @@ const ALIGNMENTS = [
   { id:183, pack:2, tag:"psych",
     text:"Что тебе больше нравится в деле?",
     options:[
-      {text:"Быть в движении, в реальном мире, а не только в голове.", scores:{"nature":2,"finesse":1,"martial":1,"rage":1,"mbti_s":1}},
+      {text:"Быть в движении, в реальном мире, а не только в голове.", scores:{"nature":2,"finesse":1,"martial":1,"rage":1,"mbti_s":1}, race:"beastfolk"},
       {text:"Что-то собирать, чинить, улучшать и видеть, как это работает.", scores:{"lore":2,"arcane":1,"mbti_t":1}},
       {text:"Разбираться в идее до сути и находить умное решение.", scores:{"arcane":2,"lore":1,"mbti_n":1}},
       {text:"Быть полезным людям и видеть от этого живой смысл.", scores:{"faith":2,"guard":1,"social":1}},
@@ -3074,9 +3079,9 @@ const ALIGNMENTS = [
   { id:185, pack:3, tag:"social",
     text:"В новой компании ты обычно...",
     options:[
-      {text:"Быстро находишь общий язык и оживляешь атмосферу.", scores:{"charm":2,"social":2,"spotlight":1,"mbti_e":1}},
+      {text:"Быстро находишь общий язык и оживляешь атмосферу.", scores:{"charm":2,"social":2,"spotlight":1,"mbti_e":1}, race:"changeling"},
       {text:"Чувствуешь себя нормально, но не лезешь в центр внимания.", scores:{"nature":1,"lore":1,"mbti_i":1,"finesse":1}},
-      {text:"Сначала наблюдаешь, кто есть кто и что тут вообще происходит.", scores:{"shadow":2,"lore":1,"mbti_i":1}},
+      {text:"Сначала наблюдаешь, кто есть кто и что тут вообще происходит.", scores:{"shadow":2,"lore":1,"mbti_i":1}, race:"changeling"},
       {text:"Сразу замечаешь, кому неловко, и стараешься помочь.", scores:{"faith":1,"charm":1,"social":1,"arch_caregiver":1}},
     ]},
   { id:186, pack:3, tag:"psych",
@@ -3123,9 +3128,9 @@ const ALIGNMENTS = [
   { id:192, pack:4, tag:"psych",
     text:"В тебе больше живёт...",
     options:[
-      {text:"Спокойная дикость: тяга к живому, естественному, настоящему.", scores:{"nature":3,"finesse":1,"faith":1}},
+      {text:"Спокойная дикость: тяга к живому, естественному, настоящему.", scores:{"nature":3,"finesse":1,"faith":1}, race:"beastfolk"},
       {text:"Горячая сила: эмоции вспыхивают быстро и честно.", scores:{"rage":3,"martial":1,"charm":1}},
-      {text:"Тихая странность: тебя тянет к тайному, запретному, необычному.", scores:{"shadow":2,"arcane":2,"charm":1}},
+      {text:"Тихая странность: тебя тянет к тайному, запретному, необычному.", scores:{"shadow":2,"arcane":2,"charm":1}, race:"fairy"},
       {text:"Лёгкая искра: хочется играть, менять настроение, зажигать людей.", scores:{"charm":2,"spotlight":2,"social":1}},
     ]},
   { id:193, pack:4, tag:"psych",
@@ -3136,6 +3141,15 @@ const ALIGNMENTS = [
       {text:"Примешь, если оно защищает людей, даже если мне неудобно.", scores:{"guard":2,"faith":2,"mbti_j":1}},
       {text:"Использую его как игру: можно ведь выиграть и по правилам.", scores:{"charm":2,"lore":1,"social":1,"shadow":1}},
     ]},
+  { id:194, pack:3, tag:"psych",
+    text:"Когда мир кажется странным или тревожным, что тебе ближе всего?",
+    options:[
+      {text:"Положиться на знаки, приметы и внутреннее чутьё.", scores:{"nature":2,"faith":2,"arcane":1,"lore":1}, race:"beastfolk"},
+      {text:"Подстроиться под обстановку и стать тем, кого ждут.", scores:{"shadow":2,"charm":1,"social":2,"finesse":1}, race:"changeling"},
+      {text:"Увидеть в этом чудо и возможность для неожиданной магии.", scores:{"arcane":2,"charm":1,"nature":1,"spotlight":1}, race:"fairy"},
+      {text:"Сделать простой обряд/привычный жест, чтобы успокоить себя и других.", scores:{"faith":2,"nature":1,"guard":1,"social":1}},
+    ]},
+
 
 ];
 
@@ -4245,14 +4259,35 @@ function pickFigure(index, opts = {}){
 
 
 function buildQuestionIds(n){
-  // pack 0 = setup (always included), then core questions in order.
-  // 15/30 = slices, 50 = full pass (all questions) to avoid dead/unused signals.
-  const setup = QUESTIONS.filter(q => q.pack === 0).sort((a,b)=>a.id-b.id);
-  const rest = QUESTIONS.filter(q => q.pack !== 0).sort((a,b)=>a.pack-b.pack || a.id-b.id);
-  if (n >= 50) return [...setup.map(q=>q.id), ...rest.map(q=>q.id)];
+  // Setup always included. 15/30 are stratified balanced sets (not prefix) to cover archetype axes.
+  // 50 = full pass (all questions).
+  const setup = QUESTIONS.filter(q => q.pack === 0).sort((a,b)=>a.id-b.id).map(q=>q.id);
+  const allRest = QUESTIONS.filter(q => q.pack !== 0).map(q=>q.id);
+
+  // 12 core ( +3 setup = 15 ): covers martial/rage, finesse/shadow, arcane/lore, faith/guard, nature, charm/social/spotlight, align
+  const pick15 = [101,105,106,108,112,150,160,163,170,180,187,189];
+  // 27 ( +3 setup = 30 ): adds align/values/role/social/risk/homebrew-flavor coverage
+  const pick30 = [
+    101,105,106,108,112,150,160,163,170,180,187,189,
+    102,103,104,107,109,110,111,113,115,151,153,164,168,171,182,184,191
+  ];
+
+  let rest;
+  if (n >= 50) {
+    rest = QUESTIONS.filter(q => q.pack !== 0).sort((a,b)=>a.pack-b.pack || a.id-b.id).map(q=>q.id);
+  } else if (n <= 15) {
+    rest = pick15.filter(id => allRest.includes(id));
+  } else {
+    rest = pick30.filter(id => allRest.includes(id));
+    if (n > 30) {
+      const used = new Set(rest);
+      const remaining = QUESTIONS.filter(q => q.pack !== 0 && !used.has(q.id)).sort((a,b)=>a.pack-b.pack || a.id-b.id).map(q=>q.id);
+      rest = rest.concat(remaining);
+    }
+  }
   const total = Math.max(1, Math.min(n, setup.length + rest.length));
   const need = Math.max(0, total - setup.length);
-  return [...setup.map(q=>q.id), ...rest.slice(0, need).map(q=>q.id)];
+  return [...setup, ...rest.slice(0, need)];
 }
 
 function startQuiz(n){
@@ -4932,7 +4967,7 @@ function mbtiRaceBonus(raceId){
 function scoreClasses(){
 
 
-  return Object.values(CLASSES).map(cls => {
+  return Object.values(CLASSES).filter(cls => rulesAllowed(cls)).map(cls => {
 
 
     let score = 0;
@@ -4971,6 +5006,7 @@ function scoreClasses(){
     const sv = (k)=> (state.scores[k]||0);
     if (cls.id==='barbarian') score += Math.max(0, sv('rage') - Math.max(sv('martial'), sv('guard'))*0.7) * 0.45;
     if (cls.id==='monk') score += Math.max(0, Math.min(sv('finesse'), sv('nature')) - sv('shadow')*0.5) * 0.18;
+    if (cls.id==='shaman') score += Math.max(0, Math.min(sv('nature'), sv('faith')) + sv('arcane')*0.3 - sv('lore')*0.25) * 0.22;
     if (cls.id==='ranger') score += Math.max(0, Math.min(sv('nature'), sv('finesse')) - sv('arcane')*0.2) * 0.25;
     if (cls.id==='sorcerer') score += Math.max(0, Math.min(sv('arcane'), sv('charm')) - sv('lore')*0.3) * 0.20;
     if (cls.id==='warlock') score += Math.max(0, Math.min(sv('shadow'), sv('charm')) - sv('lore')*0.3) * 0.22;
@@ -6263,6 +6299,12 @@ const BACKGROUNDS = [
   {id:"scribe_2024", name:"Писарь (Scribe)", rulesets:["2024"], desc:"Записи, детали и аккуратный ум.", align:{law:2,good:0}, classes:["wizard","artificer","cleric"], races:["human","gnome","elf"], tags:["lore"]},
   {id:"soldier_2024", name:"Солдат (Soldier)", rulesets:["2024"], desc:"Военная подготовка и дисциплина.", align:{law:2,good:0}, classes:["fighter","paladin","ranger","barbarian"], races:["human","dwarf","dragonborn"], tags:["guard","martial"]},
   {id:"wayfarer_2024", name:"Странник (Wayfarer)", rulesets:["2024"], desc:"Дорога, удача и умение выжить где угодно.", align:{law:-2,good:0}, classes:["rogue","ranger","bard","monk"], races:["human","tiefling","tabaxi"], tags:["shadow","nature"]},
+
+  // Homebrew
+  {id:"hb_witch_apprentice", name:"Ученик ведьмы (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, desc:"Ты учился у странного наставника на краю мира: травы, знаки, шёпот духов и чужие суеверия.", align:{law:-1,good:0}, classes:["warlock","druid","wizard","sorcerer","shaman"], races:["human","elf","tiefling","halfling"], tags:["arcane","nature","shadow"]},
+  {id:"hb_arena_fighter", name:"Боец арены (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, desc:"Шум толпы, ставки и бои, где важны не только сила, но и шоу.", align:{law:0,good:0}, classes:["fighter","barbarian","bard","paladin"], races:["human","halforc","dragonborn","goliath"], tags:["martial","spotlight"]},
+  {id:"hb_street_medic", name:"Уличный лекарь (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, desc:"Ты лечил тех, до кого не доходили храмы и стража: быстро, тихо и без лишних вопросов.", align:{law:-1,good:1}, classes:["cleric","druid","rogue","artificer","shaman"], races:["human","halfling","halfelf","gnome"], tags:["faith","shadow","guard"]},
+  {id:"hb_planar_exile", name:"Изгой иных миров (Homebrew)", rulesets:["2014","2024","mixed"], homebrew:true, desc:"Ты не совсем отсюда: чужие обычаи, странные знания и чувство, что за реальностью есть ещё что-то.", align:{law:0,good:0}, classes:["sorcerer","warlock","wizard","bard"], races:["tiefling","elf","changeling","fairy"], tags:["arcane","shadow","charm"]},
 ];
 
 
@@ -6883,7 +6925,7 @@ const SPELLS = [
   // Cantrips
 
 
-  {name:"Свет", lvl:0, classes:["cleric","wizard","bard","artificer"], ritual:false},
+  {name:"Свет", lvl:0, classes:["cleric","wizard","bard","artificer","shaman"], ritual:false},
 
 
   {name:"Священное пламя", lvl:0, classes:["cleric"], ritual:false},
@@ -6892,7 +6934,7 @@ const SPELLS = [
   {name:"Тауматургия", lvl:0, classes:["cleric"], ritual:false},
 
 
-  {name:"Лечение ран (фокус)", lvl:0, classes:["cleric"], ritual:false, note:"упрощённо"},
+  {name:"Лечение ран (фокус)", lvl:0, classes:["cleric","shaman"], ritual:false, note:"упрощённо"},
 
 
   {name:"Мистический заряд", lvl:0, classes:["wizard","artificer"], ritual:false},
@@ -6916,16 +6958,16 @@ const SPELLS = [
   {name:"Лезвие зелёного пламени", lvl:0, classes:["wizard","sorcerer","warlock","artificer"], ritual:false},
 
 
-  {name:"Починка", lvl:0, classes:["cleric","wizard","bard","artificer","druid","sorcerer"], ritual:false},
+  {name:"Починка", lvl:0, classes:["cleric","wizard","bard","artificer","druid","sorcerer","shaman"], ritual:false},
 
 
   // Level 1
 
 
-  {name:"Лечение ран", lvl:1, classes:["cleric","paladin","ranger","bard","artificer","druid"], ritual:false},
+  {name:"Лечение ран", lvl:1, classes:["cleric","paladin","ranger","bard","artificer","druid","shaman"], ritual:false},
 
 
-  {name:"Благословение", lvl:1, classes:["cleric","paladin"], ritual:false},
+  {name:"Благословение", lvl:1, classes:["cleric","paladin","shaman"], ritual:false},
 
 
   {name:"Щит веры", lvl:1, classes:["cleric","paladin"], ritual:false},
@@ -6934,7 +6976,15 @@ const SPELLS = [
   {name:"Приказ", lvl:1, classes:["cleric","paladin"], ritual:false},
 
 
-  {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin","artificer","druid"], ritual:true},
+  {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin","artificer","druid","shaman"], ritual:true},
+
+  // Homebrew
+  {name:"Искра хаоса (Homebrew)", lvl:0, classes:["sorcerer","warlock","bard"], ritual:false, homebrew:true},
+  {name:"Звериный шёпот (Homebrew)", lvl:0, classes:["druid","ranger","shaman"], ritual:false, homebrew:true},
+  {name:"Клинок лунного света (Homebrew)", lvl:1, classes:["paladin","ranger","warlock"], ritual:false, homebrew:true},
+  {name:"Маска тысячи лиц (Homebrew)", lvl:1, classes:["bard","rogue","warlock","sorcerer"], ritual:false, homebrew:true},
+  {name:"Пульс земли (Homebrew)", lvl:1, classes:["druid","ranger","cleric","shaman"], ritual:false, homebrew:true},
+  {name:"Домашний оберег (Homebrew)", lvl:1, classes:["wizard","artificer","cleric","shaman"], ritual:true, homebrew:true},
 
 
   {name:"Волшебная стрела", lvl:1, classes:["wizard"], ritual:false},
@@ -6970,7 +7020,7 @@ const SPELLS = [
   {name:"Гневная кара", lvl:1, classes:["paladin"], ritual:false},
 
 
-  {name:"Разговор с животными", lvl:1, classes:["ranger","bard"], ritual:true},
+  {name:"Разговор с животными", lvl:1, classes:["ranger","bard","druid","shaman"], ritual:true},
 
 
   {name:"Меткий удар", lvl:1, classes:["ranger"], ritual:false},
