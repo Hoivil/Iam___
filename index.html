@@ -1995,22 +1995,41 @@
               <div class="field">
 
 
-                <label for="fRules">Правила</label>
+                <label for="fRuleset">Редакция / набор правил</label>
 
 
-                <select id="fRules" onchange="renderAbilities(); syncSheet();">
-
-
-                  <option value="strict">Строгие 5e (проверки)</option>
-
-
-                  <option value="homebrew">Homebrew / кастом (свободно)</option>
-
-
+                <select id="fRuleset" onchange="state.rulesetDetail=this.value; const o=(typeof RULESET_OPTIONS!=='undefined'?RULESET_OPTIONS:[]).find(x=>x.id===this.value); if(o) state.ruleset=o.ruleset; syncHomebrewUI(); populateSelects(); renderAbilities(); renderMagic(); syncSheet();">
+                  <option value="2014_basic">D&D 5e (2014) — Basic/PHB (база)</option>
+                  <option value="2014_srd">D&D 5e SRD 5.1 (2014)</option>
+                  <option value="2014_expanded">D&D 5e 2014 + расширения (Xanathar/Tasha и др.)</option>
+                  <option value="2024_basic">D&D 5e (2024) — PHB 2024 (база)</option>
+                  <option value="2024_srd">D&D 5e SRD 5.2 (2024)</option>
+                  <option value="2024_expanded">D&D 5e 2024 + расширения</option>
+                  <option value="mixed_2014_2024">Смешанно: 2014 + 2024</option>
+                  <option value="any_5e">Любая 5e / на усмотрение мастера</option>
                 </select>
 
 
-                <div class="small muted" style="margin-top:6px;">Набор: <span id="fRulesetLabel"></span></div>
+                <div class="small muted" style="margin-top:6px;">Сейчас: <span id="fRulesetLabel"></span></div>
+
+
+              </div>
+
+
+              <div class="field">
+
+
+                <label>Homebrew</label>
+
+
+                <div class="btn-row" style="gap:8px; align-items:center;">
+                  <button type="button" class="btn-secondary" onclick="openHomebrewModal()">Источники homebrew…</button>
+                  <span class="small muted" id="fHomebrewLabel">выкл (только официальное)</span>
+                </div>
+                <select id="fRules" onchange="if(this.value==='homebrew'){ if(!state.homebrewSources||!state.homebrewSources.length){ setHomebrewSources(HOMEBREW_SOURCES.map(s=>s.id)); } state.homebrew=true; } else { setHomebrewSources([]); state.homebrew=false; } syncHomebrewUI(); populateSelects(); renderAbilities(); renderMagic(); syncSheet();" style="margin-top:8px;">
+                  <option value="strict">Строгие 5e (проверки)</option>
+                  <option value="homebrew">Homebrew / кастом (свободно)</option>
+                </select>
 
 
               </div>
@@ -2776,19 +2795,24 @@ const ALIGNMENTS = [
 
 ﻿const QUESTIONS = [
   { id:90, pack:0, tag:"setup",
-    text:"Какая редакция правил нужна?",
+    text:"Какая редакция / набор правил нужен?",
     options:[
-      {text:"D&D 5e (2014) — классика", ruleset:"2014"},
-      {text:"D&D 5e (2024 / One D&D)", ruleset:"2024"},
-      {text:"Смешанно / без разницы", ruleset:"mixed"},
-      {text:"Не знаю — выбери базовый вариант", ruleset:"2014"},
+      {text:"D&D 5e (2014) — Basic/PHB (классика)", ruleset:"2014", rulesetDetail:"2014_basic"},
+      {text:"D&D 5e SRD 5.1 (2014)", ruleset:"2014", rulesetDetail:"2014_srd"},
+      {text:"D&D 5e 2014 + расширения (Xanathar/Tasha и др.)", ruleset:"2014", rulesetDetail:"2014_expanded"},
+      {text:"D&D 5e (2024) — PHB 2024 (новая редакция)", ruleset:"2024", rulesetDetail:"2024_basic"},
+      {text:"D&D 5e SRD 5.2 (2024)", ruleset:"2024", rulesetDetail:"2024_srd"},
+      {text:"D&D 5e 2024 + расширения", ruleset:"2024", rulesetDetail:"2024_expanded"},
+      {text:"Смешанно: 2014 + 2024", ruleset:"mixed", rulesetDetail:"mixed_2014_2024"},
+      {text:"Любая 5e / на усмотрение мастера", ruleset:"mixed", rulesetDetail:"any_5e"},
     ]},
   { id:92, pack:0, tag:"setup",
     text:"Homebrew (домашние расы/классы/штуки) разрешён?",
     options:[
-      {text:"Только официальное (без homebrew)", homebrew:false},
-      {text:"Да, homebrew ок (обсудим с мастером)", homebrew:true},
-      {text:"Не знаю / решит мастер", homebrew:true},
+      {text:"Только официальное (без homebrew)", homebrew:false, homebrewSources:[]},
+      {text:"Да, homebrew ок (выбрать популярные источники)", homebrew:true, homebrewSources:["critical_role","kobold_press","grim_hollow","valdas_spire","laserllama","custom_local"]},
+      {text:"Да, любой homebrew (всё что одобрит мастер)", homebrew:true, homebrewSources:["critical_role","kobold_press","grim_hollow","valdas_spire","steinhardt","crooked_moon","laserllama","humblewood","drakkenheim","strongholds","custom_local"]},
+      {text:"Не знаю / решит мастер (пока только официальное)", homebrew:false, homebrewSources:[]},
     ]},
   { id:94, pack:0, tag:"setup",
     text:"Насколько ты знаком(а) с D&D?",
@@ -3805,6 +3829,11 @@ const state = {
 
 
   variantSeed: Math.random().toString(36).slice(2),
+  ruleset: "2014",
+  rulesetDetail: "2014_basic",
+  homebrew: false,
+  homebrewSources: [],
+  exp: "newbie",
 
 
 };
@@ -4835,18 +4864,20 @@ function recomputeFromAnswers(){
 
 
     if (opt.ruleset) state.ruleset = opt.ruleset;
+    if (opt.rulesetDetail) state.rulesetDetail = opt.rulesetDetail;
 
 
     if (typeof opt.startLevel === "number") state.startLevel = opt.startLevel;
 
 
     if (typeof opt.homebrew === "boolean") state.homebrew = opt.homebrew;
+    if (Array.isArray(opt.homebrewSources)) { state.homebrewSources = opt.homebrewSources.slice(); state.homebrew = state.homebrewSources.length > 0; }
 
 
     if (opt.exp) {
       state.exp = opt.exp;
       // Total newbie: don't burden with ruleset/homebrew choices; use safe defaults.
-      if (opt.exp === 'newbie') { state.ruleset = '2014'; state.homebrew = false; }
+      if (opt.exp === 'newbie') { state.ruleset = '2014'; state.rulesetDetail = '2014_basic'; state.homebrew = false; state.homebrewSources = []; }
     }
 
 
@@ -6240,6 +6271,9 @@ function openConstructorDirect(){
   const race = RACES.human;
 
 
+  const align = "Истинно нейтральный";
+  const bg = (typeof pickBackground === 'function') ? pickBackground(top, race, align, "home") : null;
+  const bgs = (typeof scoreBackgrounds === 'function') ? scoreBackgrounds(top, race, align, "home").slice(0,3).map(x=>x.b) : [];
   state.result = {
 
 
@@ -6255,10 +6289,14 @@ function openConstructorDirect(){
     races: [race, RACES.elf, RACES.dwarf],
 
 
-    align: "Истинно нейтральный",
+    align: align,
 
 
     backstoryTag: "home",
+
+
+    background: bg,
+    backgrounds: bgs,
 
 
     items: starterItems(top, state.itemTag),
@@ -6270,7 +6308,7 @@ function openConstructorDirect(){
     rankedComfort: [],
 
 
-    original: { classId: top.id, raceId: race.id, align: "Истинно нейтральный" }
+    original: { classId: top.id, raceId: race.id, align: align }
 
 
   };
@@ -6313,12 +6351,7 @@ function openConstructor(){
 
 
 
-function getRuleset(){ return state.ruleset || '2014'; }
-function homebrewAllowed(entry){
-  if (!entry) return true;
-  if (entry.homebrew && !state.homebrew) return false;
-  return true;
-}
+
 function experienceAllowed(entry){
   if (!entry) return true;
   const exp = state.exp || 'some';
@@ -6448,7 +6481,115 @@ function populateSubclasses(){
 
 
 
-function rulesetLabel(v){ const map={ '2014':'D&D 5e (2014)', '2024':"D&D 5e (2024 / One D&D)", mixed:'Смешанно' }; return map[v]||v||'D&D 5e (2014)'; }
+const RULESET_OPTIONS = [
+  {id:'2014_basic', ruleset:'2014', label:'D&D 5e (2014) — Basic/PHB (база)'},
+  {id:'2014_srd', ruleset:'2014', label:'D&D 5e SRD 5.1 (2014)'},
+  {id:'2014_expanded', ruleset:'2014', label:'D&D 5e 2014 + расширения (Xanathar/Tasha и др.)'},
+  {id:'2024_basic', ruleset:'2024', label:'D&D 5e (2024) — PHB 2024 (база)'},
+  {id:'2024_srd', ruleset:'2024', label:'D&D 5e SRD 5.2 (2024)'},
+  {id:'2024_expanded', ruleset:'2024', label:'D&D 5e 2024 + расширения'},
+  {id:'mixed_2014_2024', ruleset:'mixed', label:'Смешанно: 2014 + 2024'},
+  {id:'any_5e', ruleset:'mixed', label:'Любая 5e / на усмотрение мастера'},
+];
+const HOMEBREW_SOURCES = [
+  {id:'critical_role', label:'Critical Role / Exandria (Tal\'Dorei, Wildemount)'},
+  {id:'kobold_press', label:'Kobold Press (Tome of Heroes, Deep Magic)'},
+  {id:'grim_hollow', label:'Grim Hollow (Ghostfire Gaming)'},
+  {id:'valdas_spire', label:"Valda's Spire of Secrets (Mage Hand Press)"},
+  {id:'steinhardt', label:"Steinhardt's Guide to the Eldritch Hunt"},
+  {id:'crooked_moon', label:'The Crooked Moon'},
+  {id:'laserllama', label:"LaserLlama (альтернативные классы/опции)"},
+  {id:'humblewood', label:'Humblewood / сеттинговые расы и опции'},
+  {id:'drakkenheim', label:'Dungeons of Drakkenheim'},
+  {id:'strongholds', label:'Strongholds & Followers / Kingdoms & Warfare (MCDM)'},
+  {id:'custom_local', label:'Свой / локальный homebrew мастера'},
+];
+function rulesetLabel(v){
+  const byId = RULESET_OPTIONS.find(o=>o.id===v);
+  if (byId) return byId.label;
+  const map={ '2014':'D&D 5e (2014)', '2024':"D&D 5e (2024 / One D&D)", mixed:'Смешанно' };
+  return map[v]||v||'D&D 5e (2014)';
+}
+function getRuleset(){
+  const d = String(state.rulesetDetail || '');
+  const found = RULESET_OPTIONS.find(o=>o.id===d);
+  if (found) return found.ruleset;
+  return state.ruleset || '2014';
+}
+function homebrewAllowed(entry){
+  const global = ((Array.isArray(state.homebrewSources) && state.homebrewSources.length > 0) || !!state.homebrew) && state.exp !== 'newbie';
+  // Manual selection (homebrewSources/homebrew true) is respected; "newbie" only blocks when nothing was explicitly selected.
+  const globalManual = (Array.isArray(state.homebrewSources) && state.homebrewSources.length > 0) || (!!state.homebrew && state.exp !== 'newbie');
+  const allowed = globalManual;
+  if (!entry) return allowed;
+  if (entry.homebrew && !allowed) return false;
+  const src = entry.homebrewSource || entry.source;
+  if (entry.homebrew && src && Array.isArray(state.homebrewSources) && state.homebrewSources.length > 0) {
+    return state.homebrewSources.includes(src);
+  }
+  return true;
+}
+function setHomebrewSources(ids){
+  state.homebrewSources = Array.from(new Set((ids||[]).filter(Boolean)));
+  state.homebrew = state.homebrewSources.length > 0;
+  syncHomebrewUI();
+}
+function toggleHomebrewSource(id, on){
+  const set = new Set(state.homebrewSources || []);
+  if (on) set.add(id); else set.delete(id);
+  setHomebrewSources(Array.from(set));
+}
+function syncHomebrewUI(){
+  const label = document.getElementById('fHomebrewLabel');
+  if (label) {
+    if (!homebrewAllowed()) label.textContent = 'выкл (только официальное)';
+    else {
+      const names = (state.homebrewSources||[]).map(id => (HOMEBREW_SOURCES.find(s=>s.id===id)||{}).label || id);
+      label.textContent = names.length ? (names.length <= 2 ? names.join(', ') : names.slice(0,2).join(', ') + ` + ещё ${names.length-2}`) : 'вкл (все homebrew)';
+    }
+  }
+  const rules = document.getElementById('fRules');
+  if (rules) rules.value = homebrewAllowed() ? 'homebrew' : 'strict';
+  const rs = document.getElementById('fRuleset');
+  if (rs) rs.value = state.rulesetDetail || state.ruleset || '2014_basic';
+  const rsl = document.getElementById('fRulesetLabel');
+  if (rsl) rsl.textContent = rulesetLabel(state.rulesetDetail || state.ruleset);
+}
+function openHomebrewModal(){
+  let modal = document.getElementById('homebrewModal');
+  if (!modal) {
+    modal = document.createElement('div'); modal.id='homebrewModal';
+    modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10000;padding:16px;';
+    modal.innerHTML = '<div style="background:#1a1714;color:#f3e7d3;max-width:760px;width:100%;max-height:82vh;overflow:auto;border:1px solid #5a4a35;border-radius:14px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.45)">'
+      + '<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">'
+      + '<h3 style="margin:0;font-size:20px">Homebrew-источники</h3>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+      + '<button class="btn-secondary" onclick="markAllHomebrew(true)">Выбрать все</button>'
+      + '<button class="btn-secondary" onclick="markAllHomebrew(false)">Снять все</button>'
+      + '<button class="btn-secondary" onclick="closeHomebrewModal()">Готово</button>'
+      + '</div></div>'
+      + '<div class="small muted" style="margin:8px 0 12px">Отметь, что разрешено за столом. Это влияет на homebrew-опции (расы/классы/предыстории/заклинания/черты).</div>'
+      + '<div id="homebrewSourceList" style="display:grid;grid-template-columns:1fr;gap:8px"></div>'
+      + '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeHomebrewModal(); });
+  }
+  renderHomebrewModal();
+  modal.style.display='flex';
+}
+function closeHomebrewModal(){ const m=document.getElementById('homebrewModal'); if(m) m.style.display='none'; syncHomebrewUI(); populateSelects(); renderAbilities(); renderMagic(); syncSheet(); }
+function markAllHomebrew(on){ setHomebrewSources(on ? HOMEBREW_SOURCES.map(s=>s.id) : []); renderHomebrewModal(); }
+function renderHomebrewModal(){
+  const list = document.getElementById('homebrewSourceList'); if(!list) return;
+  const sel = new Set(state.homebrewSources||[]);
+  list.innerHTML = HOMEBREW_SOURCES.map(src => {
+    const checked = sel.has(src.id) ? 'checked' : '';
+    return '<label class="pick-card" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">'
+      + '<input type="checkbox" '+checked+' onchange="toggleHomebrewSource(\''+src.id+'\', this.checked); renderHomebrewModal();" style="margin-top:4px">'
+      + '<span><div style="font-weight:700">'+src.label+'</div></span>'
+      + '</label>';
+  }).join('');
+}
 function raceFieldLabel(){ return 'Раса'; }
 
 function prefillSheet(){
@@ -6474,7 +6615,15 @@ function prefillSheet(){
 
   document.getElementById("fGear").value = r.items;
   if (document.getElementById('fBackground')){
-    document.getElementById('fBackground').value = r.background?.id || '';
+    const bgSel = document.getElementById('fBackground');
+    const bgId = r.background?.id || '';
+    if (bgId && !Array.from(bgSel.options).some(o=>o.value===bgId)) {
+      const opt = document.createElement('option');
+      opt.value = bgId;
+      opt.textContent = r.background?.name || bgId;
+      bgSel.appendChild(opt);
+    }
+    bgSel.value = bgId;
     applyBackgroundChoice(false);
   }
 
@@ -6497,7 +6646,9 @@ function prefillSheet(){
   if (document.getElementById("fRules")) document.getElementById("fRules").value = state.homebrew ? "homebrew" : "strict";
 
 
-  if (document.getElementById('fRulesetLabel')) document.getElementById('fRulesetLabel').textContent = rulesetLabel(state.ruleset);
+  if (document.getElementById('fRuleset')) { const want = state.rulesetDetail || (state.ruleset==='2024'?'2024_basic': state.ruleset==='mixed'?'mixed_2014_2024':'2014_basic'); const sel=document.getElementById('fRuleset'); sel.value = want; if (!sel.value) { const map={ '2014_phb':'2014_basic','2014':'2014_basic','2024':'2024_basic','mixed':'mixed_2014_2024' }; sel.value = map[want] || '2014_basic'; } }
+  if (typeof syncHomebrewUI === 'function') syncHomebrewUI();
+  if (document.getElementById('fRulesetLabel')) document.getElementById('fRulesetLabel').textContent = rulesetLabel(state.rulesetDetail || state.ruleset);
 
 
   if (document.getElementById('raceLabel')) document.getElementById('raceLabel').textContent = raceFieldLabel();
@@ -10447,7 +10598,7 @@ function openRoadsReport(){
   + 'const state = P.state;'
   + 'function buildQuestionIds(n){ const setup=QUESTIONS.filter(q=>q.pack===0).map(q=>q.id).sort((a,b)=>a-b); const rest=QUESTIONS.filter(q=>q.pack!==0).sort((a,b)=>a.pack-b.pack||a.id-b.id).map(q=>q.id); const need=Math.max(0,n-setup.length); return setup.concat(rest.slice(0,need)); }'
   + 'function resetScores(){ state.scores={}; state.align={law:0,good:0}; state.raceScores={}; state.backstoryTag=null; state.itemTag=null; state.ruleset="2014"; state.homebrew=false; state.intent="self"; state.questionIds=[]; state.answers={}; state.current=0; state.packSize=15; }'
-  + 'function simulate(n,runs,intentMode){ const classCounts={}, raceCounts={}, alignCounts={}; for(const k in CLASSES) classCounts[k]=0; for(const k in RACES) raceCounts[k]=0; for(const k in ALIGNMENTS){ const a=ALIGNMENTS[k]; const nm=(a&&(a.name||a.id||a))||k; alignCounts[nm]=0; } const saved=JSON.parse(JSON.stringify({scores:state.scores,align:state.align,raceScores:state.raceScores,backstoryTag:state.backstoryTag,itemTag:state.itemTag,ruleset:state.ruleset,homebrew:state.homebrew,intent:state.intent,questionIds:state.questionIds,answers:state.answers,current:state.current,packSize:state.packSize,startLevel:state.startLevel})); for(let i=0;i<runs;i++){ resetScores(); state.packSize=n; state.questionIds=buildQuestionIds(n); for(let qi=0;qi<state.questionIds.length;qi++){ const qid=state.questionIds[qi]; const q=QUESTIONS.find(function(x){return x.id===qid;}); if(!q) continue; const opt=q.options[Math.floor(Math.random()*q.options.length)]; if(opt.intent){ if(intentMode==="all") state.intent=opt.intent; else state.intent=intentMode; } if(opt.ruleset) state.ruleset=opt.ruleset; if(typeof opt.startLevel==="number") state.startLevel=opt.startLevel; if(typeof opt.homebrew==="boolean") state.homebrew=opt.homebrew; const w=(typeof opt.w==="number"?opt.w:1); if(opt.scores){ for(const k in opt.scores){ const v=opt.scores[k]; state.scores[k]=(state.scores[k]||0)+(v*w); if(k==="faith") state.scores.divine=(state.scores.divine||0)+(v*w); if(k==="divine") state.scores.faith=(state.scores.faith||0)+(v*w); } } if(opt.align){ state.align.law += (opt.align.law||0)*w; state.align.good += (opt.align.good||0)*w; } if(opt.race){ state.raceScores[opt.race]=(state.raceScores[opt.race]||0)+(1*w); } if(opt.backstory) state.backstoryTag=opt.backstory; if(opt.itemTag) state.itemTag=opt.itemTag; } if(intentMode!=="all") state.intent=intentMode; const r=P.buildResult(); const c=r.top&&r.top.id?r.top.id:"none"; const rc=r.races[0]&&r.races[0].id?r.races[0].id:"none"; const al=r.align||r.alignment||"Не определено"; classCounts[c]=(classCounts[c]||0)+1; raceCounts[rc]=(raceCounts[rc]||0)+1; alignCounts[al]=(alignCounts[al]||0)+1; } Object.assign(state, saved); function fmt(obj,dict){ return Object.keys(obj).map(function(k){ var name=k; if(dict && dict[k] && dict[k].name) name=dict[k].name; else { for(const dk in (dict||{})){ const dv=dict[dk]; if(dv && (dv.id===k || dv.name===k)) { name=dv.name||k; break; } } } return {id:k,name:name,count:obj[k],pct:+(obj[k]/runs*100).toFixed(2)}; }).sort(function(a,b){return b.count-a.count || String(a.name).localeCompare(String(b.name),"ru");}); } return {classRows:fmt(classCounts,CLASSES), raceRows:fmt(raceCounts,RACES), alignRows:fmt(alignCounts,ALIGNMENTS)}; }'
+  + 'function simulate(n,runs,intentMode){ const classCounts={}, raceCounts={}, alignCounts={}; for(const k in CLASSES) classCounts[k]=0; for(const k in RACES) raceCounts[k]=0; for(const k in ALIGNMENTS){ const a=ALIGNMENTS[k]; const nm=(a&&(a.name||a.id||a))||k; alignCounts[nm]=0; } const saved=JSON.parse(JSON.stringify({scores:state.scores,align:state.align,raceScores:state.raceScores,backstoryTag:state.backstoryTag,itemTag:state.itemTag,ruleset:state.ruleset,homebrew:state.homebrew,intent:state.intent,questionIds:state.questionIds,answers:state.answers,current:state.current,packSize:state.packSize,startLevel:state.startLevel})); for(let i=0;i<runs;i++){ resetScores(); state.packSize=n; state.questionIds=buildQuestionIds(n); for(let qi=0;qi<state.questionIds.length;qi++){ const qid=state.questionIds[qi]; const q=QUESTIONS.find(function(x){return x.id===qid;}); if(!q) continue; const opt=q.options[Math.floor(Math.random()*q.options.length)]; if(opt.intent){ if(intentMode==="all") state.intent=opt.intent; else state.intent=intentMode; } if(opt.ruleset) state.ruleset=opt.ruleset; if(opt.rulesetDetail) state.rulesetDetail=opt.rulesetDetail; if(typeof opt.startLevel==="number") state.startLevel=opt.startLevel; if(typeof opt.homebrew==="boolean") state.homebrew=opt.homebrew; if(Array.isArray(opt.homebrewSources)) { state.homebrewSources = opt.homebrewSources.slice(); state.homebrew = state.homebrewSources.length > 0; } const w=(typeof opt.w==="number"?opt.w:1); if(opt.scores){ for(const k in opt.scores){ const v=opt.scores[k]; state.scores[k]=(state.scores[k]||0)+(v*w); if(k==="faith") state.scores.divine=(state.scores.divine||0)+(v*w); if(k==="divine") state.scores.faith=(state.scores.faith||0)+(v*w); } } if(opt.align){ state.align.law += (opt.align.law||0)*w; state.align.good += (opt.align.good||0)*w; } if(opt.race){ state.raceScores[opt.race]=(state.raceScores[opt.race]||0)+(1*w); } if(opt.backstory) state.backstoryTag=opt.backstory; if(opt.itemTag) state.itemTag=opt.itemTag; } if(intentMode!=="all") state.intent=intentMode; const r=P.buildResult(); const c=r.top&&r.top.id?r.top.id:"none"; const rc=r.races[0]&&r.races[0].id?r.races[0].id:"none"; const al=r.align||r.alignment||"Не определено"; classCounts[c]=(classCounts[c]||0)+1; raceCounts[rc]=(raceCounts[rc]||0)+1; alignCounts[al]=(alignCounts[al]||0)+1; } Object.assign(state, saved); function fmt(obj,dict){ return Object.keys(obj).map(function(k){ var name=k; if(dict && dict[k] && dict[k].name) name=dict[k].name; else { for(const dk in (dict||{})){ const dv=dict[dk]; if(dv && (dv.id===k || dv.name===k)) { name=dv.name||k; break; } } } return {id:k,name:name,count:obj[k],pct:+(obj[k]/runs*100).toFixed(2)}; }).sort(function(a,b){return b.count-a.count || String(a.name).localeCompare(String(b.name),"ru");}); } return {classRows:fmt(classCounts,CLASSES), raceRows:fmt(raceCounts,RACES), alignRows:fmt(alignCounts,ALIGNMENTS)}; }'
   + 'function renderTable(rows,runs){ const max=rows[0]?rows[0].pct:1; return "<table><thead><tr><th>Имя</th><th>График</th><th>%</th><th>Дорог</th></tr></thead><tbody>"+rows.map(function(r){ return "<tr><td>"+r.name+"</td><td><div class=\\"barwrap\\"><div class=\\"bar\\" style=\\"width:"+((r.pct/max*100).toFixed(1))+"%\\"></div></div></td><td>"+r.pct.toFixed(2)+"%</td><td>"+r.count+" / "+runs+"</td></tr>"; }).join("")+"</tbody></table>"; }'
   + 'function run(){ const n=Number(document.getElementById("milestone").value); const intentMode="all"; const runs=Number(document.getElementById("runs").value); const status=document.getElementById("status"); status.textContent="Считаю..."; setTimeout(function(){ const t0=performance.now(); const res=simulate(n,runs,intentMode); const ms=Math.round(performance.now()-t0); document.getElementById("classes").innerHTML=renderTable(res.classRows,runs); document.getElementById("races").innerHTML=renderTable(res.raceRows,runs); document.getElementById("alignments").innerHTML=renderTable(res.alignRows||[],runs); const topC=res.classRows[0]; const lowC=res.classRows[res.classRows.length-1]; const topR=res.raceRows[0]; const lowR=res.raceRows[res.raceRows.length-1]; const topA=(res.alignRows||[])[0]; document.getElementById("kpis").innerHTML = "<div class=\\"box\\"><div class=\\"n\\">"+runs+"</div><div class=\\"l\\">прогонов</div></div><div class=\\"box\\"><div class=\\"n\\">"+n+"</div><div class=\\"l\\">вопросов (рубеж)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topC?topC.name:"—")+"</div><div class=\\"l\\">топ класс ("+(topC?topC.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topR?topR.name:"—")+"</div><div class=\\"l\\">топ раса ("+(topR?topR.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+(topA?topA.name:"—")+"</div><div class=\\"l\\">топ мировоззрение ("+(topA?topA.pct.toFixed(1):0)+"%)</div></div><div class=\\"box\\"><div class=\\"n\\">"+ms+"ms</div><div class=\\"l\\">время расчёта</div></div>"; const insights=[]; if(topC) insights.push("<span class=\\"pill\\">Класс-доминант</span> "+topC.name+": "+topC.pct.toFixed(2)+"% ("+topC.count+"/"+runs+")."); if(lowC) insights.push("<span class=\\"pill\\">Редкий класс</span> "+lowC.name+": "+lowC.pct.toFixed(2)+"% ("+lowC.count+"/"+runs+")."); if(topR) insights.push("<span class=\\"pill\\">Раса-доминант</span> "+topR.name+": "+topR.pct.toFixed(2)+"% ("+topR.count+"/"+runs+")."); if(lowR) insights.push("<span class=\\"pill\\">Редкая раса</span> "+lowR.name+": "+lowR.pct.toFixed(2)+"% ("+lowR.count+"/"+runs+")."); if(topA) insights.push("<span class=\\"pill\\">Мировоззрение-доминант</span> "+topA.name+": "+topA.pct.toFixed(2)+"% ("+topA.count+"/"+runs+").");  document.getElementById("insights").innerHTML = insights.map(function(x){ return "<div style=\\"margin:6px 0\\">"+x+"</div>"; }).join(""); status.textContent="Готово"; },20); }'
   + 'document.getElementById("run").addEventListener("click", run); run();'
