@@ -886,7 +886,7 @@
 
   
 
-    .logo-topbar { display:none !important; position:fixed !important; left:24px !important; top:14px !important; z-index:60 !important; font-size:18px !important; line-height:1 !important; padding:6px 10px 7px !important; border-radius:10px !important; margin:0 !important; transform:none !important; letter-spacing:.08em !important; text-decoration:none !important; border-bottom:none !important; }
+.logo-topbar { display:none !important; position:fixed !important; left:24px !important; top:14px !important; z-index:60 !important; font-size:18px !important; line-height:1 !important; padding:6px 10px 7px !important; border-radius:10px !important; margin:0 !important; transform:none !important; letter-spacing:.08em !important; text-decoration:none !important; border-bottom:none !important; }
     .logo-topbar:hover, .logo-topbar:focus, .logo-topbar:active { text-decoration:none !important; border-bottom:none !important; }
     .logo-topbar.logo-mark { margin-top:0 !important; margin-bottom:0 !important; text-decoration:none !important; }
     .logo-topbar .logo-blank { height:3px !important; vertical-align:-.04em !important; }
@@ -969,8 +969,9 @@
 
 
 
-    .logo-topbar { display:none !important; position:fixed !important; left:24px !important; top:14px !important; z-index:60 !important; font-size:18px !important; line-height:1 !important; padding:6px 10px 7px !important; border-radius:10px !important; margin:0 !important; transform:none !important; letter-spacing:.08em !important; }
-    .logo-topbar.logo-mark { margin-top:0 !important; margin-bottom:0 !important; }
+.logo-topbar { display:none !important; position:fixed !important; left:24px !important; top:14px !important; z-index:60 !important; font-size:18px !important; line-height:1 !important; padding:6px 10px 7px !important; border-radius:10px !important; margin:0 !important; transform:none !important; letter-spacing:.08em !important; text-decoration:none !important; border-bottom:none !important; }
+    .logo-topbar:hover, .logo-topbar:focus, .logo-topbar:active { text-decoration:none !important; border-bottom:none !important; }
+    .logo-topbar.logo-mark { margin-top:0 !important; margin-bottom:0 !important; text-decoration:none !important; }
     .logo-topbar .logo-blank { height:3px !important; vertical-align:-.04em !important; }
 
     body[data-screen="quiz"] .logo-topbar,
@@ -990,6 +991,7 @@
 <body>
 
   <div class="wrap">
+    <a class="logo-topbar logo-mark" href="#" onclick="goHome(); return false;" title="На главную" aria-label="На главную">iam<span class="logo-blank" aria-hidden="true"></span></a>
     <a class="logo-topbar" href="#" onclick="goHome(); return false;" title="На главную">Iam___</a>
 
     <div class="topbar">
