@@ -265,13 +265,13 @@
       display: flex; align-items: center; justify-content: space-between;
 
 
-      gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 6px; flex-wrap: nowrap;
 
 
     }
 
 
-    .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width:0; }
 
 
     .brand-mark {
@@ -298,9 +298,13 @@
     .topbar .btn { padding: 8px 12px; font-size: 13px; }
 
 
-    .theme-switch { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+    .theme-switch { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); flex-wrap: nowrap; white-space:nowrap; }
 
 
+    .theme-label { }
+    body[data-screen="quiz"] .brand-inline-name,
+    body[data-screen="result"] .brand-inline-name,
+    body[data-screen="sheet"] .brand-inline-name { display:none !important; }
     .theme-switch select {
 
 
@@ -1484,7 +1488,7 @@
 
 
       <div class="brand">
-                <span style="font-weight:700; font-size:14px; color:var(--muted);">Iam___</span>
+                <span class="brand-inline-name" style="font-weight:700; font-size:14px; color:var(--muted);">Iam___</span>
         <div style="display:inline-flex; gap:5px; align-items:center; margin-left:4px; flex-wrap:wrap;">
           <a href="https://hoivil.github.io/Iam___/minimal/" style="padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--bg2); color:var(--muted); font-size:12px; font-weight:700; text-decoration:none;">Minimal</a>
           <a href="https://hoivil.github.io/Iam___/stable/" style="padding:3px 8px; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); font-size:12px; font-weight:700; text-decoration:none;">Old</a>
@@ -1519,7 +1523,7 @@
       <div class="theme-switch">
 
 
-        <label for="themeSel">Стиль:</label>
+        <label for="themeSel" class="theme-label">Стиль:</label>
 
 
         <select id="themeSel" aria-label="Выбор стиля страницы">
