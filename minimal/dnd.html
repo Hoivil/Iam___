@@ -2738,6 +2738,13 @@ const ALIGNMENTS = [
       {text:"Да, homebrew ок (обсудим с мастером)", homebrew:true},
       {text:"Не знаю / решит мастер", homebrew:true},
     ]},
+  { id:94, pack:0, tag:"setup",
+    text:"Насколько ты знаком(а) с D&D?",
+    options:[
+      {text:"Почти не знаю — хочу простой и понятный старт.", exp:"newbie"},
+      {text:"Слышал(а) / немного играл(а) — базовое ок.", exp:"some"},
+      {text:"Уверенно играю — можно что-то посложнее.", exp:"veteran"},
+    ]},
   { id:101, pack:1, tag:"mbti", text:"После тяжёлого дня ты восстанавливаешься скорее...",
     options:[
       {text:"В компании, разговоре, общем деле.", scores:{"charm": 2, "social": 1, "spotlight": 1, "mbti_e": 2}},
@@ -2746,8 +2753,8 @@ const ALIGNMENTS = [
     ]},
   { id:102, pack:1, tag:"mbti", text:"Когда появляется новая идея, тебе интереснее...",
     options:[
-      {text:"Как применить её прямо сейчас, на практике.", scores:{"guard": 1, "martial": 1, "mbti_s": 2}},
-      {text:"Что она значит и какие открывает возможности.", scores:{"arcane": 2, "lore": 1, "mbti_n": 2}},
+      {text:"Как применить её прямо сейчас, на практике.", scores:{"martial": 1, "nature": 1, "finesse": 1, "mbti_s": 2}},
+      {text:"Что она значит и какие открывает возможности.", scores:{"arcane": 1, "lore": 1, "mbti_n": 2}},
       {text:"Как она повлияет на людей и историю.", scores:{"charm": 1, "faith": 1, "mbti_n": 1, "mbti_f": 1}}
     ]},
   { id:103, pack:1, tag:"mbti", text:"В споре ты чаще опираешься на...",
@@ -2764,21 +2771,21 @@ const ALIGNMENTS = [
     ]},
   { id:105, pack:1, tag:"archetype", text:"Что тебя сильнее всего зовёт в приключении?",
     options:[
-      {text:"Защитить тех, кто не может защититься сам.", scores:{"guard": 2, "faith": 1, "arch_hero": 2, "arch_caregiver": 1}},
-      {text:"Понять тайну мира и найти скрытый смысл.", scores:{"arcane": 2, "lore": 2, "arch_sage": 2, "arch_magician": 1}},
-      {text:"Увидеть неизведанное и переступить границы.", scores:{"nature": 2, "finesse": 1, "arch_explorer": 2}},
+      {text:"Защитить тех, кто не может защититься сам.", scores:{"guard": 2, "faith": 2, "arch_hero": 2, "arch_caregiver": 1}},
+      {text:"Понять тайну мира и найти скрытый смысл.", scores:{"arcane": 2, "lore": 1, "arch_sage": 2, "arch_magician": 1}},
+      {text:"Увидеть неизведанное и переступить границы.", scores:{"nature": 2, "finesse": 1, "rage": 1, "arch_explorer": 2}},
       {text:"Сломать несправедливые правила и сыграть по-своему.", scores:{"shadow": 2, "rage": 1, "arch_rebel": 2}}
     ]},
   { id:106, pack:1, tag:"archetype", text:"В компании ты естественно становишься тем, кто...",
     options:[
       {text:"Берёт ответственность и задаёт направление.", scores:{"guard": 1, "charm": 1, "spotlight": 1, "arch_ruler": 2, "arch_hero": 1}},
       {text:"Поддерживает, лечит, вдохновляет и замечает настроение.", scores:{"faith": 2, "nature": 1, "arch_caregiver": 2}},
-      {text:"Замечает детали, риски и умные ходы.", scores:{"lore": 2, "finesse": 1, "arch_sage": 2}},
+      {text:"Замечает детали, риски и умные ходы.", scores:{"lore": 1, "finesse": 2, "shadow": 1, "arch_sage": 2}},
       {text:"Разряжает напряжение и делает момент живым.", scores:{"charm": 2, "social": 1, "arch_jester": 2}}
     ]},
   { id:107, pack:1, tag:"archetype", text:"Какая внутренняя сила в тебе самая заметная?",
     options:[
-      {text:"Воля. Я выдерживаю и не сдаюсь.", scores:{"guard": 2, "rage": 1, "arch_hero": 2}},
+      {text:"Воля. Я выдерживаю и не сдаюсь.", scores:{"guard": 1, "rage": 2, "martial": 1, "arch_hero": 2}},
       {text:"Знание. Я понимаю, как всё устроено.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
       {text:"Чутьё. Я чувствую людей, природу и скрытые токи.", scores:{"nature": 2, "faith": 1, "arch_magician": 1, "arch_caregiver": 1}},
       {text:"Свобода. Я не даю себя запереть в рамку.", scores:{"finesse": 1, "shadow": 1, "rage": 1, "arch_rebel": 2, "arch_explorer": 1}}
@@ -2793,36 +2800,45 @@ const ALIGNMENTS = [
   { id:109, pack:1, tag:"shadow", text:"Что для тебя самое страшное в приключении?",
     options:[
       {text:"Потерять близких или не успеть их защитить.", scores:{"guard": 2, "faith": 1, "arch_caregiver": 1, "arch_hero": 1}},
-      {text:"Быть обманутым и не увидеть правду.", scores:{"lore": 2, "shadow": 1, "arch_sage": 1}},
+      {text:"Быть обманутым и не увидеть правду.", scores:{"lore": 1, "shadow": 1, "finesse": 1, "arch_sage": 1}},
       {text:"Потерять свободу и оказаться запертым.", scores:{"nature": 1, "rage": 1, "finesse": 1, "arch_explorer": 1, "arch_rebel": 1}},
       {text:"Стать никем и не оставить следа.", scores:{"charm": 1, "spotlight": 1, "arch_ruler": 1, "arch_hero": 1}}
     ]},
+  { id:188, pack:1, tag:"psych",
+    text:"Когда что-то важное идёт не так, что в тебе просыпается первым?",
+    options:[
+      {text:"Упрямство: нет, я это дожму.", scores:{"martial":2,"guard":1,"rage":1,"arch_hero":1}},
+      {text:"Азарт: значит, надо рискнуть и сделать по-своему.", scores:{"finesse":1,"shadow":1,"charm":1,"spotlight":1,"mbti_p":1}},
+      {text:"Спокойная злость: я не сорвусь, но отвечу по делу.", scores:{"martial":1,"rage":2,"shadow":1}},
+      {text:"Желание разобраться и не повторить ошибку.", scores:{"lore":1,"arcane":1,"nature":1,"mbti_t":1}},
+    ]},
+
   { id:110, pack:2, tag:"psych", text:"Когда впереди неизвестность, ты обычно...",
     options:[
       {text:"Сначала наблюдаю и ищу слабое место или безопасный вход.", scores:{"finesse": 2, "shadow": 1, "mbti_s": 1, "arch_explorer": 1}},
       {text:"Беру ответственность на себя и иду первым(ой).", scores:{"guard": 2, "martial": 1, "arch_hero": 2}},
-      {text:"Пытаюсь понять скрытую логику происходящего.", scores:{"arcane": 2, "lore": 1, "arch_sage": 1, "arch_magician": 1}},
+      {text:"Пытаюсь понять скрытую логику происходящего.", scores:{"arcane": 1, "lore": 1, "shadow": 1, "arch_sage": 1, "arch_magician": 1}},
       {text:"Ищу союзников и влияние — через людей решается многое.", scores:{"charm": 2, "social": 1, "arch_ruler": 1}}
     ]},
   { id:111, pack:2, tag:"psych", text:"Что для тебя ощущается настоящим подарком?",
     options:[
       {text:"Чувство, что на тебя можно опереться и ты не подводишь.", scores:{"martial": 1, "guard": 2, "arch_hero": 1}},
-      {text:"Знание или идея, которая меняет взгляд на мир.", scores:{"arcane": 2, "lore": 2, "arch_sage": 2}},
+      {text:"Знание или идея, которая меняет взгляд на мир.", scores:{"arcane": 1, "lore": 2, "arch_sage": 2}},
       {text:"Момент, когда ты зажигаешь людей и чувствуешь связь.", scores:{"charm": 2, "spotlight": 1, "arch_jester": 1}},
       {text:"Свобода выбрать свой путь без чужого разрешения.", scores:{"nature": 2, "finesse": 1, "arch_explorer": 2}}
     ]},
   { id:112, pack:2, tag:"dnd", text:"Что в магии привлекает тебя больше?",
     options:[
       {text:"Сила менять реальность.", scores:{"arcane": 2, "rage": 1, "arch_magician": 2}},
-      {text:"Понимание законов мира.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
+      {text:"Понимание законов мира.", scores:{"lore": 1, "arcane": 2, "arch_sage": 1}},
       {text:"Исцеление, защита и надежда.", scores:{"faith": 2, "guard": 1, "arch_caregiver": 2}},
-      {text:"Магия мне интересна меньше, чем воля и сталь.", scores:{"martial": 2, "guard": 1, "mbti_s": 1}}
+      {text:"Магия мне интересна меньше, чем воля и сталь.", scores:{"martial": 2, "guard": 1, "nature": 1, "mbti_s": 1}}
     ]},
   { id:113, pack:2, tag:"dnd", text:"Твой идеальный союзник в партии — это...",
     options:[
       {text:"Тот, кому можно доверить спину в бою.", scores:{"guard": 2, "martial": 1, "mbti_t": 1}},
       {text:"Тот, кто поймёт шутку и поддержит разговор.", scores:{"charm": 2, "social": 1, "mbti_f": 1}},
-      {text:"Тот, кто видит глубже и мыслит нестандартно.", scores:{"arcane": 1, "lore": 2, "mbti_n": 1}},
+      {text:"Тот, кто видит глубже и мыслит нестандартно.", scores:{"arcane": 2, "lore": 1, "shadow": 1, "mbti_n": 1}},
       {text:"Тот, кто не мешает идти своим путём, но появляется в нужный момент.", scores:{"shadow": 1, "nature": 1, "finesse": 1, "mbti_i": 1}}
     ]},
   { id:114, pack:2, tag:"dnd", text:"Если бы ты был расой D&D по внутреннему ощущению, то ближе...",
@@ -2832,215 +2848,19 @@ const ALIGNMENTS = [
       {text:"Дварф — стойкость, ремесло, верность.", scores:{"guard": 2, "faith": 1, "mbti_s": 1}, race:"dwarf"},
       {text:"Тифлинг — сложность, огонь, чужая метка и своя сила.", scores:{"shadow": 2, "charm": 1, "arch_rebel": 1}, race:"tiefling"}
     ]},
-  { id:115, pack:2, tag:"dnd", text:"А какой стиль героя тебе ближе по характеру?",
+    { id:115, pack:2, tag:"psych", text:"Как ты естественнее всего влияешь на ситуацию?",
     options:[
-      {text:"Паладин/клирик — служение, клятва, свет.", scores:{"faith": 2, "guard": 2, "arch_caregiver": 1, "arch_hero": 1}},
-      {text:"Плут/следопыт — ловкость, путь, наблюдение.", scores:{"finesse": 2, "nature": 1, "shadow": 1, "arch_explorer": 1}},
-      {text:"Волшебник/чародей — знание и сила.", scores:{"arcane": 2, "lore": 1, "arch_magician": 1, "arch_sage": 1}},
-      {text:"Бард/колдун — влияние, тайна, личный магнетизм.", scores:{"charm": 2, "shadow": 1, "spotlight": 1, "arch_jester": 1, "arch_rebel": 1}}
-    ]},
-  { id:116, pack:3, tag:"deep", text:"Что в тебе больше: свет или тень?",
-    options:[
-      {text:"Свет — даже когда трудно, я выбираю заботу.", scores:{"faith": 2, "guard": 1, "mbti_f": 1}},
-      {text:"Тень — я знаю цену боли и умею с ней говорить.", scores:{"shadow": 2, "lore": 1, "arch_rebel": 1}},
-      {text:"Баланс — во мне есть и то, и другое.", scores:{"nature": 1, "arcane": 1, "social": 1}},
-      {text:"Зависит от ситуации: я не люблю простые ярлыки.", scores:{"finesse": 1, "charm": 1, "mbti_p": 1}}
-    ]},
-  { id:117, pack:3, tag:"deep", text:"Когда кто-то плачет рядом, твоя первая реакция...",
-    options:[
-      {text:"Обнять, успокоить, быть рядом.", scores:{"faith": 2, "arch_caregiver": 2, "mbti_f": 1}},
-      {text:"Понять причину и предложить решение.", scores:{"lore": 2, "mbti_t": 1, "arch_sage": 1}},
-      {text:"Снять напряжение шуткой или отвлечь.", scores:{"charm": 2, "arch_jester": 1}},
-      {text:"Дать пространство, но незаметно присмотреть.", scores:{"shadow": 1, "nature": 1, "mbti_i": 1}}
-    ]},
-  { id:118, pack:3, tag:"deep", text:"Как ты относишься к правилам?",
-    options:[
-      {text:"Они держат мир и защищают людей.", scores:{"guard": 2, "faith": 1, "mbti_j": 1}, align:{"law": 2, "good": 1}},
-      {text:"Они полезны, пока не становятся клеткой.", scores:{"social": 1, "finesse": 1, "mbti_p": 1}},
-      {text:"Я доверяю своему моральному компасу больше, чем букве закона.", scores:{"nature": 1, "charm": 1, "arch_rebel": 1}, align:{"law": -1, "good": 1}},
-      {text:"Правила — инструмент. Важно, кто и зачем их использует.", scores:{"shadow": 1, "lore": 1, "mbti_t": 1}}
-    ]},
-  { id:119, pack:3, tag:"deep", text:"Твоя форма храбрости — это...",
-    options:[
-      {text:"Сказать правду, когда всем удобно молчать.", scores:{"faith": 1, "guard": 1, "arch_hero": 1}, align:{"good": 1}},
-      {text:"Пойти в неизвестность первым.", scores:{"nature": 2, "arch_explorer": 2, "mbti_p": 1}},
-      {text:"Признать свою ошибку и измениться.", scores:{"lore": 1, "faith": 1, "arch_sage": 1}},
-      {text:"Защитить слабого, даже если страшно.", scores:{"guard": 2, "arch_caregiver": 1, "arch_hero": 1}, align:{"good": 2}}
-    ]},
-  { id:120, pack:3, tag:"deep", text:"Какое место силы тебе ближе?",
-    options:[
-      {text:"Библиотека при свечах, где шепчут страницы.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
-      {text:"Шумная таверна, где рождаются легенды.", scores:{"charm": 2, "social": 1, "arch_jester": 1}},
-      {text:"Старый лес, где дышит земля.", scores:{"nature": 2, "faith": 1, "arch_explorer": 1}},
-      {text:"Крыша под дождём, где можно быть собой.", scores:{"shadow": 1, "finesse": 1, "mbti_i": 1, "arch_rebel": 1}}
-    ]},
-  { id:121, pack:4, tag:"deep", text:"Если бы у тебя был тёмный дар, что бы это было?",
-    options:[
-      {text:"Читать мысли — опасно, но честно.", scores:{"lore": 1, "shadow": 1, "arcane": 1, "arch_sage": 1}},
-      {text:"Исчезать в любой момент.", scores:{"finesse": 2, "shadow": 1, "arch_explorer": 1}},
-      {text:"Заставлять людей слушаться.", scores:{"charm": 1, "guard": 1, "arch_ruler": 2}},
-      {text:"Возвращать время назад.", scores:{"faith": 1, "lore": 1, "arch_caregiver": 1}}
-    ]},
-  { id:122, pack:4, tag:"deep", text:"Что для тебя «победа»?",
-    options:[
-      {text:"Все живы, и я сдержал(а) слово.", scores:{"guard": 2, "faith": 1, "arch_hero": 1}},
-      {text:"Я понял(а) правду и сделал(а) правильный вывод.", scores:{"lore": 2, "arcane": 1, "arch_sage": 1}},
-      {text:"Мы стали свободнее, чем были вчера.", scores:{"shadow": 1, "nature": 1, "arch_rebel": 1, "arch_explorer": 1}},
-      {text:"Нас стало больше, и между нами есть связь.", scores:{"charm": 2, "faith": 1, "arch_caregiver": 1}}
-    ]},
-  { id:123, pack:4, tag:"deep", text:"Какая у тебя роль в истории друзей?",
-    options:[
-      {text:"Опора. На меня можно опереться.", scores:{"guard": 2, "faith": 1, "arch_caregiver": 1}},
-      {text:"Мозг. Я вижу связи и варианты.", scores:{"lore": 2, "arcane": 1, "arch_sage": 1}},
-      {text:"Искра. Я двигаю, вдохновляю, встряхиваю.", scores:{"charm": 2, "rage": 1, "arch_jester": 1, "arch_hero": 1}},
-      {text:"Странник. Я рядом, но иду своим маршрутом.", scores:{"nature": 1, "shadow": 1, "finesse": 1, "arch_explorer": 1}}
-    ]},
-  { id:124, pack:4, tag:"mbti", text:"Когда ты учишься новому, тебе проще...",
-    options:[
-      {text:"Попробовать руками и понять на опыте.", scores:{"martial": 1, "finesse": 1, "mbti_s": 2, "guard": 1}},
-      {text:"Сначала собрать общую картину и смысл.", scores:{"arcane": 1, "lore": 2, "mbti_n": 2}},
-      {text:"Обсудить с кем-то и услышать разные взгляды.", scores:{"charm": 1, "social": 2, "mbti_e": 1}}
-    ]},
-  { id:125, pack:4, tag:"mbti", text:"В неожиданной ситуации ты обычно...",
-    options:[
-      {text:"Быстро принимаешь решение и действуешь.", scores:{"martial": 1, "rage": 2, "mbti_p": 1, "mbti_e": 1, "arch_hero": 1}},
-      {text:"Замечаешь детали и ищешь безопасный ход.", scores:{"finesse": 2, "lore": 1, "mbti_s": 1, "mbti_i": 1}},
-      {text:"Считываешь людей и настроение сцены.", scores:{"charm": 2, "faith": 1, "mbti_f": 1}}
-    ]},
-  { id:126, pack:4, tag:"archetype", text:"Какая фраза больше похожа на тебя?",
-    options:[
-      {text:"«Я выдержу».", scores:{"guard": 2, "martial": 1, "arch_hero": 2}},
-      {text:"«Я пойму».", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
-      {text:"«Я найду путь».", scores:{"nature": 2, "finesse": 1, "arch_explorer": 2}},
-      {text:"«Я буду рядом».", scores:{"faith": 2, "charm": 1, "arch_caregiver": 2}}
-    ]},
-  { id:127, pack:4, tag:"archetype", text:"Что для тебя настоящая магия?",
-    options:[
-      {text:"Момент, когда знание превращается в чудо.", scores:{"arcane": 2, "lore": 1, "arch_magician": 2}},
-      {text:"Когда люди чувствуют себя живыми рядом с тобой.", scores:{"charm": 2, "social": 1, "arch_jester": 1}},
-      {text:"Когда сломанное удаётся исцелить.", scores:{"faith": 2, "nature": 1, "arch_caregiver": 2}},
-      {text:"Когда закрытая дверь вдруг открывается.", scores:{"shadow": 2, "finesse": 1, "arch_rebel": 1}}
-    ]},
-  { id:128, pack:5, tag:"dnd", text:"В бою ты чувствуешь себя увереннее всего, когда...",
-    options:[
-      {text:"Стоишь впереди и держишь линию.", scores:{"guard": 2, "martial": 2, "arch_hero": 1}},
-      {text:"Атакуешь точно, быстро и с умом.", scores:{"finesse": 2, "martial": 1, "shadow": 1}},
-      {text:"Контролируешь поле магией и знаниями.", scores:{"arcane": 2, "lore": 1, "arch_magician": 1}},
-      {text:"Поддерживаешь союзников и меняешь ход боя.", scores:{"faith": 2, "charm": 1, "arch_caregiver": 1}}
-    ]},
-  { id:129, pack:5, tag:"dnd", text:"Какая опасность тебе «по душе»?",
-    options:[
-      {text:"Монстр в лоб — всё честно и понятно.", scores:{"martial": 2, "rage": 2, "mbti_s": 1}},
-      {text:"Древнее проклятие, которое надо разгадать.", scores:{"arcane": 2, "lore": 2, "mbti_n": 1}},
-      {text:"Интрига при дворе, где слова опаснее клинков.", scores:{"charm": 2, "shadow": 1, "social": 1}},
-      {text:"Дикие земли, где выживает внимательный.", scores:{"nature": 2, "finesse": 1, "arch_explorer": 1}}
-    ]},
-  { id:130, pack:5, tag:"dnd", text:"Что тебе ближе: клятва, сделка или инстинкт?",
-    options:[
-      {text:"Клятва. Слово имеет вес.", scores:{"faith": 2, "guard": 1, "mbti_j": 1, "arch_hero": 1}},
-      {text:"Сделка. Всё имеет цену и условия.", scores:{"shadow": 2, "charm": 1, "mbti_t": 1, "arch_rebel": 1}},
-      {text:"Инстинкт. Я чувствую, что правильно.", scores:{"nature": 2, "rage": 1, "mbti_p": 1}},
-      {text:"Знание. Я выбираю то, что работает.", scores:{"lore": 2, "arcane": 1, "mbti_t": 1}}
-    ]},
-  { id:131, pack:5, tag:"backstory", text:"Какое прошлое больше отзывается?",
-    options:[
-      {text:"Я учился(ась) долго и тихо, собирая знания.", scores:{"lore": 2, "arcane": 1, "arch_sage": 1}, backstory:"sage"},
-      {text:"Я вырос(ла) среди улиц, шума и чужих секретов.", scores:{"shadow": 2, "finesse": 1, "arch_rebel": 1}, backstory:"urchin"},
-      {text:"Я защищал(а) дом, общину или присягу.", scores:{"guard": 2, "faith": 1, "arch_hero": 1}, backstory:"soldier"},
-      {text:"Я странствовал(а), меняя дороги и лица.", scores:{"nature": 1, "charm": 1, "finesse": 1, "arch_explorer": 1}, backstory:"outlander"}
-    ]},
-  { id:132, pack:5, tag:"backstory", text:"Что тебя ранило сильнее в прошлом?",
-    options:[
-      {text:"Предательство.", scores:{"shadow": 1, "lore": 1, "mbti_t": 1}},
-      {text:"Одиночество.", scores:{"charm": 1, "faith": 1, "mbti_f": 1}},
-      {text:"Бессилие.", scores:{"guard": 1, "martial": 1, "rage": 1, "arch_hero": 1}},
-      {text:"Потеря смысла.", scores:{"arcane": 1, "lore": 1, "nature": 1, "arch_sage": 1}}
-    ]},
-  { id:133, pack:6, tag:"race", text:"Какое «фэнтези-ощущение» тебе ближе?",
-    options:[
-      {text:"Тёплый очаг, крепкие стены и надёжные руки.", scores:{"guard": 1, "faith": 1, "martial": 1}, race:"dwarf"},
-      {text:"Лунный свет, древние тайны и тонкая красота.", scores:{"arcane": 2, "nature": 1, "lore": 1}, race:"elf"},
-      {text:"Смех, хитрость, быстрые ноги и лёгкое сердце.", scores:{"finesse": 2, "charm": 1, "arch_jester": 1}, race:"halfling"},
-      {text:"Тёмный огонь, взгляд поверх масок, чужая судьба.", scores:{"shadow": 2, "charm": 1, "arcane": 1}, race:"tiefling"}
-    ]},
-  { id:134, pack:6, tag:"race", text:"Если бы в тебе была нечеловеческая черта, это было бы...",
-    options:[
-      {text:"Драконья кровь — гордость и сила.", scores:{"martial": 1, "charm": 1, "rage": 1, "arch_ruler": 1}, race:"dragonborn"},
-      {text:"Звериная чуткость — инстинкт и движение.", scores:{"nature": 2, "finesse": 1, "arch_explorer": 1}, race:"tabaxi"},
-      {text:"Ангельский отсвет — сострадание и долг.", scores:{"faith": 2, "guard": 1, "arch_caregiver": 1}, race:"aasimar"},
-      {text:"Странная магия в крови — хаос и искра.", scores:{"arcane": 2, "shadow": 1, "arch_magician": 1}, race:"genasi"}
-    ]},
-  { id:135, pack:6, tag:"values", text:"Что ты ценишь в людях больше всего?",
-    options:[
-      {text:"Верность.", scores:{"guard": 1, "faith": 1, "mbti_j": 1}},
-      {text:"Честность.", scores:{"lore": 1, "faith": 1, "mbti_t": 1}},
-      {text:"Свободу.", scores:{"nature": 1, "shadow": 1, "mbti_p": 1, "arch_rebel": 1}},
-      {text:"Доброту.", scores:{"faith": 2, "charm": 1, "mbti_f": 1, "arch_caregiver": 1}}
-    ]},
-  { id:136, pack:6, tag:"values", text:"Что тебя раздражает сильнее?",
-    options:[
-      {text:"Хаос и безответственность.", scores:{"guard": 1, "lore": 1, "mbti_j": 1}},
-      {text:"Жёсткие рамки и тупые правила.", scores:{"shadow": 1, "rage": 1, "mbti_p": 1, "arch_rebel": 1}},
-      {text:"Холодная бесчувственность.", scores:{"faith": 1, "charm": 1, "mbti_f": 1}},
-      {text:"Поверхностность и глупость.", scores:{"arcane": 1, "lore": 1, "mbti_t": 1}}
-    ]},
-  { id:137, pack:6, tag:"deep", text:"Твой внутренний монолог чаще похож на...",
-    options:[
-      {text:"«Нужно сделать так, чтобы всё было хорошо».", scores:{"guard": 1, "faith": 1, "arch_caregiver": 1}},
-      {text:"«Интересно, а что если?..»", scores:{"arcane": 2, "lore": 1, "mbti_n": 1}},
-      {text:"«Я справлюсь, даже если будет больно».", scores:{"martial": 1, "rage": 1, "arch_hero": 1}},
-      {text:"«Никто не скажет мне, кем быть».", scores:{"shadow": 1, "finesse": 1, "arch_rebel": 2}}
-    ]},
-  { id:138, pack:6, tag:"deep", text:"Какой ты союзник в долгом походе?",
-    options:[
-      {text:"Тот, кто держит ритм и не даёт сломаться.", scores:{"guard": 2, "faith": 1}},
-      {text:"Тот, кто замечает опасность раньше всех.", scores:{"finesse": 2, "nature": 1, "lore": 1}},
-      {text:"Тот, кто делает путь легче словами и теплом.", scores:{"charm": 2, "faith": 1}},
-      {text:"Тот, кто найдёт неожиданное решение в тупике.", scores:{"arcane": 2, "shadow": 1, "mbti_n": 1}}
-    ]},
-  { id:139, pack:7, tag:"deep", text:"Когда мир несправедлив, ты...",
-    options:[
-      {text:"Встаёшь между злом и слабыми.", scores:{"guard": 2, "faith": 1, "arch_hero": 2}, align:{"good": 2}},
-      {text:"Ищешь систему, которая это исправит.", scores:{"lore": 1, "guard": 1, "arch_ruler": 1}, align:{"law": 1}},
-      {text:"Ломаешь то, что причиняет боль.", scores:{"rage": 2, "shadow": 1, "arch_rebel": 2}, align:{"chaos": 2}},
-      {text:"Спасаешь тех, кого можешь, здесь и сейчас.", scores:{"nature": 1, "faith": 1, "arch_caregiver": 2}, align:{"good": 1}}
-    ]},
-  { id:140, pack:7, tag:"deep", text:"Тебе ближе какая роль в легенде?",
-    options:[
-      {text:"Тот, кто вернулся с мечом и историей.", scores:{"martial": 2, "arch_hero": 2, "spotlight": 1}},
-      {text:"Тот, кто знал правду с самого начала.", scores:{"lore": 2, "arcane": 1, "arch_sage": 2}},
-      {text:"Тот, кого никто не заметил — но именно он всё решил.", scores:{"shadow": 2, "finesse": 1, "mbti_i": 1}},
-      {text:"Тот, кто объединил людей вокруг себя.", scores:{"charm": 2, "faith": 1, "arch_ruler": 1, "arch_caregiver": 1}}
-    ]},
-  { id:141, pack:7, tag:"self", text:"Последний вопрос: кем тебе хочется быть в этой истории?",
-    options:[
-      {text:"Собой — но в мире, где моя сила видна.", scores:{"arch_hero": 1, "charm": 1, "faith": 1}},
-      {text:"Версией себя смелее и свободнее.", scores:{"arch_explorer": 1, "rage": 1, "finesse": 1}},
-      {text:"Версией себя мудрее и спокойнее.", scores:{"arch_sage": 1, "lore": 1, "arcane": 1}},
-      {text:"Кем-то совсем иным. Мне нужна маска.", scores:{"shadow": 1, "charm": 1, "arch_rebel": 1}}
+      {text:"Через надёжность, защиту и верность своим принципам.", scores:{"faith": 2, "guard": 2, "martial": 1, "arch_caregiver": 1, "arch_hero": 1}},
+      {text:"Через наблюдательность, ловкость и умение оказаться в нужном месте.", scores:{"finesse": 2, "nature": 1, "shadow": 1, "arch_explorer": 1}},
+      {text:"Через знание, подготовку и понимание, как всё устроено.", scores:{"arcane": 2, "lore": 1, "arch_magician": 1, "arch_sage": 1}},
+      {text:"Через слова, обаяние и чувство момента.", scores:{"charm": 2, "spotlight": 2, "social": 1, "arch_jester": 1}},
     ]},
 
-  { id:142, pack:3, tag:"values",
-    text:"Когда внутри всё шумит, что помогает тебе вернуться в себя?",
-    options:[
-      {text:"Ритуал, молитва, смысл или ощущение высшего порядка.", scores:{"faith": 2, "divine": 2, "guard": 1}},
-      {text:"Разбор по полочкам: понять, что происходит и почему.", scores:{"lore": 2, "arcane": 1}},
-      {text:"Движение, тело, дело — через действие.", scores:{"martial": 2, "nature": 1}},
-      {text:"Разговор с человеком, которому доверяю.", scores:{"charm": 1, "social": 2, "faith": 1}}
-    ]},
-  { id:143, pack:5, tag:"values",
-    text:"Что для тебя важнее в обещании?",
-    options:[
-      {text:"Святость слова. Если сказал(а) — значит сделаю.", scores:{"faith": 2, "divine": 1, "guard": 1, "mbti_j": 1}, align:{"law": 1, "good": 1}},
-      {text:"Смысл обещания. Если оно стало вредным, его нужно переосмыслить.", scores:{"lore": 1, "charm": 1, "mbti_p": 1}},
-      {text:"Верность людям, а не формулировке.", scores:{"charm": 1, "faith": 1, "nature": 1, "mbti_f": 1}, align:{"good": 1}},
-      {text:"Свобода. Обещания не должны становиться клеткой.", scores:{"shadow": 1, "finesse": 1, "mbti_p": 1}, align:{"chaos": 1}}
-    ]},
   { id:150, pack:2, tag:"combat",
     text:"В опасной ситуации что в тебе включается первым?",
     options:[
       {text:"Хладнокровная техника: шаг, стойка, точный удар.", scores:{"martial":2,"finesse":1,"guard":1}},
-      {text:"Вспышка ярости. Лучше выпустить её наружу, чем замереть.", scores:{"rage":3,"martial":1, race:"orc"}, race:"halforc"},
+      {text:"Вспышка ярости. Лучше выпустить её наружу, чем замереть.", scores:{"rage":3,"martial":1}, race:"orc"},
       {text:"Держу дистанцию, ищу уязвимое место и действую умно.", scores:{"finesse":2,"nature":1,"shadow":1}, race:"elf"},
       {text:"Внутренний ритм: дыхание, фокус, одно верное движение.", scores:{"guard":2,"finesse":1,"lore":1}, race:"human"}
     ]},
@@ -3050,7 +2870,7 @@ const ALIGNMENTS = [
       {text:"Дикая и яркая — эмоция сразу становится магией.", scores:{"arcane":1,"charm":2,"spotlight":1,"rage":1}, race:"tiefling"},
       {text:"Тихая и disciplined: сила приходит через практику.", scores:{"guard":1,"lore":1,"martial":1,"arcane":1}},
       {text:"Живая, земная — как ветер, зверь, корни и дорога.", scores:{"nature":2,"guard":1,"finesse":1}, race:"halfling"},
-      {text:"Мне ближе сталь, инструмент или слово, чем магия.", scores:{"martial":2,"guard":1,"finesse":1}, race:"dwarf"}
+      {text:"Мне ближе сталь, инструмент или слово, чем магия.", scores:{"martial":1,"finesse":2,"lore":1,"guard":1}, race:"dwarf"}
     ]},
   { id:152, pack:3, tag:"social",
     text:"В незнакомой компании ты скорее...",
@@ -3064,14 +2884,14 @@ const ALIGNMENTS = [
     text:"Какой путь зовёт тебя сильнее?",
     options:[
       {text:"Дальняя дорога, следы, костёр и неизвестность за холмом.", scores:{"nature":2,"finesse":1,"shadow":1}, race:"elf"},
-      {text:"Арена, тренировка, честный бой и работа над собой.", scores:{"martial":2,"guard":1,"finesse":1}, race:"goliath"},
+      {text:"Арена, тренировка, честный бой и работа над собой.", scores:{"martial":2,"guard":1,"finesse":2}, race:"goliath"},
       {text:"Тайные тропы, полезные связи и свобода от правил.", scores:{"shadow":2,"charm":1,"finesse":1}, race:"tabaxi"},
       {text:"Мастерская, книга или храм — место, где можно расти.", scores:{"lore":2,"arcane":1,"faith":1}, race:"gnome"}
     ]},
   { id:154, pack:4, tag:"combat",
     text:"Когда команда решает, как идти в бой, твоя ставка?",
     options:[
-      {text:"План и позиция. Побеждает тот, кто подготовился.", scores:{"martial":2,"guard":1,"lore":1}},
+      {text:"План и позиция. Побеждает тот, кто подготовился.", scores:{"martial":1,"guard":2,"lore":1}},
       {text:"Импульс и давление. Давим, пока враг не сломался.", scores:{"rage":3,"martial":1,"spotlight":1, race:"goliath"}, race:"orc"},
       {text:"Ловкость и точность — один шанс, один точный ход.", scores:{"finesse":2,"martial":1,"shadow":1}},
       {text:"Защищать своих. Я выдержу удар, если надо.", scores:{"guard":2,"faith":1,"martial":1}, race:"dwarf"}
@@ -3088,8 +2908,8 @@ const ALIGNMENTS = [
   { id:160, pack:1, tag:"combat",
     text:"Перед тобой тяжёлое испытание. Как ты пройдёшь его?",
     options:[
-      {text:"Соберу волю в кулак и пройду через боль.", scores:{"rage":3,"martial":2,"guard":1, race:"orc"}, race:"halforc"},
-      {text:"Буду тренироваться, пока тело и техника не станут точными.", scores:{"martial":2,"finesse":2,"guard":1}},
+      {text:"Соберу волю в кулак и пройду через боль.", scores:{"rage":3,"martial":1,"guard":1}, race:"orc"},
+      {text:"Буду тренироваться, пока тело и техника не станут точными.", scores:{"martial":1,"finesse":2,"guard":1,"nature":1}},
       {text:"Найду хитрый способ обойти препятствие.", scores:{"shadow":2,"lore":1,"finesse":1}},
       {text:"Положусь на интуицию и силу, которая сама просится наружу.", scores:{"arcane":1,"charm":1,"spotlight":2,"rage":1}}
     ]},
@@ -3097,14 +2917,14 @@ const ALIGNMENTS = [
     text:"Ты остаёшься один на один с дикой природой. Что для тебя естественная реакция?",
     options:[
       {text:"Спокойно прочитаю следы, ветер и местность.", scores:{"nature":2,"finesse":1,"martial":1}, race:"elf"},
-      {text:"Разведу огонь, устрою лагерь и выживу любой ценой.", scores:{"nature":1,"guard":1,"martial":2,"rage":1}, race:"goliath"},
+      {text:"Разведу огонь, устрою лагерь и выживу любой ценой.", scores:{"nature":2,"guard":1,"martial":1,"finesse":1}, race:"goliath"},
       {text:"Остановлюсь, прислушаюсь к месту и постараюсь действовать в его ритме.", scores:{"nature":2,"faith":1,"charm":1}, race:"halfling"},
       {text:"Мне будет неуютно. Я лучше вернусь к людям и плану.", scores:{"social":1,"lore":1,"charm":1}, race:"human"}
     ]},
   { id:162, pack:1, tag:"identity",
     text:"Какая сила в тебе самая естественная?",
     options:[
-      {text:"Сила удара, стойка и прямое столкновение.", scores:{"martial":3,"guard":1}, race:"dragonborn"},
+      {text:"Сила удара, стойка и прямое столкновение.", scores:{"martial":2,"guard":1,"rage":1}, race:"dragonborn"},
       {text:"Внутренняя дисциплина: тело, дыхание, контроль.", scores:{"finesse":2,"martial":1,"nature":1,"guard":1}},
       {text:"Харизма и яркость — люди сами смотрят на меня.", scores:{"charm":2,"spotlight":2,"arcane":1}},
       {text:"Стойкость и ответственность за других.", scores:{"guard":2,"faith":1,"martial":1}, race:"dwarf"}
@@ -3199,6 +3019,112 @@ const ALIGNMENTS = [
       {text:"Буду менять её изнутри, шаг за шагом.", align:{law:2,good:1}, scores:{"lore":1,"guard":1,"faith":1}},
       {text:"Использую её слабости в свою пользу.", align:{law:-1,good:-2}, scores:{"shadow":2,"arcane":1}},
       {text:"Оставлю как есть. Стабильность тоже защита.", align:{law:2,good:0}, scores:{"guard":2,"lore":1}}
+    ]},
+
+  { id:180, pack:2, tag:"psych",
+    text:"Когда тебя сильно задевает ситуация, что ты делаешь первым делом?",
+    options:[
+      {text:"Даёшь эмоции выйти и сразу действуешь.", scores:{"rage":2,"martial":1,"mbti_e":1,"arch_hero":1}},
+      {text:"Берёшь себя в руки и наводишь порядок вокруг.", scores:{"guard":2,"martial":1,"mbti_j":1}},
+      {text:"Проверяешь, как там другие, и поддерживаешь.", scores:{"faith":2,"charm":1,"arch_caregiver":1}},
+      {text:"Отходишь на шаг и пытаешься понять, что вообще произошло.", scores:{"lore":2,"arcane":1,"mbti_i":1}},
+    ]},
+  { id:181, pack:2, tag:"psych",
+    text:"В кризисе люди обычно рассчитывают на тебя, потому что ты...",
+    options:[
+      {text:"Не разваливаешься и делаешь следующее нужное дело.", scores:{"martial":1,"guard":2,"arch_hero":1,"mbti_s":1}},
+      {text:"Находишь выход там, где другие уже сдались.", scores:{"finesse":2,"shadow":1,"lore":1,"mbti_p":1}},
+      {text:"Поднимаешь людям настроение и не даёшь панике взять верх.", scores:{"charm":2,"social":1,"spotlight":1}},
+      {text:"Сохраняешь спокойствие и чувствуешь, как лучше поступить.", scores:{"nature":2,"faith":1,"finesse":1,"mbti_i":1}},
+    ]},
+  { id:182, pack:2, tag:"social",
+    text:"Если кто-то переходит границу, твоя первая реакция...",
+    options:[
+      {text:"Ответить жёстко и сразу — чтобы было ясно.", scores:{"rage":2,"martial":1,"mbti_t":1}},
+      {text:"Спокойно, но твёрдо обозначить правило.", scores:{"guard":2,"faith":1,"mbti_j":1,"arch_ruler":1}},
+      {text:"Попробовать разрядить ситуацию словом или шуткой.", scores:{"charm":2,"social":1,"mbti_f":1}},
+      {text:"Не ввязываться внешне, но запомнить и сделать выводы.", scores:{"shadow":2,"lore":1,"mbti_i":1}},
+    ]},
+  { id:183, pack:2, tag:"psych",
+    text:"Что тебе больше нравится в деле?",
+    options:[
+      {text:"Быть в движении, в реальном мире, а не только в голове.", scores:{"nature":2,"finesse":1,"martial":1,"rage":1,"mbti_s":1}},
+      {text:"Что-то собирать, чинить, улучшать и видеть, как это работает.", scores:{"lore":2,"arcane":1,"mbti_t":1}},
+      {text:"Разбираться в идее до сути и находить умное решение.", scores:{"arcane":2,"lore":1,"mbti_n":1}},
+      {text:"Быть полезным людям и видеть от этого живой смысл.", scores:{"faith":2,"guard":1,"social":1}},
+    ]},
+  { id:184, pack:3, tag:"risk",
+    text:"Тебе предлагают рискованную сделку с большой выгодой. Ты...",
+    options:[
+      {text:"Соглашаешься, если цена ясна и игра стоит свеч.", scores:{"shadow":2,"charm":1,"lore":1,"arch_rebel":1}},
+      {text:"Сначала ищешь обходной путь — выгода нужна, но без глупости.", scores:{"finesse":2,"lore":1,"shadow":1}},
+      {text:"Отказываешься, если это пахнет неправильно.", scores:{"faith":2,"guard":1,"mbti_j":1}},
+      {text:"Рискуешь по интуиции — иногда жизнь так и работает.", scores:{"rage":1,"charm":1,"spotlight":1,"mbti_p":1}},
+    ]},
+  { id:185, pack:3, tag:"social",
+    text:"В новой компании ты обычно...",
+    options:[
+      {text:"Быстро находишь общий язык и оживляешь атмосферу.", scores:{"charm":2,"social":2,"spotlight":1,"mbti_e":1}},
+      {text:"Чувствуешь себя нормально, но не лезешь в центр внимания.", scores:{"nature":1,"lore":1,"mbti_i":1,"finesse":1}},
+      {text:"Сначала наблюдаешь, кто есть кто и что тут вообще происходит.", scores:{"shadow":2,"lore":1,"mbti_i":1}},
+      {text:"Сразу замечаешь, кому неловко, и стараешься помочь.", scores:{"faith":1,"charm":1,"social":1,"arch_caregiver":1}},
+    ]},
+  { id:186, pack:3, tag:"psych",
+    text:"Когда нужно принять важное решение, ты больше доверяешь...",
+    options:[
+      {text:"Внутреннему ощущению и моменту.", scores:{"rage":1,"nature":1,"mbti_p":1,"arch_explorer":1}},
+      {text:"Разуму, опыту и проверенным шагам.", scores:{"lore":2,"martial":1,"mbti_t":1}},
+      {text:"Своим ценностям, даже если это неудобно.", scores:{"faith":2,"guard":1,"mbti_f":1}},
+      {text:"Спокойной дисциплине: выдохнуть, собраться, сделать.", scores:{"finesse":1,"nature":1,"guard":1,"mbti_j":1}},
+    ]},
+  { id:187, pack:3, tag:"role",
+    text:"Когда команда растеряна, ты естественно...",
+    options:[
+      {text:"Берёшь на себя первый шаг и задаёшь движение.", scores:{"martial":2,"guard":1,"spotlight":1,"arch_hero":1}},
+      {text:"Предлагаешь план и раздаёшь роли.", scores:{"lore":1,"guard":1,"charm":1,"arch_ruler":1}},
+      {text:"Идёшь вперёд разведать, где вообще путь.", scores:{"nature":2,"finesse":1,"shadow":1}},
+      {text:"Говоришь что-то, что возвращает людям дух.", scores:{"charm":2,"social":1,"spotlight":1,"arch_jester":1}},
+    ]},
+
+  { id:189, pack:2, tag:"psych",
+    text:"Когда ты попадаешь в новое место, на что ты обращаешь внимание первым делом?",
+    options:[
+      {text:"Где выходы, путь отхода и что вокруг происходит на самом деле.", scores:{"nature":1,"finesse":2,"shadow":1,"mbti_s":1}},
+      {text:"Кто здесь главный, какие правила и как не нарушить чужой порядок.", scores:{"guard":2,"lore":1,"mbti_j":1}},
+      {text:"Какие люди здесь и какое у них настроение.", scores:{"charm":2,"social":1,"faith":1,"mbti_f":1}},
+      {text:"Что здесь необычного, скрытого или странно притягательного.", scores:{"arcane":1,"shadow":2,"lore":1,"mbti_n":1}},
+    ]},
+  { id:190, pack:3, tag:"psych",
+    text:"Что помогает тебе чувствовать себя собой?",
+    options:[
+      {text:"Движение, дорога и ощущение, что мир живой и широкий.", scores:{"nature":2,"finesse":1,"rage":1,"arch_explorer":1}},
+      {text:"Тишина, внутренний ритм и ощущение контроля над собой.", scores:{"finesse":2,"nature":1,"faith":1,"mbti_i":1}},
+      {text:"Близкие люди, тепло и чувство, что ты кому-то нужен.", scores:{"faith":2,"social":1,"charm":1,"arch_caregiver":1}},
+      {text:"Яркость, риск и чувство, что ты реально живёшь, а не просто существуешь.", scores:{"rage":2,"charm":1,"spotlight":1,"arch_rebel":1}},
+    ]},
+  { id:191, pack:3, tag:"social",
+    text:"Если тебе приходится давать обещание, ты...",
+    options:[
+      {text:"Держишь его даже когда это неудобно — иначе это не обещание.", scores:{"faith":2,"guard":2,"martial":1,"mbti_j":1}},
+      {text:"Стараешься держать, но если жизнь изменилась — честно пересматриваешь.", scores:{"nature":1,"charm":1,"mbti_p":1}},
+      {text:"Не любишь громких обещаний: лучше сделать, чем пообещать.", scores:{"finesse":1,"shadow":1,"martial":1,"mbti_i":1}},
+      {text:"Обещаю редко, но если дал слово — это становится личным делом чести.", scores:{"guard":1,"rage":1,"faith":1,"arch_hero":1}},
+    ]},
+  { id:192, pack:4, tag:"psych",
+    text:"В тебе больше живёт...",
+    options:[
+      {text:"Спокойная дикость: тяга к живому, естественному, настоящему.", scores:{"nature":3,"finesse":1,"faith":1}},
+      {text:"Горячая сила: эмоции вспыхивают быстро и честно.", scores:{"rage":3,"martial":1,"charm":1}},
+      {text:"Тихая странность: тебя тянет к тайному, запретному, необычному.", scores:{"shadow":2,"arcane":2,"charm":1}},
+      {text:"Лёгкая искра: хочется играть, менять настроение, зажигать людей.", scores:{"charm":2,"spotlight":2,"social":1}},
+    ]},
+  { id:193, pack:4, tag:"psych",
+    text:"Когда перед тобой чужое правило, которое тебе не нравится, ты...",
+    options:[
+      {text:"Проверишь его на деле и обойдёшь, если оно глупое.", scores:{"finesse":2,"shadow":1,"rage":1,"arch_rebel":1}},
+      {text:"Сломаешь в лоб, если оно давит на живое и честное.", scores:{"rage":2,"nature":1,"martial":1}},
+      {text:"Примешь, если оно защищает людей, даже если мне неудобно.", scores:{"guard":2,"faith":2,"mbti_j":1}},
+      {text:"Использую его как игру: можно ведь выиграть и по правилам.", scores:{"charm":2,"lore":1,"social":1,"shadow":1}},
     ]},
 
 ];
@@ -4796,6 +4722,13 @@ function recomputeFromAnswers(){
     if (typeof opt.homebrew === "boolean") state.homebrew = opt.homebrew;
 
 
+    if (opt.exp) {
+      state.exp = opt.exp;
+      // Total newbie: don't burden with ruleset/homebrew choices; use safe defaults.
+      if (opt.exp === 'newbie') { state.ruleset = '2014'; state.homebrew = false; }
+    }
+
+
     const w = (typeof opt.w === "number" ? opt.w : 1);
 
 
@@ -4999,7 +4932,10 @@ function scoreClasses(){
     for (const [trait, weight] of Object.entries(cls.traits)) {
 
 
-      const tv = (state.scores[trait] || 0);
+      let tv = (state.scores[trait] || 0);
+      // Pool-bias compensation (temporary until question content rebalance is complete):
+      // martial/rage/spotlight/social are under-supplied by current question pool.
+      if (trait === 'martial' || trait === 'rage' || trait === 'spotlight' || trait === 'social') tv = tv * 1.18;
       // Diminishing returns (saturation): sqrt compresses runaway stacks.
       // This keeps discrimination but prevents one high-sum trait axis from burying others.
       const contrib = Math.sign(tv) * Math.sqrt(Math.abs(tv)) * weight * 2;
@@ -5023,12 +4959,15 @@ function scoreClasses(){
 
     // Identity nudges (keep normal-distribution: helps tails be reachable, doesn't flatten tops)
     const sv = (k)=> (state.scores[k]||0);
-    if (cls.id==='barbarian') score += Math.max(0, sv('rage') - Math.max(sv('martial'), sv('guard'))) * 0.35;
+    if (cls.id==='barbarian') score += Math.max(0, sv('rage') - Math.max(sv('martial'), sv('guard'))*0.7) * 0.45;
     if (cls.id==='monk') score += Math.max(0, Math.min(sv('finesse'), sv('nature')) - sv('shadow')*0.5) * 0.18;
-    if (cls.id==='ranger') score += Math.max(0, Math.min(sv('nature'), sv('finesse')) - sv('arcane')*0.3) * 0.18;
-    if (cls.id==='sorcerer') score += Math.max(0, Math.min(sv('arcane'), sv('charm')) - sv('lore')*0.4) * 0.18;
-    if (cls.id==='warlock') score += Math.max(0, Math.min(sv('shadow'), sv('charm')) - sv('lore')*0.4) * 0.18;
-    if (cls.id==='fighter') score += Math.max(0, Math.min(sv('martial'), sv('guard')) - sv('divine')*0.5) * 0.12;
+    if (cls.id==='ranger') score += Math.max(0, Math.min(sv('nature'), sv('finesse')) - sv('arcane')*0.2) * 0.25;
+    if (cls.id==='sorcerer') score += Math.max(0, Math.min(sv('arcane'), sv('charm')) - sv('lore')*0.3) * 0.20;
+    if (cls.id==='warlock') score += Math.max(0, Math.min(sv('shadow'), sv('charm')) - sv('lore')*0.3) * 0.22;
+    if (cls.id==='fighter') score += Math.max(0, Math.min(sv('martial'), sv('guard')) - sv('divine')*0.5) * 0.05;
+    if (cls.id==='druid') score += Math.max(0, Math.min(sv('nature'), sv('faith') + sv('arcane')*0.5) - sv('lore')*0.2) * 0.22;
+    if (cls.id==='monk') score += Math.max(0, Math.min(sv('finesse'), sv('nature')) - sv('martial')*0.2) * 0.16;
+    if (cls.id==='barbarian') score += Math.max(0, sv('rage') - sv('lore')*0.2) * 0.08;
 
 
     // small bonuses from direct tags
@@ -5092,6 +5031,11 @@ function pickAlignment(){
     if (goodAxis === 'neutral') goodAxis = r2 < 0.28 ? 'good' : (r2 < 0.38 ? 'evil' : 'neutral');
   }
 
+
+  // Newbie-friendly: avoid extreme/evil alignments
+  if ((state.exp || 'some') === 'newbie') {
+    if (goodAxis === 'evil') goodAxis = 'neutral';
+  }
 
   const map = {
 
@@ -5374,10 +5318,10 @@ function pickClose(ranked, key, n){
   const qn = state.questionIds ? state.questionIds.length : n;
   // Normal-distribution mindset: center/common outcomes dominate, tails rare but possible.
   // Short runs = wider window (cheat a little among close results). Long runs = tighter.
-  const factor = qn <= 18 ? 0.22 : (qn <= 35 ? 0.12 : 0.07);
+  const factor = qn <= 18 ? 0.22 : (qn <= 35 ? 0.14 : 0.10);
   const minScore = topScore - Math.max(0.8, Math.abs(topScore) * factor);
   const close = ranked.filter(x => x.score >= minScore);
-  const pool = close.slice(0, Math.max(3, Math.min(close.length, qn <= 18 ? 7 : (qn <= 35 ? 5 : 3))));
+  const pool = close.slice(0, Math.max(3, Math.min(close.length, qn <= 18 ? 7 : (qn <= 35 ? 5 : 4))));
   const rand = seededRand((state.variantSeed || 'x') + '|' + key + '|' + qn + '|' + pool.map(x=>x.cls?.id||x.race?.id||x.b?.id||'').join(','));
   // Weighted pick among close ones (higher score still more likely)
   const weights = pool.map(x => Math.max(0.05, (x.score - minScore + 0.5)));
@@ -5388,7 +5332,7 @@ function pickClose(ranked, key, n){
   // Tiny tail-chance (normal-distribution tail): very rarely allow a non-close but valid result,
   // so nothing is mathematically dead. Keeps distribution bell-shaped.
   const tailRoll = rand();
-  const tailChance = qn <= 18 ? 0.06 : (qn <= 35 ? 0.03 : 0.015);
+  const tailChance = qn <= 18 ? 0.06 : (qn <= 35 ? 0.04 : 0.03);
   if (tailRoll < tailChance && ranked.length > pool.length) {
     const tail = ranked.slice(pool.length);
     // pick among tail weighted by rank (closer to top of tail = more likely)
@@ -6253,9 +6197,21 @@ function homebrewAllowed(entry){
   if (entry.homebrew && !state.homebrew) return false;
   return true;
 }
+function experienceAllowed(entry){
+  if (!entry) return true;
+  const exp = state.exp || 'some';
+  if (exp !== 'newbie') return true;
+  const hardClasses = new Set(['wizard','druid','artificer','warlock']);
+  if (entry.id && CLASSES[entry.id] && hardClasses.has(entry.id)) return false;
+  const hardRaces = new Set(['goliath','tiefling','aasimar']);
+  if (entry.id && RACES[entry.id] && hardRaces.has(entry.id)) return false;
+  return true;
+}
+
 function rulesAllowed(entry){
   if (!entry) return true;
   if (!homebrewAllowed(entry)) return false;
+  if (!experienceAllowed(entry)) return false;
   const rs = entry.rulesets || entry.ruleset || entry.editions;
   if (!rs) return true;
   const cur = getRuleset();
