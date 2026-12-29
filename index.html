@@ -4959,7 +4959,7 @@ function showResult(){
 
 function openConstructorDirect(){
 
-  updateSetupState();
+  if (typeof updateSetupState === 'function') updateSetupState();
 
   // minimal default result for manual build
 
@@ -5042,6 +5042,10 @@ function populateSubclasses(){
 }
 
 
+
+function rulesetLabel(v){ const map={ '2014':'D&D 5e (2014)', '2024':"D&D 5e (2024 / One D&D)", mixed:'Смешанно' }; return map[v]||v||'D&D 5e (2014)'; }
+function raceFieldLabel(){ return 'Раса'; }
+function getRuleset(){ return state.ruleset || '2014'; }
 
 function prefillSheet(){
 
