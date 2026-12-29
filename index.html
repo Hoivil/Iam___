@@ -2826,9 +2826,9 @@ const ALIGNMENTS = [
   { id:94, pack:0, tag:"setup",
     text:"Насколько ты знаком(а) с D&D?",
     options:[
-      {text:"Почти не знаю — хочу простой и понятный старт.", exp:"newbie"},
-      {text:"Слышал(а) / немного играл(а) — базовое ок.", exp:"some"},
-      {text:"Уверенно играю — можно что-то посложнее.", exp:"veteran"},
+      {text:"Почти не знаю — хочу простой старт. (Выберем D&D 5e 2014, только официальное, без homebrew)", exp:"newbie", ruleset:"2014", rulesetDetail:"2014_basic", homebrew:false, homebrewSources:[]},
+      {text:"Немного знаю / играл(а). (Покажем только популярные редакции и homebrew-источники)", exp:"some"},
+      {text:"Хорошо знаю D&D — можно всё. (Откроем все редакции и все homebrew-источники)", exp:"veteran"},
     ]},
   { id:101, pack:1, tag:"mbti", text:"После тяжёлого дня ты восстанавливаешься скорее...",
     options:[
@@ -4373,9 +4373,12 @@ function pickFigure(index, opts = {}){
 
 
 function buildQuestionIds(n){
-  // Setup always included. 15/30 are stratified balanced sets (not prefix) to cover archetype axes.
-  // 50 = full pass (all questions).
-  const setup = QUESTIONS.filter(q => q.pack === 0).sort((a,b)=>a.id-b.id).map(q=>q.id);
+  // Setup: experience first. Newbie skips ruleset/homebrew setup (safe defaults). Some/veteran get them.
+  // 15/30 are stratified balanced sets (not prefix). 50 = full pass.
+  const exp = state.exp || 'newbie';
+  let setup = [94];
+  if (exp !== 'newbie') setup = [94, 90, 92];
+  setup = setup.filter(id => QUESTIONS.some(q=>q.id===id));
   const allRest = QUESTIONS.filter(q => q.pack !== 0).map(q=>q.id);
 
   // 12 core ( +3 setup = 15 ): covers martial/rage, finesse/shadow, arcane/lore, faith/guard, nature, charm/social/spotlight, align
@@ -4716,6 +4719,11 @@ function renderQuestion(){
   const area = document.getElementById("questionArea");
 
 
+  const expMode = state.exp || 'newbie';
+  let visibleOptions = q.options.map((opt,i)=>({opt,i}));
+  if (expMode === 'some' && q.id === 90) visibleOptions = visibleOptions.filter(x => ['2014_basic','2024_basic','mixed_2014_2024'].includes(x.opt.rulesetDetail));
+  if (expMode === 'some' && q.id === 92) visibleOptions = visibleOptions.filter(x => [0,1,3].includes(x.i)); // official, popular homebrew, decide later
+  // veteran sees all
   area.innerHTML = `
 
 
@@ -4728,7 +4736,7 @@ function renderQuestion(){
     <div class="choices">
 
 
-      ${q.options.map((opt,i) => `
+      ${visibleOptions.map(({opt,i}) => `
 
 
         <button class="choice ${answered===i?'selected':''}" onclick="pickOption(${i})">
@@ -4786,6 +4794,20 @@ function pickOption(optionIndex){
 
 
   recomputeFromAnswers();
+
+  // If experience changed, rebuild setup questions (newbie skips ruleset/homebrew; others get them)
+  if (q && q.id === 94) {
+    const prev = state.questionIds.slice();
+    const next = buildQuestionIds(state.packSize);
+    // Keep answered ids that still exist; preserve current position on q94
+    state.questionIds = next;
+    // Drop answers for removed setup questions
+    for (const k of Object.keys(state.answers)) { const id = Number(k); if (!state.questionIds.includes(id)) delete state.answers[id]; }
+    recomputeFromAnswers();
+    // Ensure we stay on q94 index
+    const idx94 = state.questionIds.indexOf(94);
+    if (idx94 >= 0) state.current = idx94;
+  }
 
 
   renderQuestion();
