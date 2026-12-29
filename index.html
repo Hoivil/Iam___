@@ -2816,7 +2816,7 @@ const ALIGNMENTS = [
       {text:"Любая 5e / на усмотрение мастера", ruleset:"mixed", rulesetDetail:"any_5e"},
     ]},
   { id:92, pack:0, tag:"setup",
-    text:"Homebrew (домашние расы/классы/штуки) разрешён? (точные источники можно настроить потом в листе: «Источники homebrew…»)",
+    text:"Homebrew (домашние расы/классы/штуки) разрешён?",
     options:[
       {text:"Только официальное (без homebrew)", homebrew:false, homebrewSources:[]},
       {text:"Да, homebrew ок (выбрать популярные источники)", homebrew:true, homebrewSources:["critical_role","kobold_press","grim_hollow","valdas_spire","laserllama","custom_local"]},
@@ -12543,8 +12543,31 @@ function openRefAnal(){
 })();
 
 
-</script>
+// q92 homebrew sources quick-config
+(function(){
+  if (typeof renderQuestion !== 'function') return;
+  const _rq = renderQuestion;
+  renderQuestion = function(){
+    _rq();
+    try {
+      const q = (typeof currentQuestion === 'function') ? currentQuestion() : null;
+      if (q && q.id === 92) {
+        const area = document.getElementById('questionArea');
+        if (area && !document.getElementById('openHbFromQuiz')) {
+          const wrap = document.createElement('div');
+          wrap.style.marginTop = '10px';
+          wrap.innerHTML = '<button type="button" class="btn-secondary" id="openHbFromQuiz">Настроить источники homebrew…</button>'
+            + '<div class="small muted" style="margin-top:6px">Можно выбрать конкретные источники (CR, Kobold Press, Grim Hollow и др.) — или оставить пресет.</div>';
+          area.appendChild(wrap);
+          const b = document.getElementById('openHbFromQuiz');
+          if (b) b.onclick = () => { if (typeof openHomebrewModal==='function') openHomebrewModal(); };
+        }
+      }
+    } catch(e) {}
+  };
+})();
 
+</script>
 
 
 
