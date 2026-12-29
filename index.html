@@ -2654,6 +2654,7 @@ const CLASSES = {
 
 
   shaman:{ id:"shaman", name:"Шаман (Homebrew)", icon:"🪶", tagline:"Голоса духов, обряды и дикая мудрость.", desc:"Ты посредник между миром людей и миром духов: лечишь, предупреждаешь и направляешь силу природы через ритуалы.", play:"Если тебе близка природа, интуиция, обряды и роль проводника между обычным и невидимым.", difficulty:"Средне", prime:["WIS","CON"], stats:{str:10,dex:12,con:14,int:10,wis:16,cha:12}, gear:"Посох или дубинка, кожаная броня, тотем/фокус, набор травника, дорожный мешок.", tips:"Держи баланс между поддержкой и мистикой. Твоя сила — в знаках, духах и знании природы.", traits:{nature:2,faith:2,arcane:1,guard:1}, homebrew:true, homebrewSource:"custom_local"},
+  witch:{ id:"witch", name:"Ведьма (Homebrew)", icon:"🧹", tagline:"Зелья, проклятия, familiars и народная магия.", desc:"Ты работаешь с магией, которая живёт в траве, костях, шёпоте и договорах. Ведьма — это не про академию, а про знание, цену и характер.", play:"Если тебе нравятся зелья, проклятия, поддержка и немного тёмной бытовой магии.", difficulty:"Средне", prime:["INT","WIS"], stats:{str:8,dex:12,con:13,int:16,wis:14,cha:10}, gear:"Кинжал или посох, котёл/набор травника, книга обрядов, плащ, дорожный мешок.", tips:"Готовься заранее: зелья и проклятия сильны, когда ты выбираешь момент. Держи дистанцию и играй умно.", traits:{arcane:2,nature:2,shadow:1,lore:2,faith:1}, homebrew:true, homebrewSource:"custom_local"},
 
 };
 
@@ -2760,7 +2761,8 @@ const SUBCLASSES = {
 
   warlock: [{id:"fiend", name:"Исчадие", desc:"Огонь, риск, тёмная сделка."}, {id:"archfey", name:"Архифея", desc:"Обман, очарование и причуды фей."}, {id:"great_old_one", name:"Великий Древний", desc:"Запретные знания и безуминка."}],
   artificer: [{id:"alchemist", name:"Алхимик", desc:"Зелья, поддержка и реактивные решения."}, {id:"armorer", name:"Бронник", desc:"Магическая броня и защита."}, {id:"battle_smith", name:"Боевой кузнец", desc:"Конструкт-помощник и зачарённое оружие."}],
-  shaman: [{id:"spirit_guide", name:"Проводник духов", desc:"Поддержка, советы духов, защита и лечение."}, {id:"totem_warrior_spirit", name:"Тотемный воитель", desc:"Боевой шаманизм, ярость природы и духи предков."}, {id:"curse_speaker", name:"Говорящий с проклятиями", desc:"Порча, страх, тёмные обряды и контроль."}]
+  shaman: [{id:"spirit_guide", name:"Проводник духов", desc:"Поддержка, советы духов, защита и лечение."}, {id:"totem_warrior_spirit", name:"Тотемный воитель", desc:"Боевой шаманизм, ярость природы и духи предков."}, {id:"curse_speaker", name:"Говорящий с проклятиями", desc:"Порча, страх, тёмные обряды и контроль."}],
+  witch: [{id:"hedge_witch", name:"Домашняя ведьма", desc:"Зелья, обереги, помощь и народная магия."}, {id:"curse_witch", name:"Ведьма проклятий", desc:"Порча, сглаз, контроль и тёмные сделки."}, {id:"moon_witch", name:"Лунная ведьма", desc:"Тайны, пророчества, ночная магия и странные видения."}]
 
 
 };
@@ -7281,12 +7283,12 @@ const SPELLS = [
   {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin","artificer","druid","shaman"], ritual:true},
 
   // Homebrew
-  {name:"Искра хаоса (Homebrew)", lvl:0, classes:["sorcerer","warlock","bard"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
-  {name:"Звериный шёпот (Homebrew)", lvl:0, classes:["druid","ranger","shaman"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Искра хаоса (Homebrew)", lvl:0, classes:["sorcerer","warlock","bard","witch"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Звериный шёпот (Homebrew)", lvl:0, classes:["druid","ranger","shaman","witch"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
   {name:"Клинок лунного света (Homebrew)", lvl:1, classes:["paladin","ranger","warlock"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
-  {name:"Маска тысячи лиц (Homebrew)", lvl:1, classes:["bard","rogue","warlock","sorcerer"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Маска тысячи лиц (Homebrew)", lvl:1, classes:["bard","rogue","warlock","sorcerer","witch"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
   {name:"Пульс земли (Homebrew)", lvl:1, classes:["druid","ranger","cleric","shaman"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
-  {name:"Домашний оберег (Homebrew)", lvl:1, classes:["wizard","artificer","cleric","shaman"], ritual:true, homebrew:true, homebrewSource:"custom_local"},
+  {name:"Домашний оберег (Homebrew)", lvl:1, classes:["wizard","artificer","cleric","shaman","witch"], ritual:true, homebrew:true, homebrewSource:"custom_local"},
   // Source-tagged homebrew spells (representative)
   {name:"Шёпот сомнения (Exandria, Homebrew)", lvl:0, classes:["bard","warlock","sorcerer"], ritual:false, homebrew:true, homebrewSource:"critical_role"},
   {name:"Метка Лиги (Exandria, Homebrew)", lvl:1, classes:["ranger","paladin","bard"], ritual:false, homebrew:true, homebrewSource:"critical_role"},
