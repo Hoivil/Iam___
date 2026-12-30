@@ -2985,7 +2985,7 @@ const ALIGNMENTS = [
     text:"Если бы в тебе была сила, какой бы она была на ощупь?",
     options:[
       {text:"Дикая и яркая — эмоция сразу становится магией.", scores:{"arcane":1,"charm":2,"spotlight":1,"rage":1}, race:"tiefling"},
-      {text:"Тихая и disciplined: сила приходит через практику.", scores:{"guard":1,"lore":1,"martial":1,"arcane":1}},
+      {text:"Тихая и дисциплинированная: сила приходит через практику.", scores:{"guard":1,"lore":1,"martial":1,"arcane":1}},
       {text:"Живая, земная — как ветер, зверь, корни и дорога.", scores:{"nature":2,"guard":1,"finesse":1}, race:"halfling"},
       {text:"Мне ближе сталь, инструмент или слово, чем магия.", scores:{"martial":1,"finesse":2,"lore":1,"guard":1}, race:"dwarf"}
     ]},
@@ -4470,43 +4470,20 @@ function startQuiz(n){
 
 
 function continueQuiz(){
-
-
   const nextSize = state.packSize < 15 ? 15 : (state.packSize < 30 ? 30 : 50);
-
-
   const oldIds = new Set(state.questionIds);
-
-
   state.packSize = nextSize;
-
-
   state.questionIds = buildQuestionIds(nextSize);
 
-
-  let idx = state.questionIds.findIndex(id => !oldIds.has(id));
-
-
-  if (idx === -1) idx = state.questionIds.findIndex(id => state.answers[id] === undefined);
-
-
-  if (idx === -1) idx = state.questionIds.length - 1;
-
-
-  state.current = idx;
-
+  const answeredInList = state.questionIds.filter(id => state.answers[id] !== undefined).length;
+  let idx2 = answeredInList < state.questionIds.length ? answeredInList : state.questionIds.findIndex(id => state.answers[id] === undefined);
+  if (idx2 === -1) idx2 = state.questionIds.length - 1;
+  state.current = idx2;
 
   showScreen("quiz");
-
-
   renderQuestion();
-
-
+  renderPathPanel();
 }
-
-
-
-
 
 function currentQuestion(){ return QUESTIONS.find(q => q.id === state.questionIds[state.current]); }
 
