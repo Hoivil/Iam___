@@ -2122,11 +2122,12 @@
             </div>
 
             <div class="field">
-              <label>Homebrew-предметы (по выбранным источникам)</label>
-              <div class="small muted" style="margin-bottom:8px;">Выбери предметы и добавь в снаряжение.</div>
-              <div id="homebrewItemsList" class="small" style="display:grid;grid-template-columns:1fr;gap:6px;max-height:180px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);"></div>
+              <label>Предметы (быстрый выбор)</label>
+              <div class="small muted" style="margin-bottom:8px;">Обычные + homebrew по выбранным источникам. Отметь и добавь в снаряжение.</div>
+              <div id="homebrewItemsList" class="small" style="display:grid;grid-template-columns:1fr;gap:6px;max-height:220px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);"></div>
               <div class="btn-row" style="margin-top:8px;">
-                <button type="button" class="btn-secondary" onclick="addSelectedHomebrewItems()">Добавить выбранные в снаряжение</button>
+                <button type="button" class="btn-secondary" onclick="addSelectedHomebrewItems()">Добавить выбранные</button>
+                <button type="button" class="btn-secondary" onclick="addAllVisibleItems()">Добавить всё видимое</button>
               </div>
             </div>
 
@@ -6442,6 +6443,21 @@ function rulesAllowed(entry){
 }
 
 
+const COMMON_ITEMS = [
+  {id:"rope", name:"Верёвка (15 м)", desc:"Никогда не лишняя."},
+  {id:"torch", name:"Факелы (5)", desc:"Свет и немного драмы."},
+  {id:"rations", name:"Сухпаёк (3 дня)", desc:"На случай долгой дороги."},
+  {id:"waterskin", name:"Бурдюк с водой", desc:"База выживания."},
+  {id:"healer", name:"Набор лекаря", desc:"Бинты, травы и помощь после боя."},
+  {id:"dagger", name:"Кинжал", desc:"Маленький, но надёжный."},
+  {id:"cloak", name:"Тёплый плащ", desc:"Для ночёвок и плохой погоды."},
+  {id:"notebook", name:"Блокнот и карандаш", desc:"Карты, заметки, улики."},
+  {id:"crowbar", name:"Ломик", desc:"Когда дверь “не открывается”."},
+  {id:"lockpicks", name:"Отмычки", desc:"Для аккуратных проблем."},
+  {id:"holy", name:"Святой символ/оберег", desc:"Для веры или спокойствия."},
+  {id:"potion", name:"Зелье лечения (1)", desc:"Классика на экстренный случай."}
+];
+
 const HOMEBREW_ITEMS = [
   {id:"cr_salt_pouch", name:"Соль охотника (CR)", homebrew:true, homebrewSource:"critical_role", desc:"Соль, серебро и мел для ритуальных кругов."},
   {id:"cr_monster_trophy", name:"Трофей монстра (CR)", homebrew:true, homebrewSource:"critical_role", desc:"Напоминание, зачем ты охотишься."},
@@ -6661,26 +6677,41 @@ function toggleHomebrewSource(id, on){
 }
 function renderHomebrewItems(){
   const el = document.getElementById('homebrewItemsList');
-  if (!el || typeof HOMEBREW_ITEMS === 'undefined') return;
-  const items = HOMEBREW_ITEMS.filter(it => (typeof rulesAllowed==='function' ? rulesAllowed(it) : (!it.homebrew || homebrewAllowed(it))));
-  if (!items.length) { el.innerHTML = '<div class="muted">Нет homebrew-предметов для выбранных источников.</div>'; return; }
-  el.innerHTML = items.map(it => `
+  if (!el) return;
+  const common = (typeof COMMON_ITEMS !== 'undefined' ? COMMON_ITEMS : []);
+  const hb = (typeof HOMEBREW_ITEMS !== 'undefined' ? HOMEBREW_ITEMS : []).filter(it => (typeof rulesAllowed==='function' ? rulesAllowed(it) : (!it.homebrew || homebrewAllowed(it))));
+  const renderItem = (it, badge) => `
     <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;">
       <input type="checkbox" value="${it.id}" class="hb-item-check" style="margin-top:3px">
-      <span><b>${it.name}</b><div class="muted" style="font-size:12px">${it.desc||''}</div></span>
-    </label>`).join('');
+      <span><b>${it.name}</b>${badge?` <span class="muted" style="font-size:11px">(${badge})</span>`:''}<div class="muted" style="font-size:12px">${it.desc||''}</div></span>
+    </label>`;
+  let html = '';
+  if (common.length) {
+    html += '<div class="muted" style="font-weight:700;margin:2px 0 4px">Обычные</div>';
+    html += common.map(it=>renderItem(it,'')).join('');
+  }
+  html += '<div class="muted" style="font-weight:700;margin:8px 0 4px">Homebrew</div>';
+  if (hb.length) html += hb.map(it=>renderItem(it,'homebrew')).join('');
+  else html += '<div class="muted">Нет homebrew-предметов для выбранных источников.</div>';
+  el.innerHTML = html;
 }
 function addSelectedHomebrewItems(){
   const checks = Array.from(document.querySelectorAll('.hb-item-check:checked'));
   if (!checks.length) return;
   const gear = document.getElementById('fGear');
   if (!gear) return;
-  const names = checks.map(ch => (HOMEBREW_ITEMS.find(i=>i.id===ch.value)||{}).name).filter(Boolean);
+  const all = [...(typeof COMMON_ITEMS!=='undefined'?COMMON_ITEMS:[]), ...(typeof HOMEBREW_ITEMS!=='undefined'?HOMEBREW_ITEMS:[])];
+  const names = checks.map(ch => (all.find(i=>i.id===ch.value)||{}).name).filter(Boolean);
   const existing = gear.value || '';
   const add = names.filter(n => !existing.includes(n));
   if (!add.length) return;
   gear.value = (existing.trim() ? existing.trim() + '\n' : '') + add.join(', ');
   syncSheet();
+}
+function addAllVisibleItems(){
+  const checks = Array.from(document.querySelectorAll('.hb-item-check'));
+  checks.forEach(ch=>ch.checked=true);
+  addSelectedHomebrewItems();
 }
 function syncHomebrewUI(){
   const label = document.getElementById('fHomebrewLabel');
