@@ -2121,6 +2121,15 @@
 
             </div>
 
+            <div class="field">
+              <label>Homebrew-предметы (по выбранным источникам)</label>
+              <div class="small muted" style="margin-bottom:8px;">Выбери предметы и добавь в снаряжение.</div>
+              <div id="homebrewItemsList" class="small" style="display:grid;grid-template-columns:1fr;gap:6px;max-height:180px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);"></div>
+              <div class="btn-row" style="margin-top:8px;">
+                <button type="button" class="btn-secondary" onclick="addSelectedHomebrewItems()">Добавить выбранные в снаряжение</button>
+              </div>
+            </div>
+
 
 
 
@@ -2659,6 +2668,8 @@ const CLASSES = {
   inquisitor:{ id:"inquisitor", name:"Инквизитор (Homebrew)", icon:"⚖️", tagline:"Вера, допрос и охота на ересь.", desc:"Ты не просто веришь — ты действуешь. Инквизитор ищет коррупцию, ложь и тьму там, где другие предпочитают не смотреть.", play:"Если нравится жёсткий следователь/охотник на порчу с верой и сталью.", difficulty:"Средне", prime:["WIS","STR/DEX"], stats:{str:13,dex:12,con:14,int:10,wis:16,cha:10}, gear:"Булава/меч, щит или арбалет, средняя броня, символ веры, набор для допроса/дороги.", tips:"Дави не только силой, но и знанием. Ты хорош там, где нужно вскрыть ложь и выстоять против ужаса.", traits:{faith:2,guard:2,martial:1,lore:1,shadow:1}, homebrew:true, homebrewSource:"grim_hollow"},
   pugilist:{ id:"pugilist", name:"Пугилист (Homebrew)", icon:"🥊", tagline:"Кулаки, характер и уличная воля.", desc:"Тебе не нужна магия и дорогая сталь. Есть стойка, кулаки и привычка вставать после удара.", play:"Если хочется уличного бойца: просто, жёстко, харизматично и очень по-живому.", difficulty:"Просто", prime:["STR/DEX","CON"], stats:{str:16,dex:14,con:14,int:8,wis:10,cha:12}, gear:"Обмотки для рук, простая одежда/лёгкая броня, набор путешественника, трофей с прошлого боя.", tips:"Ты хорош в ближнем бою и давлении. Не усложняй: зайди, ударь, выживи.", traits:{martial:2,rage:2,guard:1,spotlight:1}, homebrew:true, homebrewSource:"valdas_spire"},
   magus:{ id:"magus", name:"Магус (Homebrew)", icon:"⚔️", tagline:"Клинок и заклинание в одном движении.", desc:"Ты не выбираешь между воином и магом — ты совмещаешь их. Заклинание усиливает удар, удар открывает путь магии.", play:"Если хочется боевого полумага с активным темпом и тактикой.", difficulty:"Сложно", prime:["INT","STR/DEX"], stats:{str:12,dex:14,con:13,int:16,wis:10,cha:8}, gear:"Меч или рапира, лёгкая броня, книга заклинаний/фокус, набор путешественника.", tips:"Чередуй магию и атаку. Ты силён в темпе и гибкости, но требуешь внимания к ресурсам.", traits:{martial:2,arcane:2,lore:1,finesse:1}, homebrew:true, homebrewSource:"laserllama"},
+  witchhunter:{ id:"witchhunter", name:"Охотник ведьм (Homebrew)", icon:"🕯️", tagline:"Факты, сталь и вера против тьмы.", desc:"Ты идёшь туда, где люди слышат шёпот и видят проклятия. Охотник ведьм полагается на подготовку, волю и холодную голову.", play:"Если нравится мрачное расследование, охота на нечисть и давление без лишней магии.", difficulty:"Средне", prime:["WIS","DEX/STR"], stats:{str:12,dex:14,con:13,int:10,wis:16,cha:10}, gear:"Рапира/арбалет, лёгкая броня, святая вода, инструменты охотника, дневник.", tips:"Сначала изучи угрозу, потом атакуй. Твоя сила в подготовке и упорстве.", traits:{shadow:2,lore:1,guard:2,martial:1,faith:1}, homebrew:true, homebrewSource:"steinhardt"},
+  captain:{ id:"captain", name:"Капитан (Homebrew)", icon:"🚩", tagline:"Команда сильнее одного героя.", desc:"Ты ведёшь людей вперёд: команда, план, мораль и правильный приказ в нужный момент.", play:"Если хочется быть лидером отряда, усиливать союзников и держать строй.", difficulty:"Средне", prime:["CHA","STR/CON"], stats:{str:14,dex:12,con:13,int:10,wis:10,cha:16}, gear:"Меч/копьё, средняя броня, знак командира, карта/планы, горн.", tips:"Думай как командир: позиция, morale и момент для рывка. Ты силён рядом с союзниками.", traits:{social:2,guard:2,martial:1,spotlight:1}, homebrew:true, homebrewSource:"strongholds"},
 
 };
 
@@ -2770,7 +2781,9 @@ const SUBCLASSES = {
   bloodhunter: [{id:"ghostslayer", name:"Истребитель призраков", desc:"Охота на нежить и духов."}, {id:"mutant", name:"Мутант", desc:"Алхимические мутагены и рискованная сила."}, {id:"lycan", name:"Ликантроп", desc:"Звериная ярость под контролем охотника."}],
   inquisitor: [{id:"zealot", name:"Фанатик веры", desc:"Неумолимый охотник на порчу и ересь."}, {id:"infiltrator", name:"Инфильтратор", desc:"Скрытные расследования и удары изнутри."}, {id:"exorcist", name:"Экзорцист", desc:"Защита от одержимости и тёмных сил."}],
   pugilist: [{id:"street_brawler", name:"Уличный боец", desc:"Грязные приёмы и живучесть."}, {id:"arena_star", name:"Звезда арены", desc:"Шоу, харизма и удары на публику."}, {id:"iron_body", name:"Железное тело", desc:"Стойкость, дисциплина и выдержка."}],
-  magus: [{id:"spellblade", name:"Клинок чар", desc:"Боевые заклинания и атака в связке."}, {id:"warder", name:"Хранитель", desc:"Защитная магия и контроль."}, {id:"spellhunter", name:"Охотник на магов", desc:"Контрмагия и преследование чародеев."}]
+  magus: [{id:"spellblade", name:"Клинок чар", desc:"Боевые заклинания и атака в связке."}, {id:"warder", name:"Хранитель", desc:"Защитная магия и контроль."}, {id:"spellhunter", name:"Охотник на магов", desc:"Контрмагия и преследование чародеев."}],
+  witchhunter: [{id:"slayer", name:"Истребитель", desc:"Прямой бой с нечистью."}, {id:"investigator", name:"Следователь", desc:"Улики, засады и подготовка."}, {id:"purifier", name:"Очиститель", desc:"Обряды, защита и изгнание порчи."}],
+  captain: [{id:"warlord", name:"Военачальник", desc:"Приказы и давление на поле боя."}, {id:"tactician", name:"Тактик", desc:"Планирование и контроль темпа."}, {id:"inspirer", name:"Вдохновитель", desc:"Мораль, харизма и поддержка."}]
 
 
 };
@@ -6421,6 +6434,26 @@ function rulesAllowed(entry){
 }
 
 
+const HOMEBREW_ITEMS = [
+  {id:"cr_salt_pouch", name:"Соль охотника (CR)", homebrew:true, homebrewSource:"critical_role", desc:"Соль, серебро и мел для ритуальных кругов."},
+  {id:"cr_monster_trophy", name:"Трофей монстра (CR)", homebrew:true, homebrewSource:"critical_role", desc:"Напоминание, зачем ты охотишься."},
+  {id:"kp_alchemy_vials", name:"Набор алхимических склянок (Kobold Press)", homebrew:true, homebrewSource:"kobold_press", desc:"Пустые склянки, реагенты и мерные ложки."},
+  {id:"kp_field_notes", name:"Полевой журнал чудовищ (Kobold Press)", homebrew:true, homebrewSource:"kobold_press", desc:"Заметки о слабостях существ."},
+  {id:"gh_holy_ashes", name:"Святой пепел (Grim Hollow)", homebrew:true, homebrewSource:"grim_hollow", desc:"Для обрядов защиты и очищения."},
+  {id:"gh_silvered_chain", name:"Посеребрённая цепь (Grim Hollow)", homebrew:true, homebrewSource:"grim_hollow", desc:"Против оборотней и нечисти."},
+  {id:"vs_gadget_kit", name:"Набор странных гаджетов (Valda's)", homebrew:true, homebrewSource:"valdas_spire", desc:"Пружины, шестерни и опасные идеи."},
+  {id:"vs_duel_gloves", name:"Дуэльные перчатки (Valda's)", homebrew:true, homebrewSource:"valdas_spire", desc:"Для стиля и вызовов на публике."},
+  {id:"sh_hunter_case", name:"Кейс охотника (Steinhardt's)", homebrew:true, homebrewSource:"steinhardt", desc:"Чеснок, серебро, масло, колышки, свечи."},
+  {id:"sh_lantern", name:"Фонарь туманных улиц (Steinhardt's)", homebrew:true, homebrewSource:"steinhardt", desc:"Надёжный свет в плохих местах."},
+  {id:"cm_mask", name:"Карнавальная маска (Crooked Moon)", homebrew:true, homebrewSource:"crooked_moon", desc:"Смешная. Пока не присмотришься."},
+  {id:"cm_charm_bag", name:"Мешочек оберегов (Crooked Moon)", homebrew:true, homebrewSource:"crooked_moon", desc:"Кости, ленты, травы и суеверия."},
+  {id:"ll_toolbelt", name:"Пояс мастера (LaserLlama)", homebrew:true, homebrewSource:"laserllama", desc:"Инструменты для быстрых полевых модификаций."},
+  {id:"hw_travel_feather", name:"Перо-письмо (Humblewood)", homebrew:true, homebrewSource:"humblewood", desc:"Для вестей и добрых слов."},
+  {id:"dk_delirium_case", name:"Контейнер для делириума (Drakkenheim)", homebrew:true, homebrewSource:"drakkenheim", desc:"Опасная находка в безопасной упаковке."},
+  {id:"mcdm_banner", name:"Знамя отряда (MCDM)", homebrew:true, homebrewSource:"strongholds", desc:"Символ, вокруг которого держатся люди."},
+  {id:"custom_lucky_coin", name:"Счастливая монета (Custom)", homebrew:true, homebrewSource:"custom_local", desc:"Может быть просто монета. Может быть нет."}
+];
+
 const BACKGROUNDS = [
   // 2014 (PHB)
   {id:"acolyte", name:"Послушник (Acolyte)", rulesets:["2014"], desc:"Служитель храма, знающий обряды и веру.", align:{law:1,good:1}, classes:["cleric","paladin","monk"], races:["human","dwarf","aasimar"], tags:["faith"]},
@@ -6614,6 +6647,29 @@ function toggleHomebrewSource(id, on){
   if (on) set.add(id); else set.delete(id);
   setHomebrewSources(Array.from(set));
 }
+function renderHomebrewItems(){
+  const el = document.getElementById('homebrewItemsList');
+  if (!el || typeof HOMEBREW_ITEMS === 'undefined') return;
+  const items = HOMEBREW_ITEMS.filter(it => (typeof rulesAllowed==='function' ? rulesAllowed(it) : (!it.homebrew || homebrewAllowed(it))));
+  if (!items.length) { el.innerHTML = '<div class="muted">Нет homebrew-предметов для выбранных источников.</div>'; return; }
+  el.innerHTML = items.map(it => `
+    <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;">
+      <input type="checkbox" value="${it.id}" class="hb-item-check" style="margin-top:3px">
+      <span><b>${it.name}</b><div class="muted" style="font-size:12px">${it.desc||''}</div></span>
+    </label>`).join('');
+}
+function addSelectedHomebrewItems(){
+  const checks = Array.from(document.querySelectorAll('.hb-item-check:checked'));
+  if (!checks.length) return;
+  const gear = document.getElementById('fGear');
+  if (!gear) return;
+  const names = checks.map(ch => (HOMEBREW_ITEMS.find(i=>i.id===ch.value)||{}).name).filter(Boolean);
+  const existing = gear.value || '';
+  const add = names.filter(n => !existing.includes(n));
+  if (!add.length) return;
+  gear.value = (existing.trim() ? existing.trim() + '\n' : '') + add.join(', ');
+  syncSheet();
+}
 function syncHomebrewUI(){
   const label = document.getElementById('fHomebrewLabel');
   if (label) {
@@ -6629,6 +6685,7 @@ function syncHomebrewUI(){
   if (rs) rs.value = state.rulesetDetail || state.ruleset || '2014_basic';
   const rsl = document.getElementById('fRulesetLabel');
   if (rsl) rsl.textContent = rulesetLabel(state.rulesetDetail || state.ruleset);
+  if (typeof renderHomebrewItems === 'function') renderHomebrewItems();
 }
 function openHomebrewModal(){
   let modal = document.getElementById('homebrewModal');
