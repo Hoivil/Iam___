@@ -2658,6 +2658,7 @@ const CLASSES = {
   bloodhunter:{ id:"bloodhunter", name:"Кровавый охотник (Homebrew)", icon:"🩸", tagline:"Охота на монстров, кровь как цена силы.", desc:"Ты охотишься на то, что прячется в темноте, и используешь запретные ритуалы против самой тьмы. Сила есть — но у неё всегда цена.", play:"Если нравится мрачный охотник на чудовищ: риск, подготовка, давление и стиль.", difficulty:"Сложно", prime:["DEX/STR","INT"], stats:{str:12,dex:16,con:13,int:14,wis:10,cha:8}, gear:"Меч/два оружия, лёгкая броня, набор алхимика, охотничьи инструменты, плащ.", tips:"Готовься к цели заранее. Ты силён против монстров и ужасов, но не расходуй ресурсы зря.", traits:{martial:2,shadow:2,lore:1,nature:1,rage:1}, homebrew:true, homebrewSource:"critical_role"},
   inquisitor:{ id:"inquisitor", name:"Инквизитор (Homebrew)", icon:"⚖️", tagline:"Вера, допрос и охота на ересь.", desc:"Ты не просто веришь — ты действуешь. Инквизитор ищет коррупцию, ложь и тьму там, где другие предпочитают не смотреть.", play:"Если нравится жёсткий следователь/охотник на порчу с верой и сталью.", difficulty:"Средне", prime:["WIS","STR/DEX"], stats:{str:13,dex:12,con:14,int:10,wis:16,cha:10}, gear:"Булава/меч, щит или арбалет, средняя броня, символ веры, набор для допроса/дороги.", tips:"Дави не только силой, но и знанием. Ты хорош там, где нужно вскрыть ложь и выстоять против ужаса.", traits:{faith:2,guard:2,martial:1,lore:1,shadow:1}, homebrew:true, homebrewSource:"grim_hollow"},
   pugilist:{ id:"pugilist", name:"Пугилист (Homebrew)", icon:"🥊", tagline:"Кулаки, характер и уличная воля.", desc:"Тебе не нужна магия и дорогая сталь. Есть стойка, кулаки и привычка вставать после удара.", play:"Если хочется уличного бойца: просто, жёстко, харизматично и очень по-живому.", difficulty:"Просто", prime:["STR/DEX","CON"], stats:{str:16,dex:14,con:14,int:8,wis:10,cha:12}, gear:"Обмотки для рук, простая одежда/лёгкая броня, набор путешественника, трофей с прошлого боя.", tips:"Ты хорош в ближнем бою и давлении. Не усложняй: зайди, ударь, выживи.", traits:{martial:2,rage:2,guard:1,spotlight:1}, homebrew:true, homebrewSource:"valdas_spire"},
+  magus:{ id:"magus", name:"Магус (Homebrew)", icon:"⚔️", tagline:"Клинок и заклинание в одном движении.", desc:"Ты не выбираешь между воином и магом — ты совмещаешь их. Заклинание усиливает удар, удар открывает путь магии.", play:"Если хочется боевого полумага с активным темпом и тактикой.", difficulty:"Сложно", prime:["INT","STR/DEX"], stats:{str:12,dex:14,con:13,int:16,wis:10,cha:8}, gear:"Меч или рапира, лёгкая броня, книга заклинаний/фокус, набор путешественника.", tips:"Чередуй магию и атаку. Ты силён в темпе и гибкости, но требуешь внимания к ресурсам.", traits:{martial:2,arcane:2,lore:1,finesse:1}, homebrew:true, homebrewSource:"laserllama"},
 
 };
 
@@ -2768,7 +2769,8 @@ const SUBCLASSES = {
   witch: [{id:"hedge_witch", name:"Домашняя ведьма", desc:"Зелья, обереги, помощь и народная магия."}, {id:"curse_witch", name:"Ведьма проклятий", desc:"Порча, сглаз, контроль и тёмные сделки."}, {id:"moon_witch", name:"Лунная ведьма", desc:"Тайны, пророчества, ночная магия и странные видения."}],
   bloodhunter: [{id:"ghostslayer", name:"Истребитель призраков", desc:"Охота на нежить и духов."}, {id:"mutant", name:"Мутант", desc:"Алхимические мутагены и рискованная сила."}, {id:"lycan", name:"Ликантроп", desc:"Звериная ярость под контролем охотника."}],
   inquisitor: [{id:"zealot", name:"Фанатик веры", desc:"Неумолимый охотник на порчу и ересь."}, {id:"infiltrator", name:"Инфильтратор", desc:"Скрытные расследования и удары изнутри."}, {id:"exorcist", name:"Экзорцист", desc:"Защита от одержимости и тёмных сил."}],
-  pugilist: [{id:"street_brawler", name:"Уличный боец", desc:"Грязные приёмы и живучесть."}, {id:"arena_star", name:"Звезда арены", desc:"Шоу, харизма и удары на публику."}, {id:"iron_body", name:"Железное тело", desc:"Стойкость, дисциплина и выдержка."}]
+  pugilist: [{id:"street_brawler", name:"Уличный боец", desc:"Грязные приёмы и живучесть."}, {id:"arena_star", name:"Звезда арены", desc:"Шоу, харизма и удары на публику."}, {id:"iron_body", name:"Железное тело", desc:"Стойкость, дисциплина и выдержка."}],
+  magus: [{id:"spellblade", name:"Клинок чар", desc:"Боевые заклинания и атака в связке."}, {id:"warder", name:"Хранитель", desc:"Защитная магия и контроль."}, {id:"spellhunter", name:"Охотник на магов", desc:"Контрмагия и преследование чародеев."}]
 
 
 };
@@ -7289,7 +7291,7 @@ const SPELLS = [
   {name:"Приказ", lvl:1, classes:["cleric","paladin","inquisitor"], ritual:false},
 
 
-  {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin","artificer","druid","shaman"], ritual:true},
+  {name:"Обнаружение магии", lvl:1, classes:["wizard","cleric","bard","ranger","paladin","artificer","druid","shaman","magus","inquisitor"], ritual:true},
 
   // Homebrew
   {name:"Искра хаоса (Homebrew)", lvl:0, classes:["sorcerer","warlock","bard","witch"], ritual:false, homebrew:true, homebrewSource:"custom_local"},
