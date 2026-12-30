@@ -2023,7 +2023,6 @@
 
 
                 <div class="btn-row" style="gap:8px; align-items:center;">
-                  <button type="button" class="btn-secondary" onclick="openHomebrewModal()">Источники homebrew…</button>
                   <span class="small muted" id="fHomebrewLabel">выкл (только официальное)</span>
                 </div>
                 <select id="fRules" onchange="if(this.value==='homebrew'){ if(!state.homebrewSources||!state.homebrewSources.length){ setHomebrewSources(HOMEBREW_SOURCES.map(s=>s.id)); } state.homebrew=true; } else { setHomebrewSources([]); state.homebrew=false; } syncHomebrewUI(); populateSelects(); renderAbilities(); renderMagic(); syncSheet();" style="margin-top:8px;">
@@ -12698,10 +12697,7 @@ function openRefAnal(){
       box.innerHTML = '<div class="small muted" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);">'
         + '<b>Редакция:</b> ' + (typeof rulesetLabel==='function' ? rulesetLabel(state.rulesetDetail||state.ruleset) : (state.ruleset||'2014'))
         + ' &nbsp;·&nbsp; <b>Homebrew:</b> ' + (allowed ? (names.length ? names.join(', ') : 'вкл') : 'только официальное')
-        + ' <button type="button" class="btn-secondary" id="openHbFromResult" style="margin-left:8px;padding:4px 8px;font-size:12px">Настроить…</button>'
         + '</div>';
-      const b = document.getElementById('openHbFromResult');
-      if (b) b.onclick = () => { if (typeof openHomebrewModal==='function') openHomebrewModal(); };
     } catch(e) {}
   };
 })();
