@@ -2023,6 +2023,7 @@
 
 
                 <div class="btn-row" style="gap:8px; align-items:center;">
+                  <button type="button" class="btn-secondary" onclick="openHomebrewModal()">Источники homebrew…</button>
                   <span class="small muted" id="fHomebrewLabel">выкл (только официальное)</span>
                 </div>
                 <select id="fRules" onchange="if(this.value==='homebrew'){ if(!state.homebrewSources||!state.homebrewSources.length){ setHomebrewSources(HOMEBREW_SOURCES.map(s=>s.id)); } state.homebrew=true; } else { setHomebrewSources([]); state.homebrew=false; } syncHomebrewUI(); populateSelects(); renderAbilities(); renderMagic(); syncSheet();" style="margin-top:8px;">
