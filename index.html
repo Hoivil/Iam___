@@ -948,14 +948,10 @@
 
 
     @media print {
-
-
-      body { background:white !important; }
-
-
-      .wrap > *:not(#printSheet) { display:none !important; }
-
-
+      body { background:white !important; margin:0 !important; padding:0 !important; }
+      body > *:not(#printSheet) { display:none !important; }
+      .wrap { display:none !important; }
+      .topbar, .no-print, button, .toast, .bug-fab, .bug-panel, .safe-screen, .version-switch, details { display:none !important; }
       #printSheet { display:block !important; color:#111; font-family: Arial, Helvetica, sans-serif; }
 
 
@@ -3294,455 +3290,247 @@ const FIGURE_CATS = [
 
 const FIGURES = [
 
-
   // ===== Фильмы и сериалы =====
 
-
-  {name:"Арагорн", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"👑", classId:"ranger", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-  {name:"Леголас", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"🏹", classId:"ranger", raceId:"elf", align:"Нейтрально-добрый", backstory:"duty"},
-
-
-  {name:"Гимли", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"🪓", classId:"fighter", raceId:"dwarf", align:"Законно-добрый", backstory:"oath"},
-
-
-  {name:"Гэндальф", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"🧙", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor"},
-
-
-  {name:"Джон Сноу", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🐺", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"duty"},
-
-
-  {name:"Арья Старк", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🗡️", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"revenge"},
-
-
-  {name:"Бриенна Тарт", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🛡️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath"},
-
-
-  {name:"Тирион Ланнистер", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🍷", classId:"bard", raceId:"human", align:"Хаотично-добрый", backstory:"escape"},
-
-
-  {name:"Индиана Джонс", src:"Индиана Джонс", cat:"films", subcat:"Боевик/приключения", icon:"🤠", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"road"},
-
-
-  {name:"Джек Воробей", src:"Пираты Карибского моря", cat:"films", subcat:"Боевик/приключения", icon:"🏴‍☠️", classId:"bard", raceId:"human", align:"Хаотично-нейтральный", backstory:"road"},
-
-
-  {name:"Мандалорец", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"🪖", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"duty"},
-
-
-  {name:"Хан Соло", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"🚀", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"rebel"},
-
-
-  {name:"Эллен Рипли", src:"Чужой", cat:"films", subcat:"Фантастика", icon:"🔫", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"loss"},
-
-
-  {name:"Дана Скалли", src:"Секретные материалы", cat:"films", subcat:"Фантастика", icon:"🔦", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"mentor"},
-
-
-  {name:"Джон Уик", src:"Джон Уик", cat:"films", subcat:"Боевик/приключения", icon:"🖤", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"revenge"},
-
-
-  {name:"Макс Рокатански", src:"Безумный Макс", cat:"films", subcat:"Боевик/приключения", icon:"🏜️", classId:"ranger", raceId:"human", align:"Хаотично-нейтральный", backstory:"loss"},
-
-
-  {name:"Сара Коннор", src:"Терминатор", cat:"films", subcat:"Фантастика", icon:"💪", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"duty"},
-
-
-  {name:"Беатрикс Киддо", src:"Убить Билла", cat:"films", subcat:"Боевик/приключения", icon:"🐍", classId:"fighter", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge"},
-
-
-  {name:"Ти'Чалла", src:"Чёрная пантера", cat:"films", subcat:"Драма/криминал", icon:"🐆", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-  {name:"Эвеленн (Ви)", src:"Аркейн", cat:"films", subcat:"Драма/криминал", icon:"🥊", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"streets"},
-
-
-
-
+  {name:"Арагорн", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"👑", classId:"ranger", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%B0%D0%B3%D0%BE%D1%80%D0%BD", summary:"Следопыт и наследник трона, сочетающий путь воина, лидера и защитника.", traits:["следопыт","лидер","долг","выносливость","защитник"], why:"Рейнджер с лидерским/паладинским оттенком: выживание в дикой местности, бой мечом, ответственность за людей и клятва долга.", community:"Воспринимается как благородный лидер-следопыт, спокойный и надёжный в кризисе."},
+  {name:"Леголас", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"🏹", classId:"ranger", raceId:"elf", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%B3%D0%BE%D0%BB%D0%B0%D1%81", summary:"Эльфийский лучник и разведчик, быстрый, точный и спокойный в бою.", traits:["точность","ловкость","наблюдательность","спокойствие","верность"], why:"Класс рейнджер/воин-лучник на эльфе: высокая ловкость, дальний бой, чувство пути и природная грация.", community:"Чаще всего воспринимается как эталон ловкого эльфа-лучника и верного союзника."},
+  {name:"Гимли", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"🪓", classId:"fighter", raceId:"dwarf", align:"Законно-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BC%D0%BB%D0%B8", summary:"Гном-воин с прямым характером, стойкостью и боевым азартом.", traits:["стойкость","прямота","храбрость","верность","боевой дух"], why:"Воин-дварф: лобовой бой, крепкая выносливость, честь и упрямая преданность союзу.", community:"Воспринимается как боевой, гордый, но очень верный друг с юмором."},
+  {name:"Гэндальф", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"🧙", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D1%8D%D0%BD%D0%B4%D0%B0%D0%BB%D1%8C%D1%84", summary:"Мудрый маг-наставник из Средиземья, который ведёт союзников через опасный путь и вмешивается в ключевые моменты.", traits:["мудрый","наставник","сдержанная сила","стратег","воля"], why:"В D&D это ближе всего к волшебнику/мудрецу-наставнику: много знаний, контроль ситуации и магия как инструмент, а не самоцель.", community:"Обычно воспринимается как архетип мудрого наставника, который знает больше остальных и направляет героев."},
+  {name:"Джон Сноу", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🐺", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%BE%D0%BD_%D0%A1%D0%BD%D0%BE%D1%83_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Воин с сильным чувством долга, который принимает тяжёлые решения ради защиты других.", traits:["долг","честь","сдержанность","защита","жертвенность"], why:"Воин/паладинский оттенок: меч, дисциплина и моральный выбор важнее личной выгоды.", community:"Часто воспринимается как мрачноватый, но честный защитник с кодексом."},
+  {name:"Арья Старк", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🗡️", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D1%80%D1%8C%D1%8F_%D0%A1%D1%82%D0%B0%D1%80%D0%BA", summary:"Самостоятельная и упрямая героиня, идущая через опасность, месть и обучение скрытности.", traits:["независимость","скрытность","упрямство","месть","выживание"], why:"Плут/ассасинский тип: скрытность, обучение смертельным навыкам и личная цель.", community:"Воспринимается как опасная, самостоятельная и несгибаемая."},
+  {name:"Бриенна Тарт", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🛡️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B8%D0%B5%D0%BD%D0%BD%D0%B0_%D0%A2%D0%B0%D1%80%D1%82", summary:"Рыцарь, для которой клятва, честь и защита слабых важнее статуса.", traits:["клятва","честь","защита","преданность","стойкость"], why:"Паладин: клятва и моральный кодекс прямо определяют её действия и стиль игры.", community:"Воспринимается как искренний рыцарь чести, даже когда мир вокруг циничен."},
+  {name:"Тирион Ланнистер", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🍷", classId:"bard", raceId:"human", align:"Хаотично-добрый", backstory:"escape", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%80%D0%B8%D0%BE%D0%BD_%D0%9B%D0%B0%D0%BD%D0%BD%D0%B8%D1%81%D1%82%D0%B5%D1%80", summary:"Остроумный дипломат и выживальщик, который побеждает словами, наблюдательностью и цинизмом.", traits:["ум","сарказм","дипломатия","выживание","наблюдательность"], why:"Бард/мастер слов: влияние через разговор, чтение людей и нестандартные решения.", community:"Воспринимается как умный циник с болезненной человечностью и сильными диалогами."},
+  {name:"Индиана Джонс", src:"Индиана Джонс", cat:"films", subcat:"Боевик/приключения", icon:"🤠", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%98%D0%BD%D0%B4%D0%B8%D0%B0%D0%BD%D0%B0_%D0%94%D0%B6%D0%BE%D0%BD%D1%81", summary:"Авантюрист-археолог, который лезет в древние руины, ловушки и погони.", traits:["авантюра","смекалка","смелость","любопытство","импровизация"], why:"Плут/исследователь: ловкость, импровизация, риск и работа с ловушками/артефактами.", community:"Воспринимается как харизматичный искатель приключений, который вывозит на дерзости и удаче."},
+  {name:"Джек Воробей", src:"Пираты Карибского моря", cat:"films", subcat:"Боевик/приключения", icon:"🏴‍☠️", classId:"bard", raceId:"human", align:"Хаотично-нейтральный", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B5%D0%BA_%D0%92%D0%BE%D1%80%D0%BE%D0%B1%D0%B5%D0%B9", summary:"Хитрый пират-импровизатор, который выживает за счёт обаяния, хаоса и неожиданных ходов.", traits:["обаяние","хаос","хитрость","импровизация","свобода"], why:"Бард/плут: социальные трюки, удача, странные планы и умение выпутываться.", community:"Воспринимается как обаятельный хаотичный трикстер."},
+  {name:"Мандалорец", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"🪖", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BD%D0%B4%D0%B0%D0%BB%D0%BE%D1%80%D0%B5%D1%86_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Охотник за головами с жёстким кодексом, который постепенно становится защитником.", traits:["кодекс","профессионализм","сдержанность","защита","выживание"], why:"Воин с кодексом: броня, оружие, контракты и личные правила важнее эмоций.", community:"Воспринимается как немногословный профессионал с внутренней честью."},
+  {name:"Хан Соло", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"🚀", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"rebel", wiki:"https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D0%BD_%D0%A1%D0%BE%D0%BB%D0%BE", summary:"Контрабандист-авантюрист, который маскирует доброе сердце под цинизмом и выгодой.", traits:["авантюра","сарказм","смелость","импровизация","верность"], why:"Плут/сорвиголова: быстрые решения, риск, обаяние и нелегальные навыки.", community:"Воспринимается как харизматичный плохиш с хорошим сердцем."},
+  {name:"Эллен Рипли", src:"Чужой", cat:"films", subcat:"Фантастика", icon:"🔫", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D0%BB%D0%B5%D0%BD_%D0%A0%D0%B8%D0%BF%D0%BB%D0%B8", summary:"Выжившая, которая действует холодно и практично перед лицом смертельной угрозы.", traits:["выживание","хладнокровие","решительность","практичность","защита"], why:"Рейнджер/выживальщик: оценка угрозы, оружие, тактика и упор на спасение людей.", community:"Воспринимается как один из сильнейших прототипов практичного героя-выживальщика."},
+  {name:"Дана Скалли", src:"Секретные материалы", cat:"films", subcat:"Фантастика", icon:"🔦", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D0%BD%D0%B0_%D0%A1%D0%BA%D0%B0%D0%BB%D0%BB%D0%B8", summary:"Рациональный следователь и учёный, ищущая объяснения в странных и опасных делах.", traits:["рациональность","наука","скепсис","расследование","хладнокровие"], why:"Интеллектуальный класс (волшебник/следователь): анализ улик, методичность и поиск истины.", community:"Воспринимается как рациональный якорь и сильный научный ум в дуэте."},
+  {name:"Джон Уик", src:"Джон Уик", cat:"films", subcat:"Боевик/приключения", icon:"🖤", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%BE%D0%BD_%D0%A3%D0%B8%D0%BA_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Сосредоточенный боец с трагической мотивацией и безупречной боевой эффективностью.", traits:["фокус","мастерство","месть","сдержанность","смертоносность"], why:"Воин/мастер боя: дисциплина, точность и прямое давление через боевые навыки.", community:"Воспринимается как предельно компетентный мститель, который редко говорит лишнее."},
+  {name:"Макс Рокатански", src:"Безумный Макс", cat:"films", subcat:"Боевик/приключения", icon:"🏜️", classId:"ranger", raceId:"human", align:"Хаотично-нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BA%D1%81_%D0%A0%D0%BE%D0%BA%D0%B0%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%B8", summary:"Одиночка-выживальщик в разрушенном мире, который не ищет героизма, но часто помогает.", traits:["выживание","одиночка","практичность","травма","дорога"], why:"Рейнджер/выживальщик: адаптация к пустоши, ресурсы, транспорт и жестокие столкновения.", community:"Воспринимается как молчаливый постапокалиптический выживальщик."},
+  {name:"Сара Коннор", src:"Терминатор", cat:"films", subcat:"Фантастика", icon:"💪", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D1%80%D0%B0_%D0%9A%D0%BE%D0%BD%D0%BD%D0%BE%D1%80_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Обычный человек, который превращается в подготовленного бойца ради защиты будущего.", traits:["подготовка","воля","защита","выживание","решительность"], why:"Воин/выживальщик: дисциплина, оружие и цель защитить близкого любой ценой.", community:"Воспринимается как символ превращения страха в силу и готовность."},
+  {name:"Беатрикс Киддо", src:"Убить Билла", cat:"films", subcat:"Боевик/приключения", icon:"🐍", classId:"fighter", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%B0%D1%82%D1%80%D0%B8%D0%BA%D1%81_%D0%9A%D0%B8%D0%B4%D0%B4%D0%BE", summary:"Мастер клинка, движимая местью, дисциплиной и личной волей.", traits:["месть","дисциплина","мастерство клинка","выносливость","фокус"], why:"Воин/мастер меча: дуэли, выдержка и личная цель, доведённая до предела.", community:"Воспринимается как стильный и беспощадный образ сосредоточенной мести."},
+  {name:"Ти'Чалла", src:"Чёрная пантера", cat:"films", subcat:"Драма/криминал", icon:"🐆", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BD%D1%82%D0%B5%D1%80%D0%B0_(Marvel_Comics)", summary:"Король и защитник народа, совмещающий традицию, ответственность и силу.", traits:["долг","лидерство","защита","честь","традиция"], why:"Паладин/воин-лидер: клятва перед народом, боевые навыки и моральная ответственность.", community:"Воспринимается как благородный лидер, который старается совместить долг и человечность."},
+  {name:"Эвеленн (Ви)", src:"Аркейн", cat:"films", subcat:"Драма/криминал", icon:"🥊", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"streets", wiki:"https://ru.wikipedia.org/wiki/%D0%92%D0%B0%D0%B9_(League_of_Legends)", summary:"Уличная боец из Зауна с тяжёлым прошлым, которая решает проблемы кулаками и характером.", traits:["импульс","сила","уличный опыт","защита своих","прямота"], why:"Варвар/боец ближнего боя: прямое давление, эмоция в бою и личная история улиц.", community:"Воспринимается как грубоватая, но лояльная бунтарка с добрым ядром."},
 
   // ===== Книги =====
 
-
-  {name:"Гермиона Грейнджер", src:"Гарри Поттер", cat:"books", subcat:"Фэнтези", icon:"📖", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"mentor"},
-
-
-  {name:"Геральт из Ривии", src:"Ведьмак", cat:"books", subcat:"Фэнтези", icon:"⚔️", classId:"ranger", raceId:"human", align:"Истинно нейтральный", backstory:"road"},
-
-
-  {name:"Йеннифэр", src:"Ведьмак", cat:"books", subcat:"Фэнтези", icon:"🔮", classId:"wizard", raceId:"halfelf", align:"Хаотично-нейтральный", backstory:"secret"},
-
-
-  {name:"Д'Артаньян", src:"Три мушкетёра", cat:"books", subcat:"Классика", icon:"🤺", classId:"fighter", raceId:"human", align:"Хаотично-добрый", backstory:"oath"},
-
-
-  {name:"Элизабет Беннет", src:"Гордость и предубеждение", cat:"books", subcat:"Классика", icon:"🪶", classId:"bard", raceId:"human", align:"Хаотично-добрый", backstory:"home"},
-
-
-  {name:"Шерлок Холмс", src:"Артур Конан Дойл", cat:"books", subcat:"Детектив/триллер", icon:"🔍", classId:"wizard", raceId:"human", align:"Законно-нейтральный", backstory:"mentor"},
-
-
-  {name:"Лисбет Саландер", src:"Миллениум", cat:"books", subcat:"Детектив/триллер", icon:"💻", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"revenge"},
-
-
-  {name:"Фродо Бэггинс", src:"Властелин колец", cat:"books", subcat:"Фэнтези", icon:"💍", classId:"rogue", raceId:"halfling", align:"Нейтрально-добрый", backstory:"duty"},
-
-
-  {name:"Сэмвайс Гэмджи", src:"Властелин колец", cat:"books", subcat:"Фэнтези", icon:"🌿", classId:"cleric", raceId:"halfling", align:"Законно-добрый", backstory:"home"},
-
-
-  {name:"Тиффани Болит", src:"Плоский мир", cat:"books", subcat:"Фэнтези", icon:"🧀", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor"},
-
-
-  {name:"Виннегар Бёртон", src:"Терри Пратчетт (мор)", cat:"books", subcat:"Фэнтези", icon:"💀", classId:"paladin", raceId:"human", align:"Законно-нейтральный", backstory:"duty"},
-
-
-  {name:"Каз Беккер", src:"Шестёрка воронов", cat:"books", subcat:"Фэнтези", icon:"🃏", classId:"rogue", raceId:"human", align:"Законно-злой", backstory:"revenge"},
-
-
-  {name:"Инеж Гафа", src:"Шестёрка воронов", cat:"books", subcat:"Фэнтези", icon:"🗡️", classId:"rogue", raceId:"human", align:"Законно-добрый", backstory:"oath"},
-
-
-  {name:"Кельт (Мат Котон)", src:"Колесо Времени", cat:"books", subcat:"Фэнтези", icon:"🎲", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"road"},
-
-
-  {name:"Эгир (Ранд ал'Тор)", src:"Колесо Времени", cat:"books", subcat:"Фэнтези", icon:"🌟", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-
-
-
-  // ===== Аниме =====
-
-
-  {name:"Наруто Узумаки", src:"Наруто", cat:"anime", subcat:"Сёнен", icon:"🍥", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"oath"},
-
-
-  {name:"Саске Учиха", src:"Наруто", cat:"anime", subcat:"Сёнен", icon:"🌑", classId:"rogue", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge"},
-
-
-  {name:"Леви Аккерман", src:"Атака титанов", cat:"anime", subcat:"Сёнен", icon:"⚔️", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"loss"},
-
-
-  {name:"Микаса Аккерман", src:"Атака титанов", cat:"anime", subcat:"Сёнен", icon:"🧣", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"oath"},
-
-
-  {name:"Фрирен", src:"Провожающая в последний путь", cat:"anime", subcat:"Сёнен", icon:"✨", classId:"wizard", raceId:"elf", align:"Истинно нейтральный", backstory:"loss"},
-
-
-  {name:"Эдвард Элрик", src:"Стальной алхимик", cat:"anime", subcat:"Фэнтези", icon:"⚙️", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"duty"},
-
-
-  {name:"Сайтама", src:"Ванпанчмен", cat:"anime", subcat:"Сёнен", icon:"👊", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"home"},
-
-
-  {name:"Мотоко Кусанаги", src:"Призрак в доспехах", cat:"anime", subcat:"Сэйнэн", icon:"🦾", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"secret"},
-
-
-  {name:"Спайк Шпигель", src:"Ковбой Бибоп", cat:"anime", subcat:"Сэйнэн", icon:"🚬", classId:"rogue", raceId:"human", align:"Хаотично-нейтральный", backstory:"loss"},
-
-
-  {name:"Вайолет Эвергарден", src:"Вайолет Эвергарден", cat:"anime", subcat:"Сэйнэн", icon:"💌", classId:"fighter", raceId:"human", align:"Законно-добрый", backstory:"loss"},
-
-
-  {name:"Луффи", src:"One Piece", cat:"anime", subcat:"Сёнен", icon:"🏴‍☠️", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"road"},
-
-
-  {name:"Сандзиро (Зоро)", src:"One Piece", cat:"anime", subcat:"Сёнен", icon:"⚔️", classId:"fighter", raceId:"human", align:"Хаотично-добрый", backstory:"oath"},
-
-
-
-
-
-  // ===== Игры =====
-
-
-  {name:"Лара Крофт", src:"Tomb Raider", cat:"games", subcat:"Action/Adventure", icon:"🏛️", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"road"},
-
-
-  {name:"Кратос", src:"God of War", cat:"games", subcat:"Action/Adventure", icon:"🪓", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge"},
-
-
-  {name:"Линк", src:"The Legend of Zelda", cat:"games", subcat:"RPG", icon:"🗡️", classId:"paladin", raceId:"elf", align:"Законно-добрый", backstory:"oath"},
-
-
-  {name:"Цири", src:"The Witcher 3", cat:"games", subcat:"RPG", icon:"🌪️", classId:"ranger", raceId:"human", align:"Хаотично-добрый", backstory:"escape"},
-
-
-  {name:"Астарион", src:"Baldur's Gate 3", cat:"games", subcat:"RPG", icon:"🩸", classId:"rogue", raceId:"elf", align:"Хаотично-нейтральный", backstory:"escape"},
-
-
-  {name:"Гейл", src:"Baldur's Gate 3", cat:"games", subcat:"RPG", icon:"📚", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor"},
-
-
-  {name:"Шэдоухарт", src:"Baldur's Gate 3", cat:"games", subcat:"RPG", icon:"🌑", classId:"cleric", raceId:"halfelf", align:"Нейтрально-нейтральный", backstory:"secret"},
-
-
-  {name:"Карлах", src:"Baldur's Gate 3", cat:"games", subcat:"RPG", icon:"🔥", classId:"barbarian", raceId:"tiefling", align:"Хаотично-добрый", backstory:"loss"},
-
-
-  {name:"Солид Снейк", src:"Metal Gear", cat:"games", subcat:"Шутер/тактика", icon:"📦", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"duty"},
-
-
-  {name:"Джилл Валентайн", src:"Resident Evil", cat:"games", subcat:"Шутер/тактика", icon:"🧟", classId:"ranger", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-  {name:"Элой", src:"Horizon", cat:"games", subcat:"RPG", icon:"🏹", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"secret"},
-
-
-  {name:"Гаррус Вакариан", src:"Mass Effect", cat:"games", subcat:"RPG", icon:"🎯", classId:"ranger", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-
-
-
-  // ===== Мультфильмы =====
-
-
-  {name:"Моана", src:"Моана", cat:"cartoons", subcat:"Disney/семейные", icon:"🌊", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"road"},
-
-
-  {name:"Мулан", src:"Мулан", cat:"cartoons", subcat:"Disney/семейные", icon:"🐉", classId:"fighter", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-  {name:"Аанг", src:"Аватар: Легенда об Аанге", cat:"cartoons", subcat:"Фэнтези", icon:"🌪️", classId:"cleric", raceId:"human", align:"Нейтрально-добрый", backstory:"oath"},
-
-
-  {name:"Зуко", src:"Аватар: Легенда об Аанге", cat:"cartoons", subcat:"Фэнтези", icon:"🔥", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"redemption"},
-
-
-  {name:"Тоф Бейфонг", src:"Аватар: Легенда об Аанге", cat:"cartoons", subcat:"Фэнтези", icon:"🪨", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"escape"},
-
-
-  {name:"Шрек", src:"Шрек", cat:"cartoons", subcat:"Disney/семейные", icon:"🧅", classId:"barbarian", raceId:"halforc", align:"Хаотично-нейтральный", backstory:"home"},
-
-
-  {name:"Фиона", src:"Шрек", cat:"cartoons", subcat:"Disney/семейные", icon:"👑", classId:"fighter", raceId:"human", align:"Хаотично-добрый", backstory:"escape"},
-
-
-  {name:"Пеппи Длинныйчулок", src:"мультфильмы/книги", cat:"cartoons", subcat:"Приключения", icon:"🧦", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"road"},
-
-
-  {name:"Хиро Хамада", src:"Город героев", cat:"cartoons", subcat:"Disney/семейные", icon:"🤖", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"loss"},
-
-
-  {name:"Эльза", src:"Холодное сердце", cat:"cartoons", subcat:"Disney/семейные", icon:"❄️", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"escape"},
-
-
-  {name:"Джим Хокинс", src:"Планета сокровищ", cat:"cartoons", subcat:"Disney/семейные", icon:"🛹", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"road"},
-
-
-
-
-
-  // ===== Комиксы и супергерои =====
-
-
-  {name:"Человек-паук", src:"Marvel", cat:"comics", subcat:"Marvel", icon:"🕷️", classId:"rogue", raceId:"human", align:"Нейтрально-добрый", backstory:"duty"},
-
-
-  {name:"Железный человек", src:"Marvel", cat:"comics", subcat:"Marvel", icon:"🤖", classId:"wizard", raceId:"human", align:"Хаотично-добрый", backstory:"mentor"},
-
-
-  {name:"Капитан Америка", src:"Marvel", cat:"comics", subcat:"Marvel", icon:"🛡️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-  {name:"Чёрная вдова", src:"Marvel", cat:"comics", subcat:"Marvel", icon:"🕸️", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"redemption"},
-
-
-  {name:"Тор", src:"Marvel / мифы", cat:"comics", subcat:"Marvel", icon:"⚡", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"duty"},
-
-
-  {name:"Локи", src:"Marvel / мифы", cat:"comics", subcat:"Marvel", icon:"🃏", classId:"rogue", raceId:"tiefling", align:"Хаотично-нейтральный", backstory:"secret"},
-
-
-  {name:"Бэтмен", src:"DC", cat:"comics", subcat:"DC", icon:"🦇", classId:"rogue", raceId:"human", align:"Законно-добрый", backstory:"revenge"},
-
-
-  {name:"Чудо-женщина", src:"DC", cat:"comics", subcat:"DC", icon:"⭐", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath"},
-
-
-  {name:"Харли Квинн", src:"DC", cat:"comics", subcat:"DC", icon:"🃏", classId:"bard", raceId:"human", align:"Хаотично-нейтральный", backstory:"escape"},
-
-
-  {name:"Хеллбой", src:"Dark Horse", cat:"comics", subcat:"Другие", icon:"🔥", classId:"barbarian", raceId:"tiefling", align:"Хаотично-добрый", backstory:"loss"},
-
-
-
-
-
-  // ===== История и мифы =====
-
-
-  {name:"Жанна д'Арк", src:"история", cat:"history", subcat:"История", icon:"⚜️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath"},
-
-
-  {name:"Робин Гуд", src:"легенда", cat:"history", subcat:"Легенды/эпос", icon:"🏹", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"rebel"},
-
-
-  {name:"Одиссей", src:"древнегреческие мифы", cat:"history", subcat:"Греческие мифы", icon:"⛵", classId:"bard", raceId:"human", align:"Хаотично-нейтральный", backstory:"road"},
-
-
-  {name:"Ахилл", src:"древнегреческие мифы", cat:"history", subcat:"Греческие мифы", icon:"🛡️", classId:"fighter", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge"},
-
-
-  {name:"Афина", src:"древнегреческие мифы", cat:"history", subcat:"Греческие мифы", icon:"🦉", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"mentor"},
-
-
-  {name:"Леонардо да Винчи", src:"история", cat:"history", subcat:"История", icon:"🔧", classId:"wizard", raceId:"gnome", align:"Нейтрально-добрый", backstory:"mentor"},
-
-
-  {name:"Король Артур", src:"легенда", cat:"history", subcat:"Легенды/эпос", icon:"⚔️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-  {name:"Мерлин", src:"легенда", cat:"history", subcat:"Легенды/эпос", icon:"🧙", classId:"wizard", raceId:"human", align:"Истинно нейтральный", backstory:"mentor"},
-
-
-  {name:"Сунь Укун", src:"китайские мифы", cat:"history", subcat:"Скандинавские/восточные мифы", icon:"🐒", classId:"rogue", raceId:"tiefling", align:"Хаотично-добрый", backstory:"rebel"},
-
-
-  {name:"Миямото Мусаси", src:"история", cat:"history", subcat:"История", icon:"🥋", classId:"fighter", raceId:"human", align:"Истинно нейтральный", backstory:"road"},
-
-
-  {name:"Клеопатра", src:"история", cat:"history", subcat:"История", icon:"🐍", classId:"bard", raceId:"human", align:"Законно-нейтральный", backstory:"duty"},
-
-
-  {name:"Будда (Сиддхартха)", src:"история/духовная традиция", cat:"history", subcat:"История", icon:"🪷", classId:"cleric", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor"},
-
-
-  {name:"Беовульф", src:"эпос", cat:"history", subcat:"Легенды/эпос", icon:"🐉", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"oath"},
-
-
-  {name:"Александр Македонский", src:"история", cat:"history", subcat:"История", icon:"🏛️", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"duty"},
-
-
-  {name:"Анубис (образ)", src:"египетские мифы", cat:"history", subcat:"Скандинавские/восточные мифы", icon:"🐺", classId:"cleric", raceId:"tiefling", align:"Законно-нейтральный", backstory:"duty"},
-
-
-  // ===== Ещё фильмы и сериалы =====
-
-
-  {name:"Джон Уэйн (ковбой-архетип)", src:"вестерны", cat:"films", subcat:"Боевик/приключения", icon:"🤠", classId:"ranger", raceId:"human", align:"Законно-нейтральный", backstory:"duty"},
-
-
-  {name:"Малдер", src:"Секретные материалы", cat:"films", subcat:"Фантастика", icon:"👽", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"secret"},
-
-
-  {name:"Джеймс Бонд", src:"007", cat:"films", subcat:"Боевик/приключения", icon:"🍸", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"duty"},
-
-
-  {name:"Майкл Скофилд", src:"Побег", cat:"films", subcat:"Боевик/приключения", icon:"🧠", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"duty"},
-
-
-
-
-
-  // ===== Ещё книги =====
-
-
-  {name:"Алиса", src:"Алиса в Стране чудес", cat:"books", subcat:"Классика", icon:"🐇", classId:"bard", raceId:"human", align:"Хаотично-добрый", backstory:"road"},
-
-
-  {name:"Дракула", src:"Брэм Стокер", cat:"books", subcat:"Классика", icon:"🦇", classId:"wizard", raceId:"tiefling", align:"Законно-злой", backstory:"secret"},
-
-
-  {name:"Виктор Франкенштейн", src:"Мэри Шелли", cat:"books", subcat:"Классика", icon:"⚡", classId:"wizard", raceId:"human", align:"Хаотично-нейтральный", backstory:"mentor"},
-
-
-  {name:"Робинзон Крузо", src:"Даниэль Дефо", cat:"books", subcat:"Классика", icon:"🏝️", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"road"},
-
-
-
-
-
-  // ===== Ещё аниме =====
-
-
-  {name:"Гоку", src:"Dragon Ball", cat:"anime", subcat:"Сёнен", icon:"🐉", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"road"},
-
-
-  {name:"Сейлор Мун", src:"Сейлор Мун", cat:"anime", subcat:"Фэнтези", icon:"🌙", classId:"paladin", raceId:"human", align:"Нейтрально-добрый", backstory:"oath"},
-
-
-  {name:"Лайт Ягами", src:"Тетрадь смерти", cat:"anime", subcat:"Сэйнэн", icon:"📓", classId:"wizard", raceId:"human", align:"Законно-злой", backstory:"secret"},
-
-
-  {name:"Кэн Канэки", src:"Токийский гуль", cat:"anime", subcat:"Сэйнэн", icon:"☕", classId:"rogue", raceId:"halfelf", align:"Хаотично-нейтральный", backstory:"loss"},
-
-
-
-
-
-  // ===== Ещё игры =====
-
-
-  {name:"Джон Марстон", src:"Red Dead Redemption", cat:"games", subcat:"Шутер/тактика", icon:"🐎", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"redemption"},
-
-
-  {name:"Трисс Меригольд", src:"The Witcher", cat:"games", subcat:"RPG", icon:"🔥", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor"},
-
-
-  {name:"Думгай (Doom Slayer)", src:"DOOM", cat:"games", subcat:"Шутер/тактика", icon:"💥", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"revenge"},
-
-
-
-
-
-  // ===== Ещё мультфильмы =====
-
-
-  {name:"Рапунцель", src:"Рапунцель", cat:"cartoons", subcat:"Disney/семейные", icon:"🌸", classId:"bard", raceId:"human", align:"Хаотично-добрый", backstory:"escape"},
-
-
-  {name:"Кунг-фу Панда (По)", src:"Кунг-фу Панда", cat:"cartoons", subcat:"Disney/семейные", icon:"🐼", classId:"cleric", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor"},
-
-
-  {name:"Хаул", src:"Ходячий замок", cat:"cartoons", subcat:"Приключения", icon:"🏰", classId:"wizard", raceId:"human", align:"Хаотично-добрый", backstory:"secret"},
-
-
-  {name:"Ашока Тано", src:"Звёздные войны (анимация)", cat:"cartoons", subcat:"Приключения", icon:"⚔️", classId:"paladin", raceId:"human", align:"Нейтрально-добрый", backstory:"rebel"},
-
-
-
-
-
-  // ===== Ещё история и мифы =====
-
-
-  {name:"Аладдин (народная сказка)", src:"1001 ночь", cat:"history", subcat:"Скандинавские/восточные мифы", icon:"🪔", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"streets"},
-
-
-  {name:"Снежная королева (архетип)", src:"сказка Андерсена", cat:"history", subcat:"Легенды/эпос", icon:"❄️", classId:"wizard", raceId:"elf", align:"Законно-нейтральный", backstory:"secret"},
-
-
-  {name:"Влад Дракула (историч.)", src:"история", cat:"history", subcat:"История", icon:"🩸", classId:"fighter", raceId:"human", align:"Законно-злой", backstory:"revenge"},
-
-
-  {name:"Гильгамеш", src:"шумерский эпос", cat:"history", subcat:"Легенды/эпос", icon:"👑", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"loss"},
-
-
-  {name:"Персей", src:"древнегреческие мифы", cat:"history", subcat:"Греческие мифы", icon:"🗡️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath"},
-
-
-  {name:"Фрейя", src:"скандинавские мифы", cat:"history", subcat:"Скандинавские/восточные мифы", icon:"💎", classId:"bard", raceId:"elf", align:"Хаотично-добрый", backstory:"secret"},
-
-
-
-
-
-  // ===== Импортировано из Wikidata (precooked, image URLs only) =====
-
-
-
-
-
-  // ===== Baked from Wikidata batch (image URLs only) =====
-
-
-
-
-
-];
+  {name:"Гермиона Грейнджер", src:"Гарри Поттер", cat:"books", subcat:"Фэнтези", icon:"📖", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D1%80%D0%BC%D0%B8%D0%BE%D0%BD%D0%B0_%D0%93%D1%80%D0%B5%D0%B9%D0%BD%D0%B4%D0%B6%D0%B5%D1%80", summary:"Умная и дисциплинированная волшебница, которая решает проблемы знаниями, подготовкой и смелостью.", traits:["интеллект","дисциплина","любознательность","верность","смелость"], why:"Волшебник/учёный заклинатель: знания, подготовка и правильные заклинания в нужный момент.", community:"Воспринимается как самый подготовленный и рациональный член команды."},
+  {name:"Геральт из Ривии", src:"Ведьмак", cat:"books", subcat:"Фэнтези", icon:"⚔️", classId:"ranger", raceId:"human", align:"Истинно нейтральный", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D1%82_%D0%B8%D0%B7_%D0%A0%D0%B8%D0%B2%D0%B8%D0%B8", summary:"Ведьмак-охотник на монстров, профессионал, который живёт дорогой и своими кодексами.", traits:["профессионализм","выживание","цинизм","мастер меча","нейтралитет"], why:"Рейнджер/охотник на чудовищ: следы, подготовка под цель, мечи и алхимия/знаки как инструменты.", community:"Воспринимается как молчаливый профессионал с моралью сложнее, чем кажется."},
+  {name:"Йеннифэр", src:"Ведьмак", cat:"books", subcat:"Фэнтези", icon:"🔮", classId:"wizard", raceId:"halfelf", align:"Хаотично-нейтральный", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%99%D0%B5%D0%BD%D0%BD%D0%B8%D1%84%D1%8D%D1%80_%D0%B8%D0%B7_%D0%92%D0%B5%D0%BD%D0%B3%D0%B5%D1%80%D0%B1%D0%B5%D1%80%D0%B3%D0%B0", summary:"Сильная и независимая чародейка с острым характером и собственной волей.", traits:["воля","магия","независимость","амбиция","острый ум"], why:"Чародей/волшебница с высоким контролем и личной мотивацией; сила идёт через характер.", community:"Воспринимается как мощная, сложная и харизматичная фигура, не подстраивающаяся под других."},
+  {name:"Д'Артаньян", src:"Три мушкетёра", cat:"books", subcat:"Классика", icon:"🤺", classId:"fighter", raceId:"human", align:"Хаотично-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%94%E2%80%99%D0%90%D1%80%D1%82%D0%B0%D0%BD%D1%8C%D1%8F%D0%BD", summary:"Молодой мушкетёр, дерзкий, верный и жаждущий приключений.", traits:["['дерзость'","'честь'","'дружба'","'меч'","'авантюра']"], why:"Воин/дуэлянт: шпага, честь и командная верность.", community:"Воспринимается как романтичный авантюрист-мушкетёр."},
+  {name:"Элизабет Беннет", src:"Гордость и предубеждение", cat:"books", subcat:"Классика", icon:"🪶", classId:"bard", raceId:"human", align:"Хаотично-добрый", backstory:"folkHero", wiki:"https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D0%B8%D0%B7%D0%B0%D0%B1%D0%B5%D1%82_%D0%91%D0%B5%D0%BD%D0%BD%D0%B5%D1%82", summary:"Остроумная и независимая героиня, которая держится собственного мнения и чувства достоинства.", traits:["['остроумие'","'независимость'","'наблюдательность'","'честность'","'гордость']"], why:"Бард социального плана: сила в слове, наблюдении и личных границах.", community:"Воспринимается как умная и живая героиня с характером."},
+  {name:"Шерлок Холмс", src:"Артур Конан Дойл", cat:"books", subcat:"Детектив/триллер", icon:"🔍", classId:"wizard", raceId:"human", align:"Законно-нейтральный", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%A8%D0%B5%D1%80%D0%BB%D0%BE%D0%BA_%D0%A5%D0%BE%D0%BB%D0%BC%D1%81", summary:"Детектив-наблюдатель, который выигрывает через дедукцию и внимание к деталям.", traits:["['дедукция'","'наблюдение'","'интеллект'","'эксцентричность'","'расследование']"], why:"Плут-следователь/волшебник знаний: расследование, логика и улики.", community:"Воспринимается как архетип гениального детектива."},
+  {name:"Лисбет Саландер", src:"Миллениум", cat:"books", subcat:"Детектив/триллер", icon:"💻", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D1%81%D0%B1%D0%B5%D1%82_%D0%A1%D0%B0%D0%BB%D0%B0%D0%BD%D0%B4%D0%B5%D1%80", summary:"Хакер-следователь с травмой прошлого, мстительная и предельно компетентная.", traits:["['хакерство'","'расследование'","'недоверие'","'месть'","'выживание']"], why:"Плут/инквизитор городского типа: взлом, расследование и жёсткая самозащита.", community:"Воспринимается как тёмная, умная и опасная защитница себя."},
+  {name:"Фродо Бэггинс", src:"Властелин колец", cat:"books", subcat:"Фэнтези", icon:"💍", classId:"rogue", raceId:"halfling", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%BE%D0%B4%D0%BE_%D0%91%D1%8D%D0%B3%D0%B3%D0%B8%D0%BD%D1%81", summary:"Обычный на вид герой, который несёт непосильную ношу благодаря стойкости и состраданию.", traits:["стойкость","сострадание","скромность","воля","вера в добро"], why:"Плут/полурослик по духу выживания: не сила, а упорство, скрытность и выдержка.", community:"Воспринимается как тихий герой, чья сила в стойкости, а не в мощи."},
+  {name:"Сэмвайс Гэмджи", src:"Властелин колец", cat:"books", subcat:"Фэнтези", icon:"🌿", classId:"cleric", raceId:"halfling", align:"Законно-добрый", backstory:"folkHero", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D1%8D%D0%BC%D0%B2%D0%B0%D0%B9%D1%81_%D0%93%D1%8D%D0%BC%D0%B4%D0%B6%D0%B8", summary:"Верный друг и опора, чья сила в заботе, простоте и невероятной стойкости.", traits:["['верность'","'забота'","'стойкость'","'скромность'","'храбрость']"], why:"Жрец/полурослик поддержки: помощь союзнику, мораль и выносливость.", community:"Воспринимается как сердце команды и тихий настоящий герой."},
+  {name:"Тиффани Болит", src:"Плоский мир", cat:"books", subcat:"Фэнтези", icon:"🧀", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%84%D1%84%D0%B0%D0%BD%D0%B8_%D0%91%D0%BE%D0%BB%D0%B8%D1%82", summary:"Молодая ведьма Плоского мира, практичная, упрямая и ответственная.", traits:["['практичность'","'воля'","'ведовство'","'ответственность'","'здравый смысл']"], why:"Ведьма/друид: народная магия, ответственность и работа головой.", community:"Воспринимается как приземлённая сильная ведьма без пафоса."},
+  {name:"Виннегар Бёртон", src:"Терри Пратчетт (мор)", cat:"books", subcat:"Фэнтези", icon:"💀", classId:"paladin", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%BE%D0%BA%D0%B2%D1%83%D0%B4_%D0%B8_%D0%9A%D0%BE", summary:"Странноватый изобретатель из Локвуда, мыслящий механизмами и нестандартными решениями.", traits:["изобретательность","эксцентричность","любознательность","техника","добродушие"], why:"Артефактор/изобретатель: создаёт устройства и решает проблемы инженерно.", community:"Запись с неточным именем- translитерацией; в ревизии лучше нормализовать на каноническое имя персонажа."},
+  {name:"Каз Беккер", src:"Шестёрка воронов", cat:"books", subcat:"Фэнтези", icon:"🃏", classId:"rogue", raceId:"human", align:"Законно-злой", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B7_%D0%91%D1%80%D0%B5%D0%BA%D0%BA%D0%B5%D1%80", summary:"Криминальный стратег и лидер банды, действующий через планы, боль и контроль.", traits:["['стратегия'","'контроль'","'травма'","'хитрость'","'лидерство']"], why:"Плут-мастермайнд: планы, аферы, уличная власть и расчёт.", community:"Воспринимается как гениальный травмированный криминальный тактик."},
+  {name:"Инеж Гафа", src:"Шестёрка воронов", cat:"books", subcat:"Фэнтези", icon:"🗡️", classId:"rogue", raceId:"human", align:"Законно-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%98%D0%BD%D0%B5%D0%B6_%D0%93%D0%B0%D1%84%D0%B0", summary:"Акробатичная шпионка и убийца с верой, ловкостью и внутренним кодексом.", traits:["['ловкость'","'вера'","'скрытность'","'верность'","'баланс']"], why:"Плут/монах: акробатика, скрытность и моральный кодекс.", community:"Воспринимается как тихая, смертельно точная и принципиальная."},
+  {name:"Кельт (Мат Котон)", src:"Колесо Времени", cat:"books", subcat:"Фэнтези", icon:"🎲", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82_%D0%9A%D0%BE%D1%83%D1%82%D0%BE%D0%BD", summary:"Авантюрист с удачей, юмором и нежеланием быть героем, который всё равно им становится.", traits:["['удача'","'авантюра'","'юмор'","'тактика'","'нежелание ответственности']"], why:"Плут/бард: удача, риск, бой и неожиданные решения.", community:"Имя в базе записано неточно; канонически это Мат Коутон/Котон."},
+  {name:"Эгир (Ранд ал'Тор)", src:"Колесо Времени", cat:"books", subcat:"Фэнтези", icon:"🌟", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D0%BD%D0%B4_%D0%B0%D0%BB%27%D0%A2%D0%BE%D1%80", summary:"Избранный герой с огромной силой и тяжёлым грузом судьбы.", traits:["['судьба'","'сила'","'ответственность'","'жертва'","'лидерство']"], why:"Паладин/колдун судьбы: большая сила и цена лидерства.", community:"Имя в базе неточное; канонически Ранд ал'Тор."},
+
+  // ===== Аниме и игры =====
+
+  {name:"Наруто Узумаки", src:"Наруто", cat:"anime", subcat:"Сёнен", icon:"🍥", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%80%D1%83%D1%82%D0%BE_%D0%A3%D0%B7%D1%83%D0%BC%D0%B0%D0%BA%D0%B8", summary:"Шумный и упрямый ниндзя, который растёт в лидера через веру в людей.", traits:["['упорство'","'энергия'","'верность'","'рост'","'лидерство']"], why:"Монах/берсерковый оттенок с харизмой: энергия, бой и упрямая воля.", community:"Воспринимается как символ упрямства, роста и веры в других."},
+  {name:"Саске Учиха", src:"Наруто", cat:"anime", subcat:"Сёнен", icon:"🌑", classId:"rogue", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D1%81%D0%BA%D0%B5_%D0%A3%D1%82%D0%B8%D1%85%D0%B0", summary:"Талантливый мститель с холодным фокусом и сложной моралью.", traits:["['талант'","'месть'","'холодность'","'независимость'","'сила']"], why:"Плут/воин или колдун тёмного оттенка: точечная сила, месть и изоляция.", community:"Воспринимается как сильный, травмированный и морально неоднозначный."},
+  {name:"Леви Аккерман", src:"Атака титанов", cat:"anime", subcat:"Сёнен", icon:"⚔️", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%B2%D0%B8_%D0%90%D0%BA%D0%BA%D0%B5%D1%80%D0%BC%D0%B0%D0%BD", summary:"Жёсткий и дисциплинированный капитан, мастер ближнего боя.", traits:["['дисциплина'","'мастерство'","'холодная голова'","'требовательность'","'скорость']"], why:"Воин/монах боевого стиля: техника, скорость и железная дисциплина.", community:"Воспринимается как предельно компетентный и суровый лидер."},
+  {name:"Микаса Аккерман", src:"Атака титанов", cat:"anime", subcat:"Сёнен", icon:"🧣", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D0%BA%D0%B0%D1%81%D0%B0_%D0%90%D0%BA%D0%BA%D0%B5%D1%80%D0%BC%D0%B0%D0%BD", summary:"Сильный и сосредоточенный боец, мотивированный защитой близких.", traits:["['лояльность'","'мастерство боя'","'хладнокровие'","'защита'","'решительность']"], why:"Воин: высокая боевая эффективность и защита своей команды.", community:"Воспринимается как один из сильнейших и самых преданных бойцов."},
+  {name:"Фрирен", src:"Провожающая в последний путь", cat:"anime", subcat:"Сёнен", icon:"✨", classId:"wizard", raceId:"elf", align:"Истинно нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%B8%D1%80%D0%B5%D0%BD", summary:"Эльфийская магичка, которая проживает долгую жизнь и учится понимать людей.", traits:["['долгая жизнь'","'магия'","'спокойствие'","'наблюдение'","'рост']"], why:"Волшебница-эльф: знание магии, дистанция времени и тихое развитие.", community:"Воспринимается как спокойный, глубокий образ о времени и памяти."},
+  {name:"Эдвард Элрик", src:"Стальной алхимик", cat:"anime", subcat:"Фэнтези", icon:"⚙️", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%AD%D0%B4%D0%B2%D0%B0%D1%80%D0%B4_%D0%AD%D0%BB%D1%80%D0%B8%D0%BA", summary:"Гениальный молодой алхимик, вспыльчивый, но преданный и упорный.", traits:["['интеллект'","'упорство'","'импульс'","'верность'","'алхимия']"], why:"Артефактор/интеллектуальный боец: наука/алхимия плюс прямой бой.", community:"Воспринимается как талантливый, горячий, но глубоко человечный герой."},
+  {name:"Сайтама", src:"Ванпанчмен", cat:"anime", subcat:"Сёнен", icon:"👊", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"folkHero", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%B9%D1%82%D0%B0%D0%BC%D0%B0_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Герой, который стал слишком сильным и ищет смысл в скуке и простоте.", traits:["['сила'","'простота'","'скука'","'ирония'","'поиск смысла']"], why:"Воин/монах с комедийным гипер-уровнем: физическая мощь при простом характере.", community:"Воспринимается как пародия на сверхгероя и образ экзистенциальной скуки."},
+  {name:"Мотоко Кусанаги", src:"Призрак в доспехах", cat:"anime", subcat:"Сэйнэн", icon:"🦾", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%82%D0%BE%D0%BA%D0%BE_%D0%9A%D1%83%D1%81%D0%B0%D0%BD%D0%B0%D0%B3%D0%B8", summary:"Кибернетический лидер спецотряда, сочетающий тактику, философию и силу.", traits:["['тактика'","'кибернетика'","'хладнокровие'","'лидерство'","'идентичность']"], why:"Артефактор/воин-тактик: технологии, командование и точные операции.", community:"Воспринимается как холодный профессионал с философской глубиной."},
+  {name:"Спайк Шпигель", src:"Ковбой Бибоп", cat:"anime", subcat:"Сэйнэн", icon:"🚬", classId:"rogue", raceId:"human", align:"Хаотично-нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B0%D0%B9%D0%BA_%D0%A8%D0%BF%D0%B8%D0%B3%D0%B5%D0%BB%D1%8C", summary:"Охотник за головами с прошлым в преступном мире, спокойный и смертоносный.", traits:["['хладнокровие'","'прошлое'","'мастер боя'","'импровизация'","'меланхолия']"], why:"Плут/воин: быстрый бой, уличная смекалка и жизнь на грани закона.", community:"Воспринимается как крутой, уставший от прошлого антигерой."},
+  {name:"Вайолет Эвергарден", src:"Вайолет Эвергарден", cat:"anime", subcat:"Сэйнэн", icon:"💌", classId:"fighter", raceId:"human", align:"Законно-добрый", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%92%D0%B0%D0%B9%D0%BE%D0%BB%D0%B5%D1%82_%D0%AD%D0%B2%D0%B5%D1%80%D0%B3%D0%B0%D1%80%D0%B4%D0%B5%D0%BD", summary:"Бывший солдат, который учится понимать эмоции и человеческие слова.", traits:["['дисциплина'","'рост'","'эмпатия'","'травма'","'служба']"], why:"Воин, переходящий в барда/поддержку: от приказов к пониманию людей.", community:"Воспринимается как тонкий образ восстановления после войны."},
+  {name:"Луффи", src:"One Piece", cat:"anime", subcat:"Сёнен", icon:"🏴‍☠️", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%BA%D0%B8_%D0%94._%D0%9B%D1%83%D1%84%D1%84%D0%B8", summary:"Сверхупрямый капитан-пират, который идёт вперёд ради свободы и друзей.", traits:["['свобода'","'упорство'","'верность'","'оптимизм'","'лидерство']"], why:"Монах/берсерк с харизмой: тело как оружие, воля и лидерство.", community:"Воспринимается как воплощение свободы и упрямой доброты."},
+  {name:"Сандзиро (Зоро)", src:"One Piece", cat:"anime", subcat:"Сёнен", icon:"⚔️", classId:"fighter", raceId:"human", align:"Хаотично-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B0_%D0%97%D0%BE%D1%80%D0%BE", summary:"Мечник, одержимый силой, честью и обещанием стать лучшим.", traits:["['меч'","'дисциплина'","'верность'","'выносливость'","'простота']"], why:"Воин/мастер клинка: тренировка, дуэли и преданность капитану.", community:"Имя в базе искажено; канонически Ророноа Зоро."},
+  {name:"Лара Крофт", src:"Tomb Raider", cat:"games", subcat:"Action/Adventure", icon:"🏛️", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D1%80%D0%B0_%D0%9A%D1%80%D0%BE%D1%84%D1%82", summary:"Исследовательница руин и искательница приключений, сочетающая интеллект и физическую подготовку.", traits:["['исследование'","'ловкость'","'смелость'","'интеллект'","'выживание']"], why:"Плут/рейнджер: ловушки, акробатика, разведка и работа в древних руинах.", community:"Воспринимается как символ археологического приключения и самостоятельности."},
+  {name:"Кратос", src:"God of War", cat:"games", subcat:"Action/Adventure", icon:"🪓", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B0%D1%82%D0%BE%D1%81_(God_of_War)", summary:"Воин с разрушительным прошлым, который учится быть отцом и сдерживать ярость.", traits:["['ярость'","'сила'","'травма'","'отцовство'","'сдержанность']"], why:"Варвар/воин: мощь и гнев, но с развитием в контролируемую силу.", community:"Воспринимается как символ ярости, превращающейся в ответственность."},
+  {name:"Линк", src:"The Legend of Zelda", cat:"games", subcat:"RPG", icon:"🗡️", classId:"paladin", raceId:"elf", align:"Законно-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%BA_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Молчаливый герой приключения, исследующий мир, храмы и опасности.", traits:["['приключение'","'смелость'","'исследование'","'меч'","'выносливость']"], why:"Воин/рейнджер приключения: меч, инструменты, храмы и исследования.", community:"Воспринимается как классический герой фэнтези-приключения."},
+  {name:"Цири", src:"The Witcher 3", cat:"games", subcat:"RPG", icon:"🌪️", classId:"ranger", raceId:"human", align:"Хаотично-добрый", backstory:"escape", wiki:"https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%80%D0%B8", summary:"Наследница с опасной силой, которая учится выживать, драться и выбирать свой путь.", traits:["['судьба'","'выживание'","'меч'","'сила'","'независимость']"], why:"Воин/колдун (эльдрич-рыцарь): клинок плюс врождённая необычная сила.", community:"Воспринимается как упрямая героиня пути и взросления под давлением судьбы."},
+  {name:"Астарион", src:"Baldur's Gate 3", cat:"games", subcat:"RPG", icon:"🩸", classId:"rogue", raceId:"elf", align:"Хаотично-нейтральный", backstory:"escape", wiki:"https://en.wikipedia.org/wiki/Astarion", summary:"Вампир-плут, выживший через манипуляцию, обаяние и жестокую свободу.", traits:["['обаяние'","'выживание'","'цинизм'","'травма'","'хищность']"], why:"Плут/вампирский архетип: скрытность, социальная игра и личная тьма.", community:"Воспринимается как остроумный, опасный и травмированный фаворит фанатов."},
+  {name:"Гейл", src:"Baldur's Gate 3", cat:"games", subcat:"RPG", icon:"📚", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://en.wikipedia.org/wiki/Gale_(Baldur%27s_Gate)", summary:"Амбициозный волшебник, который любит знания, магию и драму.", traits:["['магия'","'интеллект'","'амбиция'","'саморефлексия'","'драма']"], why:"Волшебник: знания, заклинания и рискованная тяга к силе.", community:"Воспринимается как умный, разговорчивый и немного трагичный маг."},
+  {name:"Шэдоухарт", src:"Baldur's Gate 3", cat:"games", subcat:"RPG", icon:"🌑", classId:"cleric", raceId:"halfelf", align:"Нейтрально-нейтральный", backstory:"secret", wiki:"https://en.wikipedia.org/wiki/Shadowheart", summary:"Жрица с тайной, внутренним конфликтом и путь к собственной вере.", traits:["['тайна'","'вера'","'внутренний конфликт'","'защита'","'цинизм']"], why:"Жрец: вера, поддержка/проклятия и личная духовная драма.", community:"Воспринимается как скрытная компаньонка с сильной личной аркой."},
+  {name:"Карлах", src:"Baldur's Gate 3", cat:"games", subcat:"RPG", icon:"🔥", classId:"barbarian", raceId:"tiefling", align:"Хаотично-добрый", backstory:"loss", wiki:"https://en.wikipedia.org/wiki/Karlach_(Baldur%27s_Gate)", summary:"Сердечная воительница с адским прошлым, яркая, прямая и очень живая.", traits:["['сердце'","'ярость'","'прямота'","'свобода'","'стойкость']"], why:"Варвар: огнённая ярость, прямой бой и эмоциональная честность.", community:"Воспринимается как тёплый и громкий фаворит-компаньон."},
+  {name:"Солид Снейк", src:"Metal Gear", cat:"games", subcat:"Шутер/тактика", icon:"📦", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BB%D0%B8%D0%B4_%D0%A1%D0%BD%D0%B5%D0%B9%D0%BA", summary:"Скрытный спецагент, мастер проникновения и тактических операций.", traits:["['скрытность'","'тактика'","'дисциплина'","'выживание'","'хладнокровие']"], why:"Плут/рейнджер: стелс, разведка, работа в одиночку и точечные удары.", community:"Воспринимается как икона стелс-героя."},
+  {name:"Джилл Валентайн", src:"Resident Evil", cat:"games", subcat:"Шутер/тактика", icon:"🧟", classId:"ranger", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B8%D0%BB%D0%BB_%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B0%D0%B9%D0%BD", summary:"Спецназовец и выживальщица в зомби-катастрофах, умеющая держать нервы под давлением.", traits:["['выживание'","'дисциплина'","'хладнокровие'","'оружие'","'стойкость']"], why:"Рейнджер/воин: тактика, ресурсы и бой против монстров.", community:"Воспринимается как надёжная героиня survival horror."},
+  {name:"Элой", src:"Horizon", cat:"games", subcat:"RPG", icon:"🏹", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D0%BE%D0%B9", summary:"Охотница и исследовательница мира машин, любознательная и независимая.", traits:["['любознательность'","'охота'","'выживание'","'независимость'","'техника']"], why:"Рейнджер: лук, охота на монстров/машин, исследование дикой среды.", community:"Воспринимается как умная и практичная исследовательница."},
+  {name:"Гаррус Вакариан", src:"Mass Effect", cat:"games", subcat:"RPG", icon:"🎯", classId:"ranger", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%B0%D1%80%D1%80%D1%83%D1%81_%D0%92%D0%B0%D0%BA%D0%B0%D1%80%D0%B8%D0%B0%D0%BD", summary:"Тактик и снайпер, который верит в дело, но готов действовать вне правил.", traits:["['тактика'","'лояльность'","'снайпер'","'справедливость'","'калибровка']"], why:"Рейнджер/воин: дальний бой, тактика и командная работа.", community:"Воспринимается как надёжный друг и прагматичный идеалист."},
+
+  // ===== Мультфильмы, комиксы и супергерои =====
+
+  {name:"Моана", src:"Моана", cat:"cartoons", subcat:"Disney/семейные", icon:"🌊", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B0%D0%BD%D0%B0_(%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)", summary:"Исследовательница и лидер, которая идёт в море ради своего народа.", traits:["['путешествие'","'лидерство'","'любопытство'","'смелость'","'долг']"], why:"Бард/следопыт по духу: путь, зов приключения и связь с морем/миром.", community:"Воспринимается как светлая героиня пути и ответственности."},
+  {name:"Мулан", src:"Мулан", cat:"cartoons", subcat:"Disney/семейные", icon:"🐉", classId:"fighter", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A5%D1%83%D0%B0_%D0%9C%D1%83%D0%BB%D0%B0%D0%BD", summary:"Героиня, которая берёт на себя риск и долг ради семьи, проявляя смелость и хитрость.", traits:["['долг'","'смелость'","'маскировка'","'решительность'","'рост']"], why:"Воин/плутовый оттенок: дисциплина, маска и выбор действовать вопреки ожиданиям.", community:"Воспринимается как символ храбрости и самоопределения."},
+  {name:"Аанг", src:"Аватар: Легенда об Аанге", cat:"cartoons", subcat:"Фэнтези", icon:"🌪️", classId:"cleric", raceId:"human", align:"Нейтрально-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D0%B0%D0%BD%D0%B3", summary:"Добрый и свободолюбивый Аватар, который ищет ненасильственный путь.", traits:["['свобода'","'эмпатия'","'духовность'","'ответственность'","'мир']"], why:"Монах: движение, дух, баланс и избегание лишней жестокости.", community:"Воспринимается как тёплый герой, который не хочет терять себя ради победы."},
+  {name:"Зуко", src:"Аватар: Легенда об Аанге", cat:"cartoons", subcat:"Фэнтези", icon:"🔥", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"redemption", wiki:"https://ru.wikipedia.org/wiki/%D0%97%D1%83%D0%BA%D0%BE", summary:"Конфликтный принц в изгнании, ищущий честь и своё место.", traits:["['честь'","'конфликт'","'рост'","'упорство'","'огонь']"], why:"Воин/паладин в поиске клятвы: дисциплина, клинок/огонь и моральная дуга.", community:"Воспринимается как один из лучших примеров арки искупления."},
+  {name:"Тоф Бейфонг", src:"Аватар: Легенда об Аанге", cat:"cartoons", subcat:"Фэнтези", icon:"🪨", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"escape", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D1%84_%D0%91%D0%B5%D0%B9%D1%84%D0%BE%D0%BD%D0%B3", summary:"Грубая, независимая и невероятно талантливая мастер земли.", traits:["['независимость'","'мастерство'","'прямота'","'сила'","'бунт']"], why:"Монах/боец контроля поля: чувство среды и уникальный стиль боя.", community:"Воспринимается как дерзкая и неподражаемая мастер."},
+  {name:"Шрек", src:"Шрек", cat:"cartoons", subcat:"Disney/семейные", icon:"🧅", classId:"barbarian", raceId:"halforc", align:"Хаотично-нейтральный", backstory:"folkHero", wiki:"https://ru.wikipedia.org/wiki/%D0%A8%D1%80%D0%B5%D0%BA_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Грубоватый одиночка с добрым сердцем, который защищает своё пространство и близких.", traits:["['одиночка'","'грубая доброта'","'сила'","'границы'","'верность']"], why:"Варвар/воин: прямота, физическая сила и защита своей территории.", community:"Воспринимается как неуклюжий, но искренний герой."},
+  {name:"Фиона", src:"Шрек", cat:"cartoons", subcat:"Disney/семейные", icon:"👑", classId:"fighter", raceId:"human", align:"Хаотично-добрый", backstory:"escape", wiki:"https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B5%D1%81%D1%81%D0%B0_%D0%A4%D0%B8%D0%BE%D0%BD%D0%B0", summary:"Принцесса, ломает сказочный шаблон: дерётся сама и принимает свою природу.", traits:["['самостоятельность'","'сила'","'ирония'","'принятие себя'","'боевой дух']"], why:"Воин/варвар с королевским фоном: рукопашный бой и бунт против шаблона.", community:"Воспринимается как анти-шаблонная принцесса."},
+  {name:"Пеппи Длинныйчулок", src:"мультфильмы/книги", cat:"cartoons", subcat:"Приключения", icon:"🧦", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D0%BF%D0%BF%D0%B8_%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D1%8B%D0%B9%D1%87%D1%83%D0%BB%D0%BE%D0%BA", summary:"Анархичная и свободная девочка с невероятной силой и фантазией.", traits:["['свобода'","'озорство'","'сила'","'фантазия'","'независимость']"], why:"Варвар/трикстер: физическая сила и полный отказ от скучных правил.", community:"Воспринимается как символ детской свободы."},
+  {name:"Хиро Хамада", src:"Город героев", cat:"cartoons", subcat:"Disney/семейные", icon:"🤖", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D1%80%D0%BE%D0%B4_%D0%B3%D0%B5%D1%80%D0%BE%D0%B5%D0%B2", summary:"Юный изобретатель, который превращает боль и ум в героическое действие.", traits:["['изобретательность'","'интеллект'","'рост'","'дружба'","'технологии']"], why:"Артефактор: роботы, гаджеты и инженерные решения.", community:"Имя привязано к фильму; в ревизии лучше хранить явную ссылку на персонажа."},
+  {name:"Эльза", src:"Холодное сердце", cat:"cartoons", subcat:"Disney/семейные", icon:"❄️", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"escape", wiki:"https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D1%8C%D0%B7%D0%B0_(Disney)", summary:"Магический персонаж, который учится принимать свою силу и не бояться себя.", traits:["['магия'","'изоляция'","'самопринятие'","'сила'","'контроль']"], why:"Чародей: врождённая магия, которую нужно понять и принять.", community:"Воспринимается как символ принятия себя и силы, которая пугала."},
+  {name:"Джим Хокинс", src:"Планета сокровищ", cat:"cartoons", subcat:"Disney/семейные", icon:"🛹", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B8%D0%BC_%D0%A5%D0%BE%D0%BA%D0%B8%D0%BD%D1%81", summary:"Подросток-авантюрист, который ввязывается в пиратскую историю и взрослеет.", traits:["['авантюра'","'рост'","'любопытство'","'смелость'","'море']"], why:"Плут/исследователь: карта, риск, путешествие и взросление.", community:"Воспринимается как классический подростковый герой приключения."},
+  {name:"Человек-паук", src:"Marvel", cat:"comics", subcat:"Marvel", icon:"🕷️", classId:"rogue", raceId:"human", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A7%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA-%D0%BF%D0%B0%D1%83%D0%BA", summary:"Герой соседского масштаба, который совмещает юмор, вину и ответственность.", traits:["['ответственность'","'юмор'","'ловкость'","'жертвенность'","'забота']"], why:"Плут/монах по мобильности: ловкость, паутина/движение и защита людей.", community:"Воспринимается как самый «человечный» супергерой."},
+  {name:"Железный человек", src:"Marvel", cat:"comics", subcat:"Marvel", icon:"🤖", classId:"wizard", raceId:"human", align:"Хаотично-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D1%8B%D0%B9_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA", summary:"Гениальный изобретатель и шоумен, который закрывает уязвимость бронёй и идеями.", traits:["['интеллект'","'изобретения'","'эго'","'харизма'","'ответственность']"], why:"Артефактор: броня, гаджеты и инженерные решения.", community:"Воспринимается как харизматичный гений с дефектами и ростом."},
+  {name:"Капитан Америка", src:"Marvel", cat:"comics", subcat:"Marvel", icon:"🛡️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BD_%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B0", summary:"Солдат-идеалист, который держится морального компаса и защищает команду.", traits:["['мораль'","'лидерство'","'долг'","'защита'","'стойкость']"], why:"Паладин/воин: щит, фронт и принципиальность.", community:"Воспринимается как символ моральной устойчивости."},
+  {name:"Чёрная вдова", src:"Marvel", cat:"comics", subcat:"Marvel", icon:"🕸️", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"redemption", wiki:"https://ru.wikipedia.org/wiki/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F_%D0%B2%D0%B4%D0%BE%D0%B2%D0%B0_(Marvel_Comics)", summary:"Шпионка и боец, умеющая менять роли, проникать и выживать.", traits:["['шпионаж'","'скрытность'","'адаптация'","'манипуляция'","'боец']"], why:"Плут: скрытность, социальная инженерия и точный бой.", community:"Воспринимается как опасный профессионал с травмированным прошлым."},
+  {name:"Тор", src:"Marvel / мифы", cat:"comics", subcat:"Marvel", icon:"⚡", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D1%80_(Marvel_Comics)", summary:"Бог-громовержец, сочетающий силу, честь и эмоциональную прямоту.", traits:["['сила'","'честь'","'гром'","'импульс'","'героизм']"], why:"Паладин/жрец бури или воин с божественной силой: молот, гром, клятва.", community:"Воспринимается как могучий, но эмоционально живой герой."},
+  {name:"Локи", src:"Marvel / мифы", cat:"comics", subcat:"Marvel", icon:"🃏", classId:"rogue", raceId:"tiefling", align:"Хаотично-нейтральный", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%BE%D0%BA%D0%B8_(Marvel_Comics)", summary:"Трикстер, мастер обмана, масок и неоднозначных союзов.", traits:["['обман'","'хитрость'","'харизма'","'хаос'","'двойственность']"], why:"Плут/бард/колдун-трикстер: иллюзии, манипуляции и смена ролей.", community:"Воспринимается как обаятельный обманщик с глубиной и непредсказуемостью."},
+  {name:"Бэтмен", src:"DC", cat:"comics", subcat:"DC", icon:"🦇", classId:"rogue", raceId:"human", align:"Законно-добрый", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%91%D1%8D%D1%82%D0%BC%D0%B5%D0%BD", summary:"Мститель-детектив, использующий подготовку, страх и технологии вместо сверхсил.", traits:["['подготовка'","'расследование'","'воля'","'технологии'","'контроль']"], why:"Плут/воин-детектив: расследование, гаджеты, стелс и дисциплина.", community:"Воспринимается как символ подготовки и мрачной решимости."},
+  {name:"Чудо-женщина", src:"DC", cat:"comics", subcat:"DC", icon:"⭐", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%A7%D1%83%D0%B4%D0%BE-%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD%D0%B0", summary:"Воительница и защитница, сочетающая силу с состраданием и идеалами.", traits:["['идеалы'","'сила'","'защита'","'честность'","'сострадание']"], why:"Паладин: клятва, бой и вера в добро.", community:"Воспринимается как героиня силы и сострадания."},
+  {name:"Харли Квинн", src:"DC", cat:"comics", subcat:"DC", icon:"🃏", classId:"bard", raceId:"human", align:"Хаотично-нейтральный", backstory:"escape", wiki:"https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D1%80%D0%BB%D0%B8_%D0%9A%D0%B2%D0%B8%D0%BD%D0%BD", summary:"Хаотичная и яркая антигероиня, балансирующая между безумием, юмором и болью.", traits:["['хаос'","'харизма'","'импульс'","'травма'","'непредсказуемость']"], why:"Плут/бард хаотичный: трюки, обаяние и опасная непредсказуемость.", community:"Воспринимается как трагикомичный хаотичный персонаж."},
+  {name:"Хеллбой", src:"Dark Horse", cat:"comics", subcat:"Другие", icon:"🔥", classId:"barbarian", raceId:"tiefling", align:"Хаотично-добрый", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D0%BB%D0%BB%D0%B1%D0%BE%D0%B9", summary:"Демон, который выбирает быть героем и охотником на нечисть.", traits:["['монструозность'","'долг'","'сухой юмор'","'сила'","'бунт против судьбы']"], why:"Кровавый охотник/воин: охота на монстров, физическая мощь и моральный выбор.", community:"Воспринимается как грубый, но сердечный охотник на нечисть."},
+
+  // ===== История, легенды и мифы =====
+
+  {name:"Жанна д'Арк", src:"история", cat:"history", subcat:"История", icon:"⚜️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%96%D0%B0%D0%BD%D0%BD%D0%B0_%D0%B4%E2%80%99%D0%90%D1%80%D0%BA", summary:"Воодушевляющая воительница и символ веры, ведущая людей за собой.", traits:["['вера'","'мужество'","'лидерство'","'жертва'","'миссия']"], why:"Паладин: клятва, вера и лидерство в бою.", community:"Воспринимается как святая/героическая фигура долга и веры."},
+  {name:"Робин Гуд", src:"легенда", cat:"history", subcat:"Легенды/эпос", icon:"🏹", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"rebel", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D0%B1%D0%B8%D0%BD_%D0%93%D1%83%D0%B4", summary:"Легендарный лучник-разбойник, который крадёт у богатых ради справедливости.", traits:["['лук'","'бунт'","'справедливость'","'скрытность'","'харизма']"], why:"Плут/рейнджер: лук, засады, лес и народная справедливость.", community:"Воспринимается как народный герой-мятежник."},
+  {name:"Одиссей", src:"древнегреческие мифы", cat:"history", subcat:"Греческие мифы", icon:"⛵", classId:"bard", raceId:"human", align:"Хаотично-нейтральный", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%9E%D0%B4%D0%B8%D1%81%D1%81%D0%B5%D0%B9", summary:"Хитроумный герой долгого пути домой, побеждающий умом и выдержкой.", traits:["['хитрость'","'выносливость'","'путешествие'","'ум'","'лидерство']"], why:"Бард/плут-стратег: хитрость, речь, выживание в долгом пути.", community:"Воспринимается как символ хитроумия и возвращения."},
+  {name:"Ахилл", src:"древнегреческие мифы", cat:"history", subcat:"Греческие мифы", icon:"🛡️", classId:"fighter", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D1%85%D0%B8%D0%BB%D0%BB%D0%B5%D1%81", summary:"Величайший воин с яростью, славой и трагической уязвимостью.", traits:["['слава'","'ярость'","'мастерство боя'","'гордость'","'трагедия']"], why:"Воин/варвар: ближний бой, ярость и личная честь.", community:"Воспринимается как архетип великого, но опасно гордого героя."},
+  {name:"Афина", src:"древнегреческие мифы", cat:"history", subcat:"Греческие мифы", icon:"🦉", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D1%84%D0%B8%D0%BD%D0%B0", summary:"Богиня мудрости и войны, сочетающая стратегию и справедливость.", traits:["['мудрость'","'стратегия'","'справедливость'","'защита'","'хладнокровие']"], why:"Жрец/паладин мудрости: стратегия, защита города и моральный порядок.", community:"Воспринимается как богиня умной войны, а не слепой ярости."},
+  {name:"Леонардо да Винчи", src:"история", cat:"history", subcat:"История", icon:"🔧", classId:"wizard", raceId:"gnome", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%BE%D0%BD%D0%B0%D1%80%D0%B4%D0%BE_%D0%B4%D0%B0_%D0%92%D0%B8%D0%BD%D1%87%D0%B8", summary:"Универсальный изобретатель и художник, движимый любопытством и наблюдением.", traits:["['изобретательность'","'любознательность'","'искусство'","'наблюдение'","'универсальность']"], why:"Артефактор/волшебник знаний: изобретения, схемы и эксперименты.", community:"Воспринимается как архетип универсального гения."},
+  {name:"Король Артур", src:"легенда", cat:"history", subcat:"Легенды/эпос", icon:"⚔️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D1%8C_%D0%90%D1%80%D1%82%D1%83%D1%80", summary:"Легендарный король-лидер, объединяющий рыцарей вокруг идеала и долга.", traits:["['лидерство'","'честь'","'легенда'","'долг'","'единство']"], why:"Паладин/воин-лидер: клятва, корона и рыцарский кодекс.", community:"Воспринимается как архетип идеального короля-рыцаря."},
+  {name:"Мерлин", src:"легенда", cat:"history", subcat:"Легенды/эпос", icon:"🧙", classId:"wizard", raceId:"human", align:"Истинно нейтральный", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%80%D0%BB%D0%B8%D0%BD", summary:"Легендарный волшебник-наставник и советник короля.", traits:["['магия'","'наставничество'","'тайна'","'мудрость'","'пророчество']"], why:"Волшебник: знание, пророчество и поддержка героя.", community:"Воспринимается как архетип придворного мага-наставника."},
+  {name:"Сунь Укун", src:"китайские мифы", cat:"history", subcat:"Скандинавские/восточные мифы", icon:"🐒", classId:"rogue", raceId:"tiefling", align:"Хаотично-добрый", backstory:"rebel", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D0%BD%D1%8C_%D0%A3%D0%BA%D1%83%D0%BD", summary:"Трикстер и воин-обезьяна, неудержимый, хитрый и сверхсильный.", traits:["['хитрость'","'озорство'","'сила'","'магия'","'бунт']"], why:"Монах/плут с мифической силой: акробатика, посох и трюки.", community:"Воспринимается как хаотичный мифический герой-трикстер."},
+  {name:"Миямото Мусаси", src:"история", cat:"history", subcat:"История", icon:"🥋", classId:"fighter", raceId:"human", align:"Истинно нейтральный", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D1%8F%D0%BC%D0%BE%D1%82%D0%BE_%D0%9C%D1%83%D1%81%D0%B0%D1%81%D0%B8", summary:"Легендарный мечник, путь которого построен на дисциплине и мастерстве.", traits:["['мастерство меча'","'дисциплина'","'путь'","'саморазвитие'","'фокус']"], why:"Воин/монах клинка: техника, дуэль и постоянная практика.", community:"Воспринимается как символ мастерства и пути воина."},
+  {name:"Клеопатра", src:"история", cat:"history", subcat:"История", icon:"🐍", classId:"bard", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D0%BB%D0%B5%D0%BE%D0%BF%D0%B0%D1%82%D1%80%D0%B0", summary:"Правительница и дипломат, опиравшаяся на интеллект, образ и власть.", traits:["['дипломатия'","'интеллект'","'власть'","'харизма'","'политика']"], why:"Бард/дипломат: влияние, язык, союз и управление образом.", community:"Воспринимается как умная политическая игрока, а не просто символ красоты."},
+  {name:"Будда (Сиддхартха)", src:"история/духовная традиция", cat:"history", subcat:"История", icon:"🪷", classId:"cleric", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%91%D1%83%D0%B4%D0%B4%D0%B0_%D0%A8%D0%B0%D0%BA%D1%8C%D1%8F%D0%BC%D1%83%D0%BD%D0%B8", summary:"Духовный учитель, идущий через осознание, сострадание и дисциплину.", traits:["['осознанность'","'сострадание'","'дисциплина'","'учение'","'мир']"], why:"Монах: внутренняя дисциплина, духовный путь и сострадание.", community:"Историко-религиозная фигура; использовать уважительно и без косплейной упрощённости."},
+  {name:"Беовульф", src:"эпос", cat:"history", subcat:"Легенды/эпос", icon:"🐉", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BE%D0%B2%D1%83%D0%BB%D1%8C%D1%84_(%D0%BC%D0%B8%D1%84%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F)", summary:"Герой-воин, который бросает вызов чудовищам ради славы и долга.", traits:["['героизм'","'сила'","'охота на монстров'","'слава'","'смелость']"], why:"Воин/варвар: поединки с монстрами и физическая мощь.", community:"Воспринимается как эпический герой-убийца чудовищ."},
+  {name:"Александр Македонский", src:"история", cat:"history", subcat:"История", icon:"🏛️", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D1%81%D0%BA%D0%B8%D0%B9", summary:"Полководец и завоеватель, мыслящий масштабно и ведущий за собой армии.", traits:["['стратегия'","'амбции'","'лидерство'","'риск'","'харизма']"], why:"Воин/полководец (капитан): стратегия, командование и личная смелость.", community:"Воспринимается как гениальный, но опасно амбициозный лидер."},
+  {name:"Анубис (образ)", src:"египетские мифы", cat:"history", subcat:"Скандинавские/восточные мифы", icon:"🐺", classId:"cleric", raceId:"tiefling", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D1%83%D0%B1%D0%B8%D1%81", summary:"Божественный образ, связанный с переходом, смертью и ритуалом.", traits:["['ритуал'","'смерть'","'переход'","'тайна'","'порядок']"], why:"Жрец/друид ритуала: порог между мирами, обряды и порядок.", community:"Это мифологический образ, а не персонаж одного сюжета; пометка для ревизии."},
+
+  // ===== Фильмы и сериалы =====
+
+  {name:"Джон Уэйн (ковбой-архетип)", src:"вестерны", cat:"films", subcat:"Боевик/приключения", icon:"🤠", classId:"ranger", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A3%D1%8D%D0%B9%D0%BD,_%D0%94%D0%B6%D0%BE%D0%BD", summary:"Собирательный ковбой-образ: прямой, суровый, с личным кодексом фронтира.", traits:["['фронтир'","'кодекс'","'суровость'","'независимость'","'стрельба']"], why:"Рейнджер/воин Дикого Запада: дорога, оружие и личный кодекс.", community:"Это скорее экранный архетип, чем один канонический персонаж; в ревизии лучше заменить на конкретного героя."},
+  {name:"Малдер", src:"Секретные материалы", cat:"films", subcat:"Фантастика", icon:"👽", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%A4%D0%BE%D0%BA%D1%81_%D0%9C%D0%B0%D0%BB%D0%B4%D0%B5%D1%80", summary:"Следователь, который верит в необъяснимое и ищет правду вопреки системе.", traits:["['вера в тайное'","'расследование'","'одержимость'","'интуиция'","'упрямство']"], why:"Рейнджер-следователь/инквизитор: поиск аномалий и личная миссия.", community:"Воспринимается как интуитивный охотник за истиной."},
+  {name:"Джеймс Бонд", src:"007", cat:"films", subcat:"Боевик/приключения", icon:"🍸", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B5%D0%B9%D0%BC%D1%81_%D0%91%D0%BE%D0%BD%D0%B4", summary:"Агент под прикрытием, работающий через стиль, риск и точные операции.", traits:["['шпионаж'","'шарм'","'риск'","'профессионализм'","'импровизация']"], why:"Плут/бард-оперативник: проникновение, светская маска и боевые навыки.", community:"Воспринимается как глянцевый архетип суперагента."},
+  {name:"Майкл Скофилд", src:"Побег", cat:"films", subcat:"Боевик/приключения", icon:"🧠", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%B9%D0%BA%D0%BB_%D0%A1%D0%BA%D0%BE%D1%84%D0%B8%D0%BB%D0%B4", summary:"Инженер-стратег, который решает проблемы через планирование и жертву.", traits:["['планирование'","'интеллект'","'жертва'","'хладнокровие'","'преданность']"], why:"Артефактор/мастермайнд: схемы, подготовка и многоходовые планы.", community:"Воспринимается как холодный стратег ради близкого человека."},
+
+  // ===== Книги =====
+
+  {name:"Алиса", src:"Алиса в Стране чудес", cat:"books", subcat:"Классика", icon:"🐇", classId:"bard", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B8%D1%81%D0%B0_(Resident_Evil)", summary:"Боец против корпорации и биокатастрофы, сочетающий выживание и ярость.", traits:["['выживание'","'бунт'","'боевые навыки'","'стойкость'","'анти-корпорация']"], why:"Воин/рейнджер: оружие, мутанты и выживание в катастрофе.", community:"Киноверсия; отличается от игр Resident Evil."},
+  {name:"Дракула", src:"Брэм Стокер", cat:"books", subcat:"Классика", icon:"🦇", classId:"wizard", raceId:"tiefling", align:"Законно-злой", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D1%80%D0%B0%D0%BA%D1%83%D0%BB%D0%B0", summary:"Аристократический вампир-хищник, символ ночной опасности и обаяния.", traits:["['хищность'","'обаяние'","'ночь'","'контроль'","'ужас']"], why:"Колдун/вампирский архетип: тёмная харизма, контроль и сверхъестественная угроза.", community:"Воспринимается как классический благородный монстр."},
+  {name:"Виктор Франкенштейн", src:"Мэри Шелли", cat:"books", subcat:"Классика", icon:"⚡", classId:"wizard", raceId:"human", align:"Хаотично-нейтральный", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80_%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D0%B9%D0%BD", summary:"Учёный, одержимый созданием жизни и не готовый к ответственности.", traits:["['наука'","'одержимость'","'амбиция'","'вина'","'создание']"], why:"Артефактор/алхимик: эксперимент, запретное знание и последствия.", community:"Воспринимается как трагический создатель, а не монстр."},
+  {name:"Робинзон Крузо", src:"Даниэль Дефо", cat:"books", subcat:"Классика", icon:"🏝️", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D0%B1%D0%B8%D0%BD%D0%B7%D0%BE%D0%BD_%D0%9A%D1%80%D1%83%D0%B7%D0%BE", summary:"Выживальщик, который строит жизнь и порядок из почти ничего.", traits:["['выживание'","'практичность'","'изобретательность'","'одиночество'","'терпение']"], why:"Рейнджер/выживальщик: ремесло, ресурсы, адаптация к острову.", community:"Воспринимается как символ практического выживания."},
+
+  // ===== Аниме и игры =====
+
+  {name:"Гоку", src:"Dragon Ball", cat:"anime", subcat:"Сёнен", icon:"🐉", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BD_%D0%93%D0%BE%D0%BA%D1%83", summary:"Боец, живущий тренировкой, поединком и стремлением стать сильнее.", traits:["['тренировка'","'оптимизм'","'поединок'","'сила'","'простота']"], why:"Монах/воин: бой телом, рост силы и любовь к честному поединку.", community:"Воспринимается как чистый архетип бойца-энтузиаста."},
+  {name:"Сейлор Мун", src:"Сейлор Мун", cat:"anime", subcat:"Фэнтези", icon:"🌙", classId:"paladin", raceId:"human", align:"Нейтрально-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B9%D0%BB%D0%BE%D1%80_%D0%9C%D1%83%D0%BD_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Эмоциональная героиня, которая сражается ради любви, дружбы и защиты.", traits:["['сердце'","'защита'","'дружба'","'рост'","'магия']"], why:"Жрец/паладин магического типа: защита, исцеление/свет и сила через ценности.", community:"Воспринимается как тёплая героиня, побеждающая через эмпатию и верность."},
+  {name:"Лайт Ягами", src:"Тетрадь смерти", cat:"anime", subcat:"Сэйнэн", icon:"📓", classId:"wizard", raceId:"human", align:"Законно-злой", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D0%B9%D1%82_%D0%AF%D0%B3%D0%B0%D0%BC%D0%B8", summary:"Блестящий студент, который использует силу ради контроля и «справедливости».", traits:["['интеллект'","'манипуляция'","'амбиция'","'контроль'","'гордыня']"], why:"Волшебник/мастер плана с тёмным уклоном: интеллект и контроль через правило/артефакт.", community:"Воспринимается как умный, но опасный моральный падший герой/антигерой."},
+  {name:"Кэн Канэки", src:"Токийский гуль", cat:"anime", subcat:"Сэйнэн", icon:"☕", classId:"rogue", raceId:"halfelf", align:"Хаотично-нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D1%8D%D0%BD_%D0%9A%D0%B0%D0%BD%D1%8D%D0%BA%D0%B8", summary:"Трагический герой, разрывающийся между человеческим и монструозным.", traits:["['двойственность'","'травма'","'выживание'","'боль'","'рост']"], why:"Кровавый охотник/проклятый воин: внутренняя тьма и физическая трансформация.", community:"Воспринимается как мрачный герой боли и идентичности."},
+  {name:"Джон Марстон", src:"Red Dead Redemption", cat:"games", subcat:"Шутер/тактика", icon:"🐎", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"redemption", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%BE%D0%BD_%D0%9C%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD", summary:"Бывший бандит, который пытается вырваться из прошлого ради семьи.", traits:["['искупление'","'фронтир'","'долг'","'усталость'","'стрельба']"], why:"Рейнджер/стрелок: дорога, оружие и моральный долг.", community:"Воспринимается как трагический ковбой искупления."},
+  {name:"Трисс Меригольд", src:"The Witcher", cat:"games", subcat:"RPG", icon:"🔥", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D1%81%D1%81_%D0%9C%D0%B5%D1%80%D0%B8%D0%B3%D0%BE%D0%BB%D1%8C%D0%B4", summary:"Чародейка и целительница, мягче внешне, но политически и магически сильная.", traits:["['магия'","'забота'","'дипломатия'","'хитрость'","'теплота']"], why:"Чародей/жрецовый оттенок: магия плюс забота и влияние.", community:"Воспринимается как тёплая, но не наивная волшебница."},
+  {name:"Думгай (Doom Slayer)", src:"DOOM", cat:"games", subcat:"Шутер/тактика", icon:"💥", classId:"barbarian", raceId:"human", align:"Хаотично-добрый", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D0%BB%D0%B0%D1%87_%D0%A0%D0%BE%D0%BA%D0%B0", summary:"Безмолвная ярость, направленная на уничтожение демонов.", traits:["['ярость'","'неумолимость'","'демоны'","'сила'","'фокус']"], why:"Варвар/паладин ярости: один против орд демонов, минимальный разговор.", community:"Воспринимается как чистой архетип разрушительной воли."},
+
+  // ===== Мультфильмы, комиксы и супергерои =====
+
+  {name:"Рапунцель", src:"Рапунцель", cat:"cartoons", subcat:"Disney/семейные", icon:"🌸", classId:"bard", raceId:"human", align:"Хаотично-добрый", backstory:"escape", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D0%BF%D1%83%D0%BD%D1%86%D0%B5%D0%BB%D1%8C_(%D0%94%D0%B8%D1%81%D0%BD%D0%B5%D0%B9)", summary:"Запертая, но живая и любопытная героиня, которая выбирает свободу.", traits:["['любопытство'","'оптимизм'","'творчество'","'рост'","'свобода']"], why:"Бард/друидический оттенок: творчество, связь с миром и стремление наружу.", community:"Воспринимается как солнечная, но решительная."},
+  {name:"Кунг-фу Панда (По)", src:"Кунг-фу Панда", cat:"cartoons", subcat:"Disney/семейные", icon:"🐼", classId:"cleric", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%9F%D0%BE_(%D0%9A%D1%83%D0%BD%D0%B3-%D1%84%D1%83_%D0%BF%D0%B0%D0%BD%D0%B4%D0%B0)", summary:"Неожиданный герой, который превращает доброту и упорство в мастерство.", traits:["['доброта'","'упорство'","'рост'","'юмор'","'боевое искусство']"], why:"Монах: тело, обучение и внутренняя уверенность.", community:"Воспринимается как тёплый герой неожиданного роста."},
+  {name:"Хаул", src:"Ходячий замок", cat:"cartoons", subcat:"Приключения", icon:"🏰", classId:"wizard", raceId:"human", align:"Хаотично-добрый", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D1%83%D0%BB_%D0%94%D0%B6%D0%B5%D0%BD%D0%BA%D0%B8%D0%BD%D1%81", summary:"Драматичный и талантливый волшебник, прячущий уязвимость за стилем.", traits:["['магия'","'драма'","'шарм'","'уязвимость'","'свобода']"], why:"Чародей/волшебник: сильная магия и яркая личность.", community:"Воспринимается как обаятельный, капризный и ранимый маг."},
+  {name:"Ашока Тано", src:"Звёздные войны (анимация)", cat:"cartoons", subcat:"Приключения", icon:"⚔️", classId:"paladin", raceId:"human", align:"Нейтрально-добрый", backstory:"rebel", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%BE%D0%BA%D0%B0_%D0%A2%D0%B0%D0%BD%D0%BE", summary:"Бывшая падаван, которая идёт собственным путём и сохраняет сострадание.", traits:["['путь'","'сострадание'","'меч'","'независимость'","'дисциплина']"], why:"Монах/паладин света: дисциплина, клинки и моральная независимость.", community:"Воспринимается как зрелая героиня, вышедшая за рамки ордена."},
+
+  // ===== История, легенды и мифы =====
+
+  {name:"Аладдин (народная сказка)", src:"1001 ночь", cat:"history", subcat:"Скандинавские/восточные мифы", icon:"🪔", classId:"rogue", raceId:"human", align:"Хаотично-добрый", backstory:"streets", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B0%D0%B4%D0%B4%D0%B8%D0%BD", summary:"Сказочный герой-удачник, поднимающийся из бедности через шанс и ловкость.", traits:["['удача'","'ловкость'","'приключение'","'рост'","'находчивость']"], why:"Плут: уличная смекалка и внезапный шанс.", community:"Народная версия; отличается от диснеевского персонажа."},
+  {name:"Снежная королева (архетип)", src:"сказка Андерсена", cat:"history", subcat:"Легенды/эпос", icon:"❄️", classId:"wizard", raceId:"elf", align:"Законно-нейтральный", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%BD%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0", summary:"Холодный властный образ, связанный со льдом, контролем и отчуждением.", traits:["['холод'","'контроль'","'магия льда'","'отчуждение'","'власть']"], why:"Колдун/чародей холода: власть через ледяную магию и дистанцию.", community:"Это архетип/сказочный образ, не один канонический игровой персонаж."},
+  {name:"Влад Дракула (историч.)", src:"история", cat:"history", subcat:"История", icon:"🩸", classId:"fighter", raceId:"human", align:"Законно-злой", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%92%D0%BB%D0%B0%D0%B4_III_%D0%A6%D0%B5%D0%BF%D0%B5%D1%88", summary:"Исторический воевода, ставший основой мифа о Дракуле.", traits:["['жестокость'","'власть'","'война'","'страх'","'контроль']"], why:"Воин/тёмный правитель: власть, страх и война.", community:"Историческая фигура; отделять от вампирского мифа."},
+  {name:"Гильгамеш", src:"шумерский эпос", cat:"history", subcat:"Легенды/эпос", icon:"👑", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BB%D1%8C%D0%B3%D0%B0%D0%BC%D0%B5%D1%88", summary:"Мифический царь-герой, идущий от силы и гордыни к поиску смысла.", traits:["['сила'","'гордыня'","'поиск смысла'","'дружба'","'героизм']"], why:"Воин/варвар королевского масштаба: мощь и эпический путь.", community:"Мифологический герой; хорош как архетип эпического воина."},
+  {name:"Персей", src:"древнегреческие мифы", cat:"history", subcat:"Греческие мифы", icon:"🗡️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D1%81%D0%B5%D0%B9", summary:"Герой мифа, который выполняет опасный квест с помощью находчивости и даров богов.", traits:["['квест'","'смелость'","'находчивость'","'монстры'","'судьба']"], why:"Паладин/воин квеста: монстры, божественные дары и подвиг.", community:"Воспринимается как классический герой мифического задания."},
+  {name:"Фрейя", src:"скандинавские мифы", cat:"history", subcat:"Скандинавские/восточные мифы", icon:"💎", classId:"bard", raceId:"elf", align:"Хаотично-добрый", backstory:"secret", wiki:"https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%B5%D0%B9%D1%8F", summary:"Скандинавская богиня любви, магии и войны — красивый, но опасный образ.", traits:["['магия'","'любовь'","'война'","'независимость'","'тайна']"], why:"Жрец/колдун: магия, притяжение и власть над выбором.", community:"Мифологический образ; трактовать как архетип."},
+
+
+  // ===== Дополненные популярные персонажи =====
+
+  {name:"Уолтер Уайт", src:"Во все тяжкие", cat:"films", subcat:"Драма/криминал", icon:"🧪", classId:"wizard", raceId:"human", align:"Нейтрально-злой", backstory:"exile", wiki:"https://ru.wikipedia.org/wiki/%D0%A3%D0%BE%D0%BB%D1%82%D0%B5%D1%80_%D0%A3%D0%B0%D0%B9%D1%82", summary:"Учитель химии, превращающий интеллект и обиду в криминальную империю.", traits:["интеллект","эго","контроль","тайна","трансформация"], why:"В D&D это тёмный интеллектуал/алхимик: знания, подготовка и опасные формулы как власть.", community:"Воспринимается как один из сильнейших образов морального падения."},
+  {name:"Джесси Пинкман", src:"Во все тяжкие", cat:"films", subcat:"Драма/криминал", icon:"🔥", classId:"rogue", raceId:"human", align:"Хаотично-нейтральный", backstory:"streets", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B5%D1%81%D1%81%D0%B8_%D0%9F%D0%B8%D0%BD%D0%BA%D0%BC%D0%B0%D0%BD", summary:"Импульсивный уличный партнёр, который сохраняет человечность под давлением.", traits:["импульс","вина","верность","уличный опыт","эмоции"], why:"Плут с уличным прошлым: выживание, риск и решения сердцем, а не планом.", community:"Часто воспринимается как эмоциональное сердце истории."},
+  {name:"Тони Сопрано", src:"Клан Сопрано", cat:"films", subcat:"Драма/криминал", icon:"🚬", classId:"bard", raceId:"human", align:"Законно-злой", backstory:"guild", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D0%BD%D0%B8_%D0%A1%D0%BE%D0%BF%D1%80%D0%B0%D0%BD%D0%BE", summary:"Криминальный босс, который держит власть через харизму, страх и семейные связи.", traits:["власть","харизма","семья","насилие","уязвимость"], why:"Бард/лидер социальной игры в тёмном ключе: влияние, переговоры и контроль группы.", community:"Воспринимается как сложный антигерой с человеческими трещинами."},
+  {name:"Декстер Морган", src:"Декстер", cat:"films", subcat:"Драма/криминал", icon:"🩸", classId:"rogue", raceId:"human", align:"Законно-нейтральный", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BA%D1%81%D1%82%D0%B5%D1%80_%D0%9C%D0%BE%D1%80%D0%B3%D0%B0%D0%BD", summary:"Судмедэксперт и скрытный убийца, живущий по личному кодексу.", traits:["кодекс","скрытность","контроль","двойная жизнь","анализ"], why:"Плут/кровавый охотник: скрытность, наблюдение и охота по правилам.", community:"Воспринимается как обаятельный монстр с дисциплиной."},
+  {name:"Уэнздей Аддамс", src:"Семейка Аддамс / Уэнздей", cat:"films", subcat:"Драма/криминал", icon:"🖤", classId:"wizard", raceId:"human", align:"Истинно нейтральный", backstory:"exile", wiki:"https://ru.wikipedia.org/wiki/%D0%A3%D1%8D%D0%BD%D1%81%D0%B4%D0%B5%D0%B9_%D0%90%D0%B4%D0%B4%D0%B0%D0%BC%D1%81", summary:"Холодная, умная и мрачная героиня с талантом к расследованию и чёрному юмору.", traits:["интеллект","мрачность","наблюдение","независимость","сухой юмор"], why:"Волшебник/следователь тёмной эстетики: знания, дедукция и дистанция.", community:"Воспринимается как икона мрачной самостоятельности."},
+  {name:"Стив Харрингтон", src:"Очень странные дела", cat:"films", subcat:"Фантастика", icon:"🧇", classId:"paladin", raceId:"human", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B8%D0%B2_%D0%A5%D0%B0%D1%80%D1%80%D0%B8%D0%BD%D0%B3%D1%82%D0%BE%D0%BD", summary:"Бывший популярный парень, который становится защитником младших.", traits:["защита","рост","верность","храбрость","команда"], why:"Паладин/защитник: бита вместо меча, но тот же инстинкт прикрывать своих.", community:"Воспринимается как неожиданно лучший защитник команды."},
+  {name:"Одиннадцать", src:"Очень странные дела", cat:"films", subcat:"Фантастика", icon:"🧇", classId:"sorcerer", raceId:"human", align:"Нейтрально-добрый", backstory:"exile", wiki:"https://ru.wikipedia.org/wiki/%D0%9E%D0%B4%D0%B8%D0%BD%D0%BD%D0%B0%D0%B4%D1%86%D0%B0%D1%82%D1%8C_(%D0%9E%D1%87%D0%B5%D0%BD%D1%8C_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D0%B4%D0%B5%D0%BB%D0%B0)", summary:"Девочка с врождённой пси-силой, которая учится дружбе и выбору.", traits:["врождённая сила","травма","верность","рост","защита"], why:"Чародей: сила идёт изнутри, опасна и требует контроля.", community:"Воспринимается как трогательный образ силы и уязвимости."},
+  {name:"Рик Граймс", src:"Ходячие мертвецы", cat:"films", subcat:"Драма/криминал", icon:"🔫", classId:"fighter", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%B8%D0%BA_%D0%93%D1%80%D0%B0%D0%B9%D0%BC%D1%81", summary:"Лидер выживших, который пытается сохранить порядок и людей в распаде мира.", traits:["лидерство","долг","жёсткость","защита","выживание"], why:"Воин/лидер: фронт, тактика и ответственность за группу.", community:"Воспринимается как морально нагруженный лидер выживания."},
+  {name:"Дэрил Диксон", src:"Ходячие мертвецы", cat:"films", subcat:"Боевик/приключения", icon:"🏹", classId:"ranger", raceId:"human", align:"Хаотично-добрый", backstory:"outsider", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D1%8D%D1%80%D0%B8%D0%BB_%D0%94%D0%B8%D0%BA%D1%81%D0%BE%D0%BD", summary:"Молчаливый следопыт и охотник, верный своим несмотря на грубость.", traits:["следопыт","верность","выживание","арбалет","одиночка"], why:"Рейнджер: выслеживание, дальний бой и жизнь на границе.", community:"Воспринимается как грубый, но очень надёжный союзник."},
+  {name:"Доктор Кто (Доктор)", src:"Доктор Кто", cat:"films", subcat:"Фантастика", icon:"🟦", classId:"wizard", raceId:"human", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%82%D0%BE%D1%80_(%D0%94%D0%BE%D0%BA%D1%82%D0%BE%D1%80_%D0%9A%D1%82%D0%BE)", summary:"Странствующий гений, решающий катастрофы умом, состраданием и безумием.", traits:["интеллект","сострадание","эксцентричность","путешествие","импровизация"], why:"Волшебник/артефактор знаний: нестандартные решения и инструменты выше грубой силы.", community:"Воспринимается как вечный странник-спасатель."},
+
+  // ===== Дополненные прототипы (пак 2) =====
+
+  {name:"Гарри Поттер", src:"Гарри Поттер", cat:"books", subcat:"Фэнтези", icon:"⚡", classId:"wizard", raceId:"human", align:"Хаотично-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%B0%D1%80%D1%80%D0%B8_%D0%9F%D0%BE%D1%82%D1%82%D0%B5%D1%80", summary:"Юный волшебник, который снова и снова выбирает защищать других перед лицом тьмы.", traits:["храбрость","верность","жертва","интуиция","защита"], why:"Волшебник/ученик магии с сердцем защитника: заклинания плюс готовность идти в опасность ради друзей.", community:"Воспринимается как символ дружбы, выбора и сопротивления злу."},
+  {name:"Рон Уизли", src:"Гарри Поттер", cat:"books", subcat:"Фэнтези", icon:"♟️", classId:"fighter", raceId:"human", align:"Нейтрально-добрый", backstory:"guild", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D0%BD_%D0%A3%D0%B8%D0%B7%D0%BB%D0%B8", summary:"Верный друг, который боится, но всё равно остаётся рядом в опасности.", traits:["верность","юмор","семья","храбрость","сердце"], why:"Воин/компаньон партии: не самый flashy, но надёжный в бою и морально.", community:"Воспринимается как тёплый и человечный друг героя."},
+  {name:"Северус Снегг", src:"Гарри Поттер", cat:"books", subcat:"Фэнтези", icon:"🧪", classId:"wizard", raceId:"human", align:"Законно-нейтральный", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D1%83%D1%81_%D0%A1%D0%BD%D0%B5%D0%B3%D0%B3", summary:"Жёсткий и неоднозначный маг, движимый виной, любовью и тайной клятвой.", traits:["тайна","вина","дисциплина","защита","ядовитость"], why:"Волшебник/алхимик с тёмной подачей: зелья, защита разума и скрытая миссия.", community:"Воспринимается как один из самых спорных и трагичных персонажей."},
+  {name:"Альбус Дамблдор", src:"Гарри Поттер", cat:"books", subcat:"Фэнтези", icon:"🧙", classId:"wizard", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D1%8C%D0%B1%D1%83%D1%81_%D0%94%D0%B0%D0%BC%D0%B1%D0%BB%D0%B4%D0%BE%D1%80", summary:"Могущественный наставник, который видит большую игру и платит за старые ошибки.", traits:["мудрость","планирование","вина","магия","наставничество"], why:"Архимаг-наставник: огромная магическая сила и длинные стратегические планы.", community:"Воспринимается как мудрый, но манипулятивный наставник."},
+  {name:"Бильбо Бэггинс", src:"Хоббит", cat:"books", subcat:"Фэнтези", icon:"🧭", classId:"rogue", raceId:"halfling", align:"Нейтрально-добрый", backstory:"folkHero", wiki:"https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%BB%D1%8C%D0%B1%D0%BE_%D0%91%D1%8D%D0%B3%D0%B3%D0%B8%D0%BD%D1%81", summary:"Домосед-хоббит, которого приключение вытаскивает наружу и открывает его смекалку.", traits:["смекалка","любопытство","уют","храбрость","рост"], why:"Плут-халфлинг: скрытность, удача и неожиданный героизм маленького героя.", community:"Воспринимается как уютный герой, выросший через путешествие."},
+  {name:"Боромир", src:"Властелин колец", cat:"films", subcat:"Фэнтези", icon:"🛡️", classId:"fighter", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D1%80%D0%BE%D0%BC%D0%B8%D1%80", summary:"Сильный воин, которого ломает давление долга и страх за свой народ.", traits:["долг","гордость","сила","искушение","жертва"], why:"Воин-фронтлайнер: прямой бой, защита и трагический конфликт долга.", community:"Воспринимается как трагичный герой, а не просто слабое звено."},
+  {name:"Саурон", src:"Властелин колец", cat:"books", subcat:"Фэнтези", icon:"👁️", classId:"warlock", raceId:"human", align:"Законно-злой", backstory:"exile", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D1%83%D1%80%D0%BE%D0%BD", summary:"Тёмный властитель, стремящийся подчинить мир через страх и контроль.", traits:["контроль","доминирование","страх","воля","тьма"], why:"Колдун/тёмный патрон по архетипу: власть через артефакт и подчинение воли.", community:"Воспринимается как архетип абсолютного тёмного властителя."},
+  {name:"Голлум", src:"Властелин колец", cat:"books", subcat:"Фэнтези", icon:"💍", classId:"rogue", raceId:"halfling", align:"Хаотично-нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BB%D0%BB%D1%83%D0%BC", summary:"Существо, разорванное зависимостью, выживанием и остатками прежней личности.", traits:["зависимость","двойственность","выживание","хитрость","трагедия"], why:"Плут-выживальщик: скрытность, лазание, засады и раздвоенная мотивация.", community:"Воспринимается как трагический образ одержимости."},
+  {name:"Дейенерис Таргариен", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🐉", classId:"sorcerer", raceId:"human", align:"Хаотично-добрый", backstory:"exile", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%B9%D0%B5%D0%BD%D0%B5%D1%80%D0%B8%D1%81_%D0%A2%D0%B0%D1%80%D0%B3%D0%B0%D1%80%D0%B8%D0%B5%D0%BD", summary:"Изгнанница, которая превращает волю и харизму в власть освободительницы.", traits:["воля","харизма","огонь","власть","идеализм"], why:"Чародей/лидер с драконьей темой: врождённая сила и власть над массами.", community:"Воспринимается одновременно как освободительница и предупреждение о власти."},
+  {name:"Санса Старк", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🐺", classId:"bard", raceId:"human", align:"Законно-нейтральный", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BD%D1%81%D0%B0_%D0%A1%D1%82%D0%B0%D1%80%D0%BA", summary:"Персонаж политического выживания, который учится власти через боль и наблюдение.", traits:["выживание","наблюдение","политика","достоинство","рост"], why:"Бард/социальный игрок: мягкая сила, двор, чтение людей и терпение.", community:"Воспринимается как герой роста через выживание."},
+  {name:"Джейме Ланнистер", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🦁", classId:"fighter", raceId:"human", align:"Истинно нейтральный", backstory:"oath", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B5%D0%B9%D0%BC%D0%B5_%D0%9B%D0%B0%D0%BD%D0%BD%D0%B8%D1%81%D1%82%D0%B5%D1%80", summary:"Талантливый рыцарь с разрушенной репутацией и сложным отношением к чести.", traits:["мастер меча","конфликт","честь","привязанность","падение"], why:"Воин с клятвенным конфликтом: сильная боевая база и сломанный кодекс.", community:"Воспринимается как один из самых неоднозначных рыцарей."},
+  {name:"Сандор Клиган", src:"Игра престолов", cat:"films", subcat:"Фэнтези", icon:"🐕", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BD%D0%B4%D0%BE%D1%80_%D0%9A%D0%BB%D0%B8%D0%B3%D0%B0%D0%BD", summary:"Жестокий выживальщик с травмой, ненавистью и неожиданными проблесками человечности.", traits:["жестокость","травма","выживание","прямота","защита"], why:"Варвар/наёмник: грубая сила, боль и уличная честность.", community:"Воспринимается как грубый антигерой с глубиной."},
+
+  // ===== Дополненные прототипы (пак 3) =====
+
+  {name:"Тайлер Дёрден", src:"Бойцовский клуб", cat:"films", subcat:"Драма/криминал", icon:"🧼", classId:"warlock", raceId:"human", align:"Хаотично-злой", backstory:"acolyte", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D0%B9%D0%BB%D0%B5%D1%80_%D0%94%D1%91%D1%80%D0%B4%D0%B5%D0%BD", summary:"Харизматичный разрушитель, который продаёт свободу через хаос и культ личности.", traits:["харизма","хаос","бунт","манипуляция","разрушение"], why:"Колдун/трикстер тёмной харизмы: влияние, культ и разрушение правил.", community:"Воспринимается как опасно притягательный символ бунта."},
+  {name:"Форрест Гамп", src:"Форрест Гамп", cat:"films", subcat:"Драма/криминал", icon:"🏃", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A4%D0%BE%D1%80%D1%80%D0%B5%D1%81%D1%82_%D0%93%D0%B0%D0%BC%D0%BF_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Простой и добрый человек, который идёт вперёд и держит слово.", traits:["доброта","верность","простота","стойкость","честность"], why:"Паладин/добрый воин в простом виде: прямота, верность и поступки важнее слов.", community:"Воспринимается как символ искренней доброты."},
+  {name:"Тринити", src:"Матрица", cat:"films", subcat:"Фантастика", icon:"🕶️", classId:"monk", raceId:"human", align:"Законно-добрый", backstory:"rebel", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%BD%D0%B8%D1%82%D0%B8_(%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0)", summary:"Хладнокровная боец сопротивления, точная и преданная делу.", traits:["дисциплина","ловкость","верность","фокус","смелость"], why:"Монах/воин: акробатика, скорость и точность в бою.", community:"Воспринимается как икона стильного и спокойного бойца."},
+  {name:"Нео", src:"Матрица", cat:"films", subcat:"Фантастика", icon:"💊", classId:"monk", raceId:"human", align:"Нейтрально-добрый", backstory:"sage", wiki:"https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BE_(%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0)", summary:"Избранный, который учится видеть систему и ломать её ограничения.", traits:["пробуждение","выбор","дисциплина","рост","жертва"], why:"Монах/мистический воин: тренировка, вера в путь и сверхнормальное мастерство.", community:"Воспринимается как архетип избранного, который сам выбирает путь."},
+  {name:"Морфеус", src:"Матрица", cat:"films", subcat:"Фантастика", icon:"🕶️", classId:"cleric", raceId:"human", align:"Законно-добрый", backstory:"sage", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%80%D1%84%D0%B5%D1%83%D1%81_(%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0)", summary:"Наставник и верующий лидер сопротивления.", traits:["вера","наставничество","воля","лидерство","убеждение"], why:"Жрец/наставник: вера в идею, поддержка и лидерство.", community:"Воспринимается как голос убеждения и веры."},
+  {name:"Император Палпатин", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"⚡", classId:"warlock", raceId:"human", align:"Законно-злой", backstory:"acolyte", wiki:"https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D0%BB%D0%BF%D0%B0%D1%82%D0%B8%D0%BD", summary:"Манипулятор и тёмный властитель, играющий долгую политическую игру.", traits:["манипуляция","власть","терпение","зло","контроль"], why:"Колдун/тёмный патрон: запретная сила, коррупция и контроль через страх.", community:"Воспринимается как архетип кукловода-злодея."},
+  {name:"Дарт Вейдер", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"🖤", classId:"paladin", raceId:"human", align:"Законно-злой", backstory:"soldier", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%80%D1%82_%D0%92%D0%B5%D0%B9%D0%B4%D0%B5%D1%80", summary:"Падший воин, сломленный трагедией и подчинённый тёмной воле.", traits:["падение","сила","трагедия","страх","контроль"], why:"Падший паладин/тёмный рыцарь: клятва, дисциплина и мощная тёмная сила.", community:"Воспринимается как трагический падший герой."},
+  {name:"Люк Скайуокер", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"✨", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"sage", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D1%8E%D0%BA_%D0%A1%D0%BA%D0%B0%D0%B9%D1%83%D0%BE%D0%BA%D0%B5%D1%80", summary:"Герой надежды, который верит в искупление и выбирает свет.", traits:["надежда","вера","рост","сострадание","долг"], why:"Паладин света: меч, вера и отказ убивать без необходимости.", community:"Воспринимается как классический герой надежды."},
+  {name:"Оби-Ван Кеноби", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"⚔️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%B8-%D0%92%D0%B0%D0%BD_%D0%9A%D0%B5%D0%BD%D0%BE%D0%B1%D0%B8", summary:"Дисциплинированный наставник, сдержанный, остроумный и верный кодексу.", traits:["дисциплина","наставничество","юмор","кодекс","жертва"], why:"Паладин/монах-наставник: меч, спокойствие и моральный центр.", community:"Воспринимается как один из самых устойчивых моральных героев саги."},
+  {name:"Йода", src:"Звёздные войны", cat:"films", subcat:"Фантастика", icon:"🌿", classId:"monk", raceId:"human", align:"Законно-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%99%D0%BE%D0%B4%D0%B0", summary:"Маленький, но древний мастер, который учит дисциплине и балансу.", traits:["мудрость","баланс","мастерство","дисциплина","наставничество"], why:"Монах-наставник: духовная дисциплина, бой и учение.", community:"Воспринимается как архетип мудрого мастера."},
+
+  // ===== Дополненные прототипы (пак 4) =====
+
+  {name:"Супермен", src:"DC Comics", cat:"comics", subcat:"Супергерои", icon:"🦸", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D0%BF%D0%B5%D1%80%D0%BC%D0%B5%D0%BD", summary:"Сверхсильный защитник, который старается быть моральным ориентиром.", traits:["надежда","защита","идеализм","сила","ответственность"], why:"Паладин: клятва защищать слабых и почти символическая доброта.", community:"Воспринимается как архетип чистого героя."},
+  {name:"Флэш", src:"DC Comics", cat:"comics", subcat:"Супергерои", icon:"⚡", classId:"monk", raceId:"human", align:"Хаотично-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A4%D0%BB%D1%8D%D1%88_(DC_Comics)", summary:"Скоростной герой, побеждающий через скорость, сердце и импровизацию.", traits:["скорость","оптимизм","импровизация","героизм","сердце"], why:"Монах/мобильный боец: скорость и движение как главное оружие.", community:"Воспринимается как светлый и быстрый герой."},
+  {name:"Аквамен", src:"DC Comics", cat:"comics", subcat:"Супергерои", icon:"🔱", classId:"paladin", raceId:"halfelf", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D0%BA%D0%B2%D0%B0%D0%BC%D0%B5%D0%BD", summary:"Король и защитник, разрывающийся между двумя мирами.", traits:["королевский долг","море","сила","лидерство","двойная принадлежность"], why:"Паладин/морской правитель: долг, трезубец и защита народа.", community:"Воспринимается как воинственный, но благородный король."},
+  {name:"Зелёная стрела", src:"DC Comics", cat:"comics", subcat:"Супергерои", icon:"🏹", classId:"ranger", raceId:"human", align:"Хаотично-добрый", backstory:"rebel", wiki:"https://ru.wikipedia.org/wiki/%D0%97%D0%B5%D0%BB%D1%91%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B5%D0%BB%D0%B0", summary:"Лучник-мятежник, борющийся за справедливость своими методами.", traits:["лук","бунт","справедливость","харизма","упрямство"], why:"Рейнджер: лук, ловушки и уличный стиль правосудия.", community:"Воспринимается как дерзкий народный герой."},
+  {name:"Джон Константин", src:"DC Comics", cat:"comics", subcat:"Супергерои", icon:"🚬", classId:"warlock", raceId:"human", align:"Хаотично-нейтральный", backstory:"sage", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%BE%D0%BD_%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD", summary:"Циничный оккультист, который обманывает демонов и иногда спасает мир.", traits:["оккультизм","цинизм","хитрость","грех","выживание"], why:"Колдун/трикстер: сделки, руны, демоны и грязные решения.", community:"Воспринимается как обаятельный морально серый маг."},
+  {name:"Роршах", src:"Хранители", cat:"comics", subcat:"Супергерои", icon:"🎭", classId:"inquisitor", raceId:"human", align:"Законно-нейтральный", backstory:"streets", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D1%80%D1%88%D0%B0%D1%85_(%D0%A5%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D0%B8)", summary:"Жёсткий мститель с абсолютным чёрно-белым взглядом на мир.", traits:["абсолютизм","расследование","жестокость","воля","одиночка"], why:"Инквизитор/плут: расследование, давление и фанатичный кодекс.", community:"Воспринимается как пугающе принципиальный антигерой."},
+  {name:"Доктор Стрэндж", src:"Marvel", cat:"comics", subcat:"Супергерои", icon:"🌀", classId:"wizard", raceId:"human", align:"Законно-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BA%D1%82%D0%BE%D1%80_%D0%A1%D1%82%D1%80%D1%8D%D0%BD%D0%B4%D0%B6", summary:"Бывший хирург, ставший верховным магом-защитником.", traits:["магия","дисциплина","интеллект","эго","защита"], why:"Волшебник: сложная магия, артефакты и защита мира от угроз.", community:"Воспринимается как высокомерный, но ответственный мистик."},
+  {name:"Алая Ведьма", src:"Marvel", cat:"comics", subcat:"Супергерои", icon:"🔮", classId:"sorcerer", raceId:"human", align:"Хаотично-нейтральный", backstory:"loss", wiki:"https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B0%D1%8F_%D0%92%D0%B5%D0%B4%D1%8C%D0%BC%D0%B0", summary:"Маг с огромной врождённой силой, искажённой горем и травмой.", traits:["хаос-магия","горе","сила","нестабильность","любовь"], why:"Чародей/ведьма: врождённая магия, которую трудно контролировать.", community:"Воспринимается как трагическая и опасно мощная фигура."},
+  {name:"Серебряный Сёрфер", src:"Marvel", cat:"comics", subcat:"Супергерои", icon:"🌌", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"exile", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D1%8B%D0%B9_%D0%A1%D1%91%D1%80%D1%84%D0%B5%D1%80", summary:"Космический скиталец, несущий вину и ищущий искупление.", traits:["искупление","космос","меланхолия","сила","жертва"], why:"Паладин/космический странник: клятва, вина и защита миров.", community:"Воспринимается как философский трагический герой."},
+  {name:"Старк-лучник Соколиный глаз", src:"Marvel", cat:"comics", subcat:"Супергерои", icon:"🎯", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D0%B8%D0%BD%D1%8B%D0%B9_%D0%B3%D0%BB%D0%B0%D0%B7_(Marvel_Comics)", summary:"Человек без сверхсил, который держится на мастерстве, меткости и характере.", traits:["меткость","практичность","команда","выдержка","лук"], why:"Рейнджер: точность, дальний бой и инструментальная подготовка.", community:"Воспринимается как приземлённый герой среди богов."},
+  {name:"Грут", src:"Marvel", cat:"comics", subcat:"Супергерои", icon:"🌳", classId:"druid", raceId:"human", align:"Нейтрально-добрый", backstory:"guild", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D1%80%D1%83%D1%82", summary:"Древесное существо с добрым сердцем и огромной физической силой.", traits:["природа","защита","простота","сила","верность"], why:"Друид/природный танк: растительная природа, защита и регенерация.", community:"Воспринимается как милый и преданный союзник."},
+  {name:"Ракета", src:"Marvel", cat:"comics", subcat:"Супергерои", icon:"🦝", classId:"artificer", raceId:"human", align:"Хаотично-нейтральный", backstory:"streets", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D0%BA%D0%B5%D1%82%D0%B0_(Marvel_Comics)", summary:"Циничный техник и стрелок, который прячет боль за грубостью.", traits:["техника","оружие","цинизм","травма","изобретательность"], why:"Артефактор: пушки, гаджеты и инженерные импровизации.", community:"Воспринимается как колючий, но уязвимый гений оружия."},
+
+  // ===== Дополненные прототипы (пак 5) =====
+
+  {name:"Эрен Йегер", src:"Атака титанов", cat:"anime", subcat:"Сёнен", icon:"⚔️", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%AD%D1%80%D0%B5%D0%BD_%D0%99%D0%B5%D0%B3%D0%B5%D1%80", summary:"Гневный и одержимый свободой герой, чьи решения становятся всё радикальнее.", traits:["ярость","свобода","радикализм","травма","воля"], why:"Варвар/мститель: импульс, ярость и разрушительная решимость.", community:"Воспринимается как один из самых спорных героев-антигероев."},
+  {name:"Гатс", src:"Берсерк", cat:"anime", subcat:"Сэйнэн", icon:"🗡️", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%B0%D1%82%D1%81_(%D0%91%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA)", summary:"Воин, выживший в аду и несущий чудовищную волю к борьбе.", traits:["выживание","ярость","травма","меч","упорство"], why:"Варвар/воин: огромный меч, выносливость и бой вопреки всему.", community:"Воспринимается как эталон тёмного фэнтези-выживальщика."},
+  {name:"Сейбер (Артория)", src:"Fate", cat:"anime", subcat:"Фэнтези", icon:"⚔️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D1%8D%D0%B9%D0%B1%D0%B5%D1%80_(Fate/stay_night)", summary:"Король-рыцарь, ведущая себя через долг, честь и самопожертвование.", traits:["честь","долг","меч","самоконтроль","королевская воля"], why:"Паладин: клятва, служение и рыцарский идеал.", community:"Воспринимается как благородный рыцарский архетип."},
+  {name:"Какаши Хатакэ", src:"Наруто", cat:"anime", subcat:"Сёнен", icon:"📘", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BA%D0%B0%D1%88%D0%B8_%D0%A5%D0%B0%D1%82%D0%B0%D0%BA%D1%8D", summary:"Спокойный наставник-ниндзя с трагическим прошлым и высокой компетентностью.", traits:["тактика","скрытность","наставничество","опыт","хладнокровие"], why:"Рейнджер/плут-наставник: разведка, техники и обучение команды.", community:"Воспринимается как крутой и спокойный учитель."},
+  {name:"Ичиго Куросаки", src:"Bleach", cat:"anime", subcat:"Сёнен", icon:"🗡️", classId:"fighter", raceId:"human", align:"Хаотично-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%98%D1%87%D0%B8%D0%B3%D0%BE_%D0%9A%D1%83%D1%80%D0%BE%D1%81%D0%B0%D0%BA%D0%B8", summary:"Импульсивный защитник, который бросается спасать близких.", traits:["защита","упрямство","меч","рост","лояльность"], why:"Воин/паладинский оттенок: клинок и инстинкт защищать.", community:"Воспринимается как прямолинейный защитник."},
+  {name:"Гон Фрикс", src:"Hunter × Hunter", cat:"anime", subcat:"Сёнен", icon:"🎣", classId:"ranger", raceId:"human", align:"Хаотично-добрый", backstory:"wayfarer", wiki:"https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BD_%D0%A4%D1%80%D0%B8%D0%BA%D1%81", summary:"Наивный, но опасно решительный искатель приключений.", traits:["любознательность","упорство","интуиция","дружба","риск"], why:"Рейнджер/монаховый импульс: природа, поиск и прямое действие.", community:"Воспринимается как светлый герой с тёмной гранью."},
+  {name:"Киллуа Золдик", src:"Hunter × Hunter", cat:"anime", subcat:"Сёнен", icon:"⚡", classId:"rogue", raceId:"human", align:"Хаотично-нейтральный", backstory:"escape", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D0%BB%D0%BB%D1%83%D0%B0_%D0%97%D0%BE%D0%BB%D0%B4%D0%B8%D0%BA", summary:"Беглец из семьи убийц, который учится дружбе и выбору.", traits:["скорость","убийственные навыки","дружба","бунт","инстинкт"], why:"Плут/ассасин: скрытность, скорость и смертельная подготовка.", community:"Воспринимается как любимый антигеройский друг главного героя."},
+  {name:"Солер из Асторы", src:"Dark Souls", cat:"games", subcat:"RPG", icon:"☀️", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath", wiki:"https://darksouls.fandom.com/ru/wiki/%D0%A1%D0%BE%D0%BB%D0%B5%D1%80_%D0%B8%D0%B7_%D0%90%D1%81%D1%82%D0%BE%D1%80%D1%8B", summary:"Рыцарь, одержимый солнцем и благородной целью.", traits:["вера","оптимизм","рыцарство","чудаковатость","дружелюбие"], why:"Паладин солнца: вера, помощь и рыцарский пафос.", community:"Воспринимается как культовый тёплый NPC Dark Souls."},
+  {name:"Арториас", src:"Dark Souls", cat:"games", subcat:"RPG", icon:"🐺", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"oath", wiki:"https://darksouls.fandom.com/ru/wiki/%D0%90%D1%80%D1%82%D0%BE%D1%80%D0%B8%D0%B0%D1%81_%D0%9F%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%91%D0%B5%D0%B7%D0%B4%D0%BD%D1%8B", summary:"Трагический рыцарь, павший в борьбе с Бездной, но не потерявший величия.", traits:["честь","жертва","трагедия","меч","стойкость"], why:"Паладин/рыцарь клятвы: бой с тьмой и самопожертвование.", community:"Воспринимается как один из самых трагичных рыцарей серии."},
+
+
+  // ===== Дополненные прототипы (пак 6) =====
+
+  {name:"Сэмус Аран", src:"Metroid", cat:"games", subcat:"Фантастика", icon:"🚀", classId:"ranger", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D1%8D%D0%BC%D1%83%D1%81_%D0%90%D1%80%D0%B0%D0%BD", summary:"Охотница за головами в силовой броне, действующая в одиночку против монстров и космических угроз.", traits:["самостоятельность","броня","охота на монстров","хладнокровие","исследование"], why:"Рейнджер/артефактор в боевой броне: исследование, дальний бой и выживание.", community:"Воспринимается как одна из главных икон сильной sci-fi героини."},
+  {name:"Марио", src:"Super Mario", cat:"games", subcat:"Приключения", icon:"🍄", classId:"paladin", raceId:"human", align:"Законно-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%80%D0%B8%D0%BE_(%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6)", summary:"Простой и настойчивый герой, который снова и снова спасает других.", traits:["настойчивость","смелость","оптимизм","прыжок","защита"], why:"Паладин/приключенец: прямой путь, спасение и стойкая доброта.", community:"Воспринимается как архетип классического игрового героя."},
+  {name:"Луиджи", src:"Super Mario", cat:"games", subcat:"Приключения", icon:"🟢", classId:"rogue", raceId:"human", align:"Нейтрально-добрый", backstory:"duty", wiki:"https://ru.wikipedia.org/wiki/%D0%9B%D1%83%D0%B8%D0%B4%D0%B6%D0%B8", summary:"Более тревожный брат Марио, который всё равно проявляет храбрость.", traits:["тревожность","верность","храбрость","ловкость","рост"], why:"Плут/саппорт: осторожность, прыжки и неожиданная смелость.", community:"Воспринимается как более человечный и нервный герой."},
+  {name:"Соник", src:"Sonic the Hedgehog", cat:"games", subcat:"Приключения", icon:"💙", classId:"monk", raceId:"unknown", align:"Хаотично-добрый", backstory:"road", wiki:"https://ru.wikipedia.org/wiki/%D0%81%D0%B6_%D0%A1%D0%BE%D0%BD%D0%B8%D0%BA", summary:"Свободолюбивый скоростной герой, который не терпит тиранию.", traits:["скорость","свобода","дерзость","импульс","героизм"], why:"Монах/мобильный боец: скорость и движение важнее брони.", community:"Воспринимается как символ свободы и скорости."},
+  {name:"Пикачу", src:"Pokémon", cat:"games", subcat:"Аниме/игры", icon:"⚡", classId:"sorcerer", raceId:"unknown", align:"Хаотично-добрый", backstory:"guild", wiki:"https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D0%BA%D0%B0%D1%87%D1%83", summary:"Верный электрический компаньон с ярким характером.", traits:["электричество","верность","энергия","дружба","импульс"], why:"Чародей/природная магия молнии: врождённая стихийная сила.", community:"Воспринимается как маскот дружбы и энергии."},
+  {name:"Эш Кетчум", src:"Pokémon", cat:"anime", subcat:"Приключения", icon:"🧢", classId:"ranger", raceId:"human", align:"Нейтрально-добрый", backstory:"quest", wiki:"https://ru.wikipedia.org/wiki/%D0%AD%D1%88_%D0%9A%D0%B5%D1%82%D1%87%D1%83%D0%BC", summary:"Настойчивый тренер, который растёт через путешествие и связь с существами.", traits:["настойчивость","дружба","путешествие","оптимизм","рост"], why:"Рейнджер/дрессировщик: связь с компаньонами и дорога.", community:"Воспринимается как вечный оптимист-путешественник."},
+  {name:"Клауд Страйф", src:"Final Fantasy VII", cat:"games", subcat:"JRPG", icon:"🗡️", classId:"fighter", raceId:"human", align:"Хаотично-нейтральный", backstory:"soldier", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D0%BB%D0%B0%D1%83%D0%B4_%D0%A1%D1%82%D1%80%D0%B0%D0%B9%D1%84", summary:"Наёмник с травмой и сломанной идентичностью, который учится быть собой.", traits:["травма","меч","замкнутость","рост","защита"], why:"Воин/наёмник: большой меч, фронт и личный кризис.", community:"Воспринимается как икона JRPG-героя с внутренним надломом."},
+  {name:"Сефирот", src:"Final Fantasy VII", cat:"games", subcat:"JRPG", icon:"🪽", classId:"paladin", raceId:"human", align:"Законно-злой", backstory:"fall", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%84%D0%B8%D1%80%D0%BE%D1%82_(Final_Fantasy)", summary:"Падший элитный воин с богокомплексом и разрушительной целью.", traits:["падение","харизма","меч","гордыня","разрушение"], why:"Падший паладин/тёмный клинок: дисциплина, мощь и искажённая миссия.", community:"Воспринимается как один из самых узнаваемых JRPG-злодеев."},
+  {name:"Тифа Локхарт", src:"Final Fantasy VII", cat:"games", subcat:"JRPG", icon:"🥊", classId:"monk", raceId:"human", align:"Нейтрально-добрый", backstory:"guild", wiki:"https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%84%D0%B0_%D0%9B%D0%BE%D0%BA%D1%85%D0%B0%D1%80%D1%82", summary:"Боец ближнего боя с добрым сердцем и внутренней стойкостью.", traits:["рукопашный бой","забота","стойкость","верность","сила"], why:"Монах: удары, скорость и эмоциональная опора команды.", community:"Воспринимается как сильная и тёплая героиня."},
+
+  // ===== Дополненные прототипы (пак 7) =====
+
+  {name:"Снейк Плисскен", src:"Побег из Нью-Йорка", cat:"films", subcat:"Боевик/приключения", icon:"👁️", classId:"rogue", raceId:"human", align:"Хаотично-нейтральный", backstory:"soldier", wiki:"https://ru.wikipedia.org/wiki/%D0%A1%D0%BD%D0%B5%D0%B9%D0%BA_%D0%9F%D0%BB%D0%B8%D1%81%D1%81%D0%BA%D0%B5%D0%BD", summary:"Циничный антигерой-выживальщик, которого вынуждают спасать ситуацию.", traits:["цинизм","выживание","одиночка","практичность","бунт"], why:"Плут/боец: проникновение, выживание и презрение к власти.", community:"Воспринимается как культовый антигерой боевиков."},
+  {name:"Эш Уильямс", src:"Зловещие мертвецы", cat:"films", subcat:"Фэнтези", icon:"🪚", classId:"ranger", raceId:"human", align:"Хаотично-добрый", backstory:"folkHero", wiki:"https://ru.wikipedia.org/wiki/%D0%AD%D1%88_%D0%A3%D0%B8%D0%BB%D1%8C%D1%8F%D0%BC%D1%81", summary:"Грубоватый охотник на нежить, который выживает вопреки хаосу.", traits:["выживание","сарказм","монстры","импровизация","упорство"], why:"Рейнджер/охотник на нечисть: оружие, монстры и безумная стойкость.", community:"Воспринимается как комедийный horror-герой."},
+  {name:"Конан-варвар", src:"Конан", cat:"books", subcat:"Фэнтези", icon:"⚔️", classId:"barbarian", raceId:"human", align:"Хаотично-нейтральный", backstory:"outsider", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BD%D0%B0%D0%BD", summary:"Сильный кочевой воин, живущий мечом, инстинктом и волей.", traits:["сила","выживание","инстинкт","свобода","меч"], why:"Варвар в чистом виде: мощь, выносливость и дикая свобода.", community:"Воспринимается как архетип варвара в фэнтези."},
+  {name:"Риддик", src:"Хроники Риддика", cat:"films", subcat:"Фантастика", icon:"🌑", classId:"rogue", raceId:"human", align:"Хаотично-нейтральный", backstory:"prisoner", wiki:"https://ru.wikipedia.org/wiki/%D0%A0%D0%B8%D0%B4%D0%B4%D0%B8%D0%BA", summary:"Хищный выживальщик и беглец, опасный в темноте и одиночных столкновениях.", traits:["выживание","хищность","ночь","самостоятельность","опасность"], why:"Плут/убийца-выживальщик: скрытность, засады и адаптация.", community:"Воспринимается как молчаливый хищный антигерой."},
+  {name:"Бэтгерл (Барбара Гордон)", src:"DC Comics", cat:"comics", subcat:"Супергерои", icon:"🦇", classId:"rogue", raceId:"human", align:"Нейтрально-добрый", backstory:"sage", wiki:"https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%80%D0%B1%D0%B0%D1%80%D0%B0_%D0%93%D0%BE%D1%80%D0%B4%D0%BE%D0%BD", summary:"Умная героиня-детектив и хакер, сочетающая технику и боевую подготовку.", traits:["интеллект","хакерство","расследование","ловкость","воля"], why:"Плут/артефактор: информация, гаджеты и точные операции.", community:"Воспринимается как умный и стойкий герой команды Бэтмена."},
+  {name:"Найтвинг", src:"DC Comics", cat:"comics", subcat:"Супергерои", icon:"🦇", classId:"monk", raceId:"human", align:"Законно-добрый", backstory:"mentor", wiki:"https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B9%D1%82%D0%B2%D0%B8%D0%BD%D0%B3", summary:"Акробатичный лидер, выросший из роли ученика в самостоятельного героя.", traits:["акробатика","лидерство","дисциплина","сердце","команда"], why:"Монах/акробат: мобильность, посохи/рукопашный бой и лидерство.", community:"Воспринимается как самый «человечный» из семьи Бэтмена."},
+  {name:"Красный колпак", src:"DC Comics", cat:"comics", subcat:"Супергерои", icon:"🔴", classId:"fighter", raceId:"human", align:"Хаотично-нейтральный", backstory:"revenge", wiki:"https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BB%D0%BF%D0%B0%D0%BA", summary:"Жёсткий антигерой, который борется с преступностью радикальными методами.", traits:["гнев","оружие","травма","бунт","решительность"], why:"Воин/мститель: огнестрел, рукопашный бой и личная травма.", community:"Воспринимается как трагичный радикальный антигерой."},];
 
 
 
@@ -4262,13 +4050,17 @@ function renderPresetPicker(){
   const filter = modal.dataset.filter || 'all';
   const q = (document.getElementById('presetSearch')?.value || '').toLowerCase().trim();
   const pool = (filter && filter !== 'all') ? FIGURES.filter(f => f.cat === filter || f.subcat === filter) : FIGURES;
-  const list = pool.filter(f => !q || (f.name||'').toLowerCase().includes(q) || (f.src||'').toLowerCase().includes(q) || (f.subcat||'').toLowerCase().includes(q) || (f.cat||'').toLowerCase().includes(q)).slice(0,240);
+  const list = pool.filter(f => { if(!q) return true; const traits = Array.isArray(f.traits)?f.traits.join(' '):String(f.traits||''); const hay=[f.name,f.src,f.subcat,f.cat,f.summary,f.why,traits].join(' ').toLowerCase(); return hay.includes(q); }).slice(0,240);
   const el = document.getElementById('presetList');
   el.innerHTML = list.map(f => { const realIndex = FIGURES.indexOf(f); const cls=(CLASSES[f.classId]||{}).name||f.classId||''; const race=(RACES[f.raceId]||{}).name||f.raceId||''; const meta=[f.subcat||f.cat, cls, race].filter(Boolean).join(' · ');
+    const traits = Array.isArray(f.traits)?f.traits.slice(0,3).join(', '):String(f.traits||'').split(/[,;]+/).slice(0,3).join(', ');
+    const why = (f.why||'').slice(0,90);
     return '<button class="pick-card" style="text-align:left" onclick="closePresetPicker();pickFigure('+realIndex+')">'
-      + '<div style="font-weight:700">'+(f.name||'?')+'</div>'
-      + '<div style="font-size:12px;opacity:.75">'+(f.src||'')+'</div>'
-      + '<div style="font-size:11px;opacity:.6">'+meta+'</div>'
+      + '<div style="font-weight:700">'+escapeHtml(f.name||'?')+'</div>'
+      + '<div style="font-size:12px;opacity:.75">'+escapeHtml(f.src||'')+'</div>'
+      + '<div style="font-size:11px;opacity:.6">'+escapeHtml(meta)+'</div>'
+      + (traits?'<div style="font-size:11px;opacity:.7;margin-top:4px;">'+escapeHtml(traits)+'</div>':'')
+      + (why?'<div style="font-size:11px;opacity:.62;margin-top:2px;">'+escapeHtml(why)+(f.why&&f.why.length>90?'…':'')+'</div>':'')
       + '</button>'; }).join('') || '<div class="muted">Ничего не найдено</div>';
 }
 
@@ -5620,108 +5412,55 @@ function renderResult(){
 
 
   const figureNote = r.pickedFigure ? (() => {
-
-
     const f = r.pickedFigure;
-
-
     const img = f.img
-
-
       ? `<img src="${f.img}" alt="${escapeHtml(f.name)}" loading="lazy" style="width:140px;height:186px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--bg2);flex:0 0 auto;" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"><div style="display:none;width:140px;height:186px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);place-items:center;font-size:52px;flex:0 0 auto;">${f.icon||'🎭'}</div>`
-
-
       : `<div style="width:140px;height:186px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;font-size:52px;flex:0 0 auto;">${f.icon||'🎭'}</div>`;
-
-
+    const traits = Array.isArray(f.traits) ? f.traits.filter(Boolean) : String(f.traits||'').split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+    const summary = f.summary || f.blurb || '';
+    const whyPick = f.why || `Ядро образа взято из прототипа: класс, раса и мировоззрение закреплены как игровая основа.`;
+    const community = f.community || '';
+    const wiki = f.wiki ? `<a href="${escapeHtml(f.wiki)}" target="_blank" rel="noopener" style="color:var(--accent);">Вики</a>` : '';
     return `
-
-
     <div style="display:flex; gap:12px; margin-bottom:16px; align-items:stretch; flex-wrap:wrap;">
-
-
       <div class="panel" style="flex:1; min-width:280px; padding:18px; background:linear-gradient(180deg, var(--bg2), var(--card));">
-
-
         <div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
-
-
           ${img}
-
-
           <div style="flex:1; min-width:220px;">
-
-
             <div class="small muted" style="margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;">Образ / прототип</div>
-
-
             <h3 style="margin:0 0 4px; font-size:28px;">${f.icon||''} ${escapeHtml(f.name)}</h3>
-
-
-            <div class="muted" style="margin-bottom:10px;">${escapeHtml(f.src||'')}${f.subcat ? ` · ${escapeHtml(f.subcat)}` : ''}</div>
-
-
-            <p style="margin:0 0 10px;">Ядро образа взято из прототипа: класс, раса и мировоззрение закреплены как основа. Ниже — игровая сборка и альтернативы, если хочешь другой вариант за столом.</p>
-
-
+            <div class="muted" style="margin-bottom:10px;">${escapeHtml(f.src||'')}${f.subcat ? ` · ${escapeHtml(f.subcat)}` : ''}${wiki ? ` · ${wiki}` : ''}</div>
+            ${summary ? `<p style="margin:0 0 8px;">${escapeHtml(summary)}</p>` : ''}
+            <p style="margin:0 0 8px;">${escapeHtml(whyPick)}</p>
+            ${community ? `<p class="small muted" style="margin:0 0 8px;"><strong>Как воспринимают:</strong> ${escapeHtml(community)}</p>` : ''}
             <div class="tags">
-
-
               <span class="tag">Ядро образа</span>
-
-
-              <span class="tag">Игровая сборка ниже</span>
-
-
+              ${traits.slice(0,6).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('')}
             </div>
-
-
           </div>
-
-
         </div>
-
-
       </div>
-
-
       ${r.randomPick ? `
-
-
       <div style="align-self:stretch; flex:0 0 224px; width:224px; display:flex;">
-
-
-        <button class="panel" onclick="pickRandomFigure()" title="Ещё случайный" style="width:224px; height:100%; min-height:224px; margin:0; padding:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, var(--bg2), var(--card)); color:inherit; font:inherit; text-align:center; box-sizing:border-box;">
-
-
+        <button class="panel" onclick="pickRandomFigure()" title="Ещё случайный" style="width:224px; height:100%; min-height:224px; margin:0; padding:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, var(--bg2), var(--card)); border:1px solid var(--line); box-shadow:none; color:var(--text);">
           <span style="font-size:40px; line-height:1;">🎲</span>
-
-
           <span style="font-weight:700; line-height:1.25;">Ещё<br>случайный</span>
-
-
         </button>
-
-
       </div>` : ``}
-
-
     </div>`;
-
-
   })() : "";
 
 
   const charDesc = r.pickedFigure
-    ? `Это образ в духе ${r.pickedFigure.name}. ${cls.desc}`
+    ? `Это образ в духе ${r.pickedFigure.name}. ${r.pickedFigure.summary || cls.desc}`
     : `${cls.tagline}. ${cls.desc}`;
   const whyLike = r.pickedFigure
-    ? `Почему это может зайти: такой герой сразу даёт понятный стиль игры и ощущение, ради чего его интересно вести в приключении.`
+    ? (r.pickedFigure.community ? `Как его обычно воспринимают: ${r.pickedFigure.community}` : `Почему это может зайти: такой герой сразу даёт понятный стиль игры и ощущение, ради чего его интересно вести в приключении.`)
     : `В основе этого образа — то, как ты обычно думаешь, действуешь и что тебе по-настоящему близко в приключении. В партии такой персонаж раскрывается через «${cls.name.toLowerCase()}»: ${cls.playstyle || cls.desc}`;
   const hasMore = state.questionIds.length < QUESTIONS.length && state.packSize < 50 && state.packSize !== 0;
   const nextLabel = state.packSize < 30 ? "Уточнить (до 30 вопросов)" : "Уточнить (до 50 вопросов)";
   const why = r.pickedFigure
-    ? `Ядро образа: ${r.pickedFigure.name}. В игре это естественно ложится на класс «${cls.name}».`
+    ? (r.pickedFigure.why || `Ядро образа: ${r.pickedFigure.name}. В игре это естественно ложится на класс «${cls.name}».`)
     : 'Этот результат собран по твоим ответам — похоже, в приключении тебе было бы естественно играть именно так.';
   const profileBlock = '';
 
@@ -8253,6 +7992,8 @@ function collectCharacter(){
 
 
     proto: state.result?.pickedFigure ? {name: state.result.pickedFigure.name, src: state.result.pickedFigure.src} : null,
+    homebrewSources: (state.homebrewSources && state.homebrewSources.length) ? state.homebrewSources.map(id => (HOMEBREW_SOURCES.find(x=>x.id===id)||{}).name || id).join(', ') : (state.homebrew ? 'домашние опции' : 'только официальное'),
+    rulesetDetail: state.rulesetDetail || state.ruleset || '2014',
 
 
   };
@@ -8619,538 +8360,172 @@ function downloadText(text, filename, mime){
 
 
 function buildPrintSheet(style="detailed"){
-
-
   const c = collectCharacter();
-
-
   const cls = CLASSES[c.classId] || {};
-
-
   const race = RACES[c.raceId] || {};
-
-
   const names = {str:"СИЛ",dex:"ЛОВ",con:"ТЕЛ",int:"ИНТ",wis:"МДР",cha:"ХАР"};
-
-
   const namesFull = {str:"Сила",dex:"Ловкость",con:"Телосложение",int:"Интеллект",wis:"Мудрость",cha:"Харизма"};
-
-
   const stats = (c.stats && Object.keys(c.stats).length) ? c.stats : (cls.stats || {});
-
-
   const level = Math.max(1, Math.min(20, Number(c.level||1)));
-
-
   const pb = profBonus(level);
-
-
   const statBlocks = Object.keys(names).map(k=>{
-
-
     const v = Number(stats[k] ?? 10); const m = Math.floor((v-10)/2); const sign = m>=0?"+":"";
-
-
     return {k, ab:names[k], full:namesFull[k], v, mod:m, modStr:sign+m};
-
-
   });
-
-
   const by = k => statBlocks.find(x=>x.k===k) || {v:10,mod:0,modStr:"+0"};
-
-
-  const saveProf = {fighter:["str","con"], rogue:["dex","int"], wizard:["int","wis"], cleric:["wis","cha"], ranger:["str","dex"], bard:["dex","cha"], barbarian:["str","con"], paladin:["wis","cha"], monk:["str","dex"], druid:["int","wis"], sorcerer:["con","cha"], warlock:["wis","cha"], artificer:["con","int"]}[c.classId] || [];
-
-
+  const saveProf = {fighter:["str","con"], rogue:["dex","int"], wizard:["int","wis"], cleric:["wis","cha"], ranger:["str","dex"], bard:["dex","cha"], barbarian:["str","con"], paladin:["wis","cha"], monk:["str","dex"], druid:["int","wis"], sorcerer:["con","cha"], warlock:["wis","cha"], artificer:["con","int"], shaman:["wis","con"], witch:["int","wis"], bloodhunter:["dex","int"], inquisitor:["wis","cha"], pugilist:["str","con"], magus:["int","con"], witchhunter:["wis","dex"], captain:["cha","con"]}[c.classId] || [];
   const skillMap = [
-
-
     ["Акробатика","dex"],["Анализ животных","wis"],["Магия","int"],["Атлетика","str"],["Обман","cha"],["История","int"],["Проницательность","wis"],["Запугивание","cha"],
-
-
     ["Расследование","int"],["Медицина","wis"],["Природа","int"],["Внимательность","wis"],["Выступление","cha"],["Убеждение","cha"],["Религия","int"],["Ловкость рук","dex"],["Скрытность","dex"],["Выживание","wis"]
-
-
   ];
-
-
   const safe = (v)=>escapeHtml((v||"").toString() || "—");
-
-
   const pre = (v)=>`<div style="white-space:pre-wrap; font-size:9.5pt; min-height:8mm;">${escapeHtml(v||"")}</div>`;
-
-
   const line = (label,val="")=>`<div class="p-line"><strong>${label}:</strong> ${escapeHtml(val||"")}</div>`;
-
-
   const box = (title, body, span="")=>`<div class="p-box" ${span?`style="grid-column:${span};"`:""}><h2>${title}</h2>${body}</div>`;
+  const spellAbilityMap = {wizard:"int",cleric:"wis",bard:"cha",paladin:"cha",ranger:"wis",druid:"wis",sorcerer:"cha",warlock:"cha",artificer:"int",shaman:"wis",witch:"int",magus:"int",bloodhunter:"int",inquisitor:"wis"};
+  const spellAbility = spellAbilityMap[c.classId] || null;
+  const spellAbilityLabel = ({int:"ИНТ",wis:"МДР",cha:"ХАР"})[spellAbility] || "—";
+  const spellMod = spellAbility ? by(spellAbility).mod : 0;
+  const spellDc = spellAbility ? (8+pb+spellMod) : "—";
+  const spellAtk = spellAbility ? ((pb+spellMod)>=0?"+":"") + (pb+spellMod) : "—";
 
-
-  const theme = {
-
-
-    minimal: {accent:"#555", head:"#f3f3f3"},
-
-
-    lss: {accent:"#7a5a3a", head:"#f7f1e8"},
-
-
-    forge: {accent:"#5a3b2e", head:"#f3ece7"},
-
-
-    detailed: {accent:"#444", head:"#f5f5f5"},
-
-
-  }[style] || {accent:"#555", head:"#f5f5f5"};
-
-
-
-
+  const gearLines = (c.gear||"").split(/\n|, /).map(x=>x.trim()).filter(Boolean);
+  const selectedSpells = [...(c.knownSpells||[])];
+  const spellRows = selectedSpells.map(name => {
+    const sp = (typeof SPELLS!=='undefined' ? SPELLS.find(x=>x.name===name) : null);
+    const lvl = sp ? (sp.lvl===0 ? 'Заговор' : sp.lvl) : '';
+    const ritual = sp && sp.ritual ? 'ритуал' : '';
+    return `<tr><td>☐</td><td>${escapeHtml(name)}</td><td>${escapeHtml(String(lvl))}</td><td>${escapeHtml(ritual)}</td><td></td></tr>`;
+  }).join('');
+  const extraSpellRows = Array.from({length: Math.max(0, 12-selectedSpells.length)}).map(()=>`<tr><td>☐</td><td></td><td></td><td></td><td></td></tr>`).join('');
 
   const header = `
-
-
     <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:2mm; margin-bottom:3mm;">
-
-
       <div class="p-box"><div class="p-muted">Имя персонажа</div><div style="font-size:18pt; font-weight:700;">${safe(c.name)}</div><div class="p-muted">Игрок: ${safe(c.player)}</div></div>
-
-
       <div class="p-box"><div class="p-muted">Класс / уровень</div><div><strong>${safe(c.className)}</strong> ${level}</div><div class="p-muted">Подкласс: ${safe(c.subclass)}</div></div>
-
-
       <div class="p-box"><div class="p-muted">Раса / предыстория</div><div>${safe(c.raceName)}</div><div class="p-muted">${safe(c.background)}</div></div>
-
-
-      <div class="p-box"><div class="p-muted">Мировоззрение / XP</div><div>${safe(c.alignment)}</div><div class="p-muted">${safe(c.xp)}</div></div>
-
-
+      <div class="p-box"><div class="p-muted">Мировоззрение / правила</div><div>${safe(c.alignment)}</div><div class="p-muted">${safe((document.getElementById('fRulesetLabel')?.textContent)||state.rulesetDetail||state.ruleset||'')}</div><div class="p-muted" style="margin-top:1mm;">Homebrew: ${safe(c.homebrewSources||'только официальное')}</div></div>
     </div>`;
-
-
-
-
 
   const abilityCards = statBlocks.map(s=>{
-
-
     const isSave = saveProf.includes(s.k);
-
-
     const save = s.mod + (isSave ? pb : 0);
-
-
     const saveStr = (save>=0?"+":"")+save;
-
-
     return `<div class="p-stat" style="text-align:center;">
-
-
       <div class="n">${s.full}</div>
-
-
       <div class="v">${s.v}</div>
-
-
       <div class="m">мод ${s.modStr}</div>
-
-
       <div style="font-size:8pt; margin-top:1mm; border-top:1px solid #bbb; padding-top:1mm;">Спасбросок ${isSave?"●":"○"} ${saveStr}</div>
-
-
     </div>`;
-
-
   }).join('');
-
-
-
-
 
   const skillsHtml = skillMap.map(([name,abil])=>{
-
-
     const m = by(abil).mod;
-
-
-    const total = m; // no proficiency checkbox data yet; sheet has boxes
-
-
-    const sign = (total>=0?"+":"")+total;
-
-
+    const sign = (m>=0?"+":"")+m;
     return `<div style="display:flex; gap:2mm; align-items:center; border-bottom:1px dotted #ccc; padding:1mm 0; font-size:8.5pt;">
-
-
-      <span style="width:4mm;">☐</span><span style="width:4mm;">◐</span><span style="width:10mm; color:#555;">${names[abil]}</span><span style="flex:1;">${name}</span><span style="width:10mm; text-align:right;">${sign}</span>
-
-
+      <span style="width:4mm;">☐</span><span style="width:10mm; color:#555;">${names[abil]}</span><span style="flex:1;">${name}</span><span style="width:10mm; text-align:right;">${sign}</span>
     </div>`;
-
-
   }).join('');
-
-
-
-
 
   const attacksRows = (c.attacks||"").split(/\n/).filter(Boolean);
-
-
-  const attackRowsHtml = Array.from({length: Math.max(6, attacksRows.length)}).map((_,i)=>{
-
-
+  const attackRowsHtml = Array.from({length: Math.max(5, attacksRows.length)}).map((_,i)=>{
     const row = attacksRows[i] || "";
-
-
     const parts = row.split("|").map(x=>x.trim());
-
-
     return `<tr><td>${escapeHtml(parts[0]||"")}</td><td>${escapeHtml(parts[1]||"")}</td><td>${escapeHtml(parts[2]||"")}</td><td>${escapeHtml(parts[3]||"")}</td></tr>`;
-
-
   }).join('');
 
+  const inventoryRows = gearLines.map(g=>`<tr><td>${escapeHtml(g)}</td><td></td><td></td></tr>`).join('')
+    + Array.from({length: Math.max(0, 8-gearLines.length)}).map(()=>`<tr><td></td><td></td><td></td></tr>`).join('');
 
+  const resourcesRows = (c.resources||"").split(/\n/).filter(Boolean).map(r=>{const p=r.split("|").map(x=>x.trim()); return `<tr><td>${escapeHtml(p[0]||r)}</td><td>${escapeHtml(p[1]||"")}</td><td>☐☐☐☐☐☐</td><td>${escapeHtml(p[2]||"")}</td></tr>`;}).join("");
+  const resourcesFill = Array.from({length:Math.max(3,6-(c.resources||"").split(/\n/).filter(Boolean).length)}).map(()=>`<tr><td></td><td></td><td>☐☐☐☐☐☐</td><td></td></tr>`).join('');
 
-
-
-  const spellRows = [...(c.knownSpells||[])].map(n=>`<tr><td>☐</td><td>${escapeHtml(n)}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join('');
-
-
-  const extraSpellRows = Array.from({length: Math.max(10, 12-(c.knownSpells||[]).length)}).map(()=>`<tr><td>☐</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('');
-
-
-
-
+  const theme = {
+    fantasy: {accent:"#7a4b10", head:"#f6efe3"},
+    dark:    {accent:"#3a2b4f", head:"#f1ecf7"},
+    parchment:{accent:"#6b4a1f", head:"#fbf4e6"},
+    minimal: {accent:"#444", head:"#f5f5f5"},
+  }[style] || {accent:"#555", head:"#f5f5f5"};
 
   const page1 = `<div class="p-page">
-
-
     ${header}
-
-
     <div style="display:grid; grid-template-columns: repeat(6,1fr); gap:2mm; margin-bottom:3mm;">${abilityCards}</div>
-
-
     <div class="p-grid">
-
-
-      ${box("Проф. бонус / Внимание", `
-
-
-        ${line("Бонус мастерства", "+"+pb)}
-
-
-        ${line("Вдохновение", "☐")}
-
-
-        ${line("Пассивная внимательность", String(10 + by("wis").mod))}
-
-
-        ${line("Пассивное расследование", String(10 + by("int").mod))}
-
-
-        ${line("Пассивная проницательность", String(10 + by("wis").mod))}
-
-
-      `)}
-
-
-      ${box("Боевые параметры", `
-
-
+      ${box("Бой", `
         <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:2mm; text-align:center;">
-
-
           <div class="p-stat"><div class="n">КД</div><div class="v" style="font-size:16pt;">${safe(c.ac||"")}</div></div>
-
-
           <div class="p-stat"><div class="n">Инициатива</div><div class="v" style="font-size:16pt;">${by("dex").modStr}</div></div>
-
-
           <div class="p-stat"><div class="n">Скорость</div><div class="v" style="font-size:14pt;">${safe(c.speed||"30 фт")}</div></div>
-
-
         </div>
-
-
         ${line("Макс. хиты", c.hpMax || String(estimateHp()))}
-
-
         ${line("Текущие хиты", "")}
-
-
         ${line("Временные хиты", "")}
-
-
-        ${line("Кость хитов", c.hitDice || ({fighter:"d10",rogue:"d8",wizard:"d6",cleric:"d8",ranger:"d10",bard:"d8",barbarian:"d12",paladin:"d10"}[c.classId]||"d8"))}
-
-
+        ${line("Кость хитов", c.hitDice || ({fighter:"d10",rogue:"d8",wizard:"d6",cleric:"d8",ranger:"d10",bard:"d8",barbarian:"d12",paladin:"d10",monk:"d8",druid:"d8",sorcerer:"d6",warlock:"d8",artificer:"d8",shaman:"d8",witch:"d6",bloodhunter:"d10",inquisitor:"d8",pugilist:"d8",magus:"d8",witchhunter:"d8",captain:"d10"}[c.classId]||"d8"))}
+        ${line("Бонус мастерства", "+"+pb)}
+        ${line("Пассивная внимательность", String(10 + by("wis").mod))}
         <div class="p-line"><strong>Спасброски смерти:</strong> Успехи ☐☐☐ / Провалы ☐☐☐</div>
-
-
       `)}
-
-
-      ${box("Навыки (● владение / ◐ экспертиза)", `<div>${skillsHtml}</div>`, "1 / -1")}
-
-
-      ${box("Атаки и боевые действия", `
-
-
-        <table class="p-table"><thead><tr><th>Название</th><th>Бонус / СЛ</th><th>Урон / тип</th><th>Дальность / примечания</th></tr></thead><tbody>${attackRowsHtml}</tbody></table>
-
-
+      ${box("Навыки", `<div>${skillsHtml}</div>`)}
+      ${box("Атаки / действия", `
+        <table class="p-table"><thead><tr><th>Название</th><th>Бонус</th><th>Урон/тип</th><th>Примечание</th></tr></thead><tbody>${attackRowsHtml}</tbody></table>
       `, "1 / -1")}
-
-
-      ${box("Владения и языки", pre(c.profs || "Доспехи: \nОружие: \nИнструменты: \nЯзыки: "), "1 / -1")}
-
-
+      ${box("Владения и языки", pre(c.profs || "Доспехи: \nОружие: \nИнструменты: \nЯзыки: "))}
+      ${box("Особенности / ресурсы", `
+        <div style="font-size:9pt; margin-bottom:2mm;">${escapeHtml((c.features||cls.desc||"").slice(0,500))}${(c.features||cls.desc||"").length>500?"…":""}</div>
+        <table class="p-table"><thead><tr><th>Ресурс</th><th>Макс.</th><th>Использовано</th><th>Отдых</th></tr></thead><tbody>${resourcesRows}${resourcesFill}</tbody></table>
+      `)}
     </div>
-
-
-    <div class="p-muted" style="margin-top:2mm;">Страница 1/4 · Core / Combat / Skills</div>
-
-
+    <div class="p-muted" style="margin-top:2mm;">Страница 1/3 · Бой и навыки</div>
   </div>`;
-
-
-
-
 
   const page2 = `<div class="p-page" style="page-break-before:always;">
-
-
     ${header}
-
-
     <div class="p-grid">
-
-
-      ${box("Ресурсы класса / особенности (трекер)", `
-
-
-        <table class="p-table"><thead><tr><th>Ресурс</th><th>Макс.</th><th>Использовано (отметки)</th><th>Восстановление</th></tr></thead>
-
-
-        <tbody>
-
-
-          ${(c.resources||"").split(/\n/).filter(Boolean).map(r=>{const p=r.split("|").map(x=>x.trim()); return `<tr><td>${escapeHtml(p[0]||r)}</td><td>${escapeHtml(p[1]||"")}</td><td>☐☐☐☐☐☐</td><td>${escapeHtml(p[2]||"")}</td></tr>`;}).join("")}
-
-
-          ${Array.from({length:Math.max(4,6-(c.resources||"").split(/\n/).filter(Boolean).length)}).map(()=>`<tr><td></td><td></td><td>☐☐☐☐☐☐</td><td></td></tr>`).join("")}
-
-
-        </tbody></table>
-
-
+      ${box("Магия / заклинания", `
+        <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:2mm; margin-bottom:2mm;">
+          <div class="p-stat"><div class="n">Характеристика</div><div class="v" style="font-size:14pt;">${spellAbilityLabel}</div></div>
+          <div class="p-stat"><div class="n">СЛ спасброска</div><div class="v" style="font-size:14pt;">${spellDc}</div></div>
+          <div class="p-stat"><div class="n">Бонус атаки</div><div class="v" style="font-size:14pt;">${spellAtk}</div></div>
+        </div>
+        <div class="p-muted" style="margin-bottom:2mm;">Выбранные заклинания/умения (из конструктора):</div>
+        <table class="p-table"><thead><tr><th>Подг.</th><th>Название</th><th>Ур.</th><th>Пометка</th><th>Заметка</th></tr></thead><tbody>${spellRows}${extraSpellRows}</tbody></table>
+        ${c.spells ? `<div style="margin-top:2mm;"><strong>Доп. заметки по магии:</strong>${pre(c.spells)}</div>` : ''}
       `, "1 / -1")}
-
-
-      ${box("Классовые / расовые умения и черты", pre(c.features || cls.desc || ""), "1 / -1")}
-
-
-      ${box("Снаряжение", pre(c.gear), "")}
-
-
-      ${box("Слоты настроенности (3)", `<div class="p-line">☐ ${""}</div><div class="p-line">☐ </div><div class="p-line">☐ </div><h2 style="margin-top:3mm;">Монеты</h2>${pre(c.coins || "ММ: \nСМ: \nЭМ: \nЗМ: \nПМ: ")}`, "")}
-
-
-      ${box("Инвентарь / рюкзак", `
-
-
-        <table class="p-table"><thead><tr><th>Предмет</th><th>Кол-во</th><th>Вес</th><th>Примечание</th></tr></thead>
-
-
-        <tbody>${Array.from({length:10}).map(()=>`<tr><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
-
-
-        <div class="p-line" style="margin-top:2mm;"><strong>Общий вес / грузоподъёмность:</strong> ____ / ____</div>
-
-
-      `, "1 / -1")}
-
-
-      ${box("Магические кристаллы / артефакты / особые предметы", pre(c.crystals), "1 / -1")}
-
-
+      ${box("Снаряжение (готово к игре)", pre(c.gear || "—"), "")}
+      ${box("Инвентарь / расходники", `
+        <table class="p-table"><thead><tr><th>Предмет</th><th>Кол-во</th><th>Вес/прим.</th></tr></thead><tbody>${inventoryRows}</tbody></table>
+        <div class="p-line" style="margin-top:2mm;"><strong>Монеты:</strong> ${escapeHtml(c.coins || "ММ __ СМ __ ЭМ __ ЗМ __ ПМ __")}</div>
+      `, "")}
+      ${box("Магические/особые предметы", pre(c.crystals || "—"), "1 / -1")}
     </div>
-
-
-    <div class="p-muted" style="margin-top:2mm;">Страница 2/4 · Features / Inventory</div>
-
-
+    <div class="p-muted" style="margin-top:2mm;">Страница 2/3 · Заклинания и снаряжение</div>
   </div>`;
-
-
-
-
 
   const page3 = `<div class="p-page" style="page-break-before:always;">
-
-
     ${header}
-
-
     <div class="p-grid">
-
-
-      ${box("Магия", `
-
-
-        <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:2mm;">
-
-
-          <div class="p-stat"><div class="n">Базовая характеристика</div><div class="v" style="font-size:14pt;">${({wizard:"ИНТ",cleric:"МДР",bard:"ХАР",paladin:"ХАР",ranger:"МДР",druid:"МДР",sorcerer:"ХАР",warlock:"ХАР",artificer:"ИНТ"}[c.classId]||"—")}</div></div>
-
-
-          <div class="p-stat"><div class="n">СЛ спасброска</div><div class="v" style="font-size:14pt;">${8+pb + (({wizard:by("int").mod,cleric:by("wis").mod,bard:by("cha").mod,paladin:by("cha").mod,ranger:by("wis").mod,druid:by("wis").mod,sorcerer:by("cha").mod,warlock:by("cha").mod,artificer:by("int").mod}[c.classId])||0)}</div></div>
-
-
-          <div class="p-stat"><div class="n">Бонус атаки закл.</div><div class="v" style="font-size:14pt;">+${pb + (({wizard:by("int").mod,cleric:by("wis").mod,bard:by("cha").mod,paladin:by("cha").mod,ranger:by("wis").mod,druid:by("wis").mod,sorcerer:by("cha").mod,warlock:by("cha").mod,artificer:by("int").mod}[c.classId])||0)}</div></div>
-
-
-        </div>
-
-
-      `, "1 / -1")}
-
-
-      ${box("Ячейки заклинаний / Pact Magic", `
-
-
-        <table class="p-table"><thead><tr><th>Уровень</th><th>Всего</th><th>Использовано</th></tr></thead><tbody>
-
-
-          ${[1,2,3,4,5,6,7,8,9].map(l=>`<tr><td>${l}</td><td></td><td>☐ ☐ ☐ ☐</td></tr>`).join("")}
-
-
-          <tr><td>Pact</td><td></td><td>☐ ☐ ☐ ☐ (короткий отдых)</td></tr>
-
-
-        </tbody></table>
-
-
-      `, "")}
-
-
-      ${box("Заговоры и заклинания", `
-
-
-        <table class="p-table"><thead><tr><th>Подг.</th><th>Название</th><th>Школа</th><th>Время</th><th>Дальность</th><th>К/Р</th><th>Примечание</th></tr></thead>
-
-
-        <tbody>${spellRows}${extraSpellRows}</tbody></table>
-
-
-      `, "1 / -1")}
-
-
-      ${box("Умения / заклинания / атаки (текст)", pre(c.spells), "1 / -1")}
-
-
-    </div>
-
-
-    <div class="p-muted" style="margin-top:2mm;">Страница 3/4 · Spellcasting</div>
-
-
-  </div>`;
-
-
-
-
-
-  const page4 = `<div class="p-page" style="page-break-before:always;">
-
-
-    ${header}
-
-
-    <div class="p-grid">
-
-
-      ${box("Внешность и личность", `
-
-
-        <div class="p-line"><strong>Возраст/Рост/Вес:</strong> ____ / ____ / ____</div>
-
-
-        <div class="p-line"><strong>Глаза/Кожа/Волосы:</strong> ____ / ____ / ____</div>
-
-
+      ${box("Предыстория и личность", `
         <div class="p-line"><strong>Черты:</strong> ${safe(c.traits)}</div>
-
-
         <div class="p-line"><strong>Идеалы:</strong> ${safe(c.ideals)}</div>
-
-
         <div class="p-line"><strong>Привязанности:</strong> ${safe(c.bonds)}</div>
-
-
         <div class="p-line"><strong>Слабости:</strong> ${safe(c.flaws)}</div>
-
-
+        <div style="margin-top:2mm;"><strong>Предыстория:</strong>${pre(c.backstory || "—")}</div>
       `, "1 / -1")}
-
-
-      ${box("Предыстория", pre(c.backstory), "1 / -1")}
-
-
-      ${box("Союзники / NPC / фракции / враги", `
-
-
-        <table class="p-table"><thead><tr><th>Имя</th><th>Роль / фракция</th><th>Локация</th><th>Отношение</th><th>Заметки</th></tr></thead>
-
-
+      ${box("Союзники / NPC", `
+        <table class="p-table"><thead><tr><th>Имя</th><th>Роль</th><th>Где</th><th>Отношение</th></tr></thead>
         <tbody>
-
-
-          ${(c.npcs||"").split(/\n/).filter(Boolean).map(r=>{const p=r.split("|").map(x=>x.trim()); return `<tr><td>${escapeHtml(p[0]||r)}</td><td>${escapeHtml(p[1]||"")}</td><td>${escapeHtml(p[2]||"")}</td><td>${escapeHtml(p[3]||"")}</td><td>${escapeHtml(p[4]||"")}</td></tr>`;}).join("")}
-
-
-          ${Array.from({length:Math.max(6,8-(c.npcs||"").split(/\n/).filter(Boolean).length)}).map(()=>`<tr><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}
-
-
+          ${(c.npcs||"").split(/\n/).filter(Boolean).map(r=>{const p=r.split("|").map(x=>x.trim()); return `<tr><td>${escapeHtml(p[0]||r)}</td><td>${escapeHtml(p[1]||"")}</td><td>${escapeHtml(p[2]||"")}</td><td>${escapeHtml(p[3]||"")}</td></tr>`;}).join("")}
+          ${Array.from({length:Math.max(4,6-(c.npcs||"").split(/\n/).filter(Boolean).length)}).map(()=>`<tr><td></td><td></td><td></td><td></td></tr>`).join("")}
         </tbody></table>
-
-
       `, "1 / -1")}
-
-
-      ${box("Заметки сессии / квесты / улики / добыча", pre(c.notes + (c.conditions? "\n\nСостояния/истощение:\n"+c.conditions:"")), "1 / -1")}
-
-
+      ${box("Заметки на сессию", pre(c.notes + (c.conditions? "\n\nСостояния/истощение:\n"+c.conditions:"") || "Цель сессии:\nЧто ищем:\nВажные имена:"), "1 / -1")}
     </div>
-
-
-    <div class="p-muted" style="margin-top:2mm;">Страница 4/4 · Backstory / NPCs / Notes · Шаблон ${escapeHtml(style)} (свой, не копия LSS/Forge)</div>
-
-
+    <div class="p-muted" style="margin-top:2mm;">Страница 3/3 · Роль и заметки</div>
   </div>`;
-
-
-
-
-
-  // style tweaks via inline accent
-
 
   const styleWrap = (inner) => `<div class="p-doc p-style-${escapeHtml(style)}" style="--p-accent:${theme.accent}; --p-head:${theme.head};">${inner}</div>`;
-
-
-  return styleWrap(page1 + page2 + page3 + page4);
-
-
+  return styleWrap(page1 + page2 + page3);
 }
-
-
-
-
 
 function printSheetPdf(){
 
@@ -9176,403 +8551,9 @@ function printSheetPdf(){
 
 
 
-/* ============================================================
+/* Прототипы: только предзагруженная база в коде (без пользовательской загрузки/внешнего live-импорта). */
 
 
-   LIVE DB IMPORT (metadata + image URLs only, no image downloads)
-
-
-   ============================================================ */
-
-
-const IMPORT_CACHE_KEY = "dnd_imported_figures_v1";
-
-
-function getImportedCache(){
-
-
-  try { return JSON.parse(localStorage.getItem(IMPORT_CACHE_KEY) || "[]"); } catch(e){ return []; }
-
-
-}
-
-
-function setImportedCache(list){
-
-
-  try { localStorage.setItem(IMPORT_CACHE_KEY, JSON.stringify(list.slice(0, 1500))); } catch(e) { /* quota */ }
-
-
-}
-
-
-function mergeFigures(items){
-
-
-  const existing = new Set(FIGURES.map(f => normalizeText(f.name)));
-
-
-  let added = 0;
-
-
-  for (const it of items){
-
-
-    const key = normalizeText(it.name);
-
-
-    if (!key || existing.has(key)) continue;
-
-
-    existing.add(key);
-
-
-    FIGURES.push(it);
-
-
-    added++;
-
-
-  }
-
-
-  if (added > 0) {
-
-
-    const cache = getImportedCache();
-
-
-    const cset = new Set(cache.map(f=>normalizeText(f.name)));
-
-
-    for (const it of items){ const k=normalizeText(it.name); if(!k||cset.has(k)) continue; cset.add(k); cache.push(it); }
-
-
-    setImportedCache(cache);
-
-
-  }
-
-
-  return added;
-
-
-}
-
-
-function setImportStatus(msg){ const el=document.getElementById('importStatus'); if(el) el.textContent=msg; }
-
-
-
-
-
-function guessProfileFromText(text){
-
-
-  const t = (text||"").toLowerCase();
-
-
-  const has=(...ws)=>ws.some(w=>t.includes(w));
-
-
-  let classId="fighter";
-
-
-  if (has('wizard','mage','magic','spell','witch','sorcer','warlock','alchemist')) classId='wizard';
-
-
-  else if (has('priest','cleric','holy','healer','saint','nun','monk')) classId='cleric';
-
-
-  else if (has('thief','rogue','assassin','spy','ninja','pirate')) classId='rogue';
-
-
-  else if (has('archer','ranger','hunter','scout')) classId='ranger';
-
-
-  else if (has('bard','singer','musician','idol')) classId='bard';
-
-
-  else if (has('paladin','knight','crusader')) classId='paladin';
-
-
-  else if (has('berserk','barbar','giant')) classId='barbarian';
-
-
-  let raceId='human';
-
-
-  if (has('elf','elven')) raceId='elf';
-
-
-  if (has('dwarf')) raceId='dwarf';
-
-
-  if (has('orc')) raceId='halforc';
-
-
-  if (has('demon','devil')) raceId='tiefling';
-
-
-  if (has('gnome','goblin')) raceId='gnome';
-
-
-  if (has('hobbit','halfling')) raceId='halfling';
-
-
-  let align='Истинно нейтральный';
-
-
-  if (has('hero','kind','save','protect')) align='Нейтрально-добрый';
-
-
-  if (has('knight','captain','duty','officer')) align='Законно-добрый';
-
-
-  if (has('rebel','pirate')) align='Хаотично-добрый';
-
-
-  if (has('villain','evil','dark lord')) align='Нейтрально-злой';
-
-
-  let backstory='road';
-
-
-  if (has('revenge','avenge')) backstory='revenge';
-
-
-  if (has('student','academy','school','mage')) backstory='mentor';
-
-
-  if (has('soldier','guard','knight','duty')) backstory='duty';
-
-
-  if (has('prison','escape','slave')) backstory='escape';
-
-
-  if (has('tragic','death','lost')) backstory='loss';
-
-
-  return {classId,raceId,align,backstory};
-
-
-}
-
-
-
-
-
-async function importFromSource(source){
-
-
-  try {
-
-
-    setImportStatus('Загружаю из ' + source + '...');
-
-
-    let items = [];
-
-
-    if (source === 'anilist') items = await fetchAniListLive(30);
-
-
-    else if (source === 'jikan') items = await fetchJikanLive(25);
-
-
-    else if (source === 'wikidata') items = await fetchWikidataLive(40);
-
-
-    const added = mergeFigures(items);
-
-
-    renderFigureCats(); renderFigureSubcats(); renderFigures();
-
-
-    setImportStatus(`Готово: +${added} новых (всего ${FIGURES.length}). Картинки — URL, без скачивания.`);
-
-
-  } catch(e) {
-
-
-    console.error(e);
-
-
-    setImportStatus('Ошибка загрузки: ' + (e.message||e) + '. Попробуй другой источник.');
-
-
-  }
-
-
-}
-
-
-
-
-
-async function fetchAniListLive(n){
-
-
-  const query = `query($page:Int,$perPage:Int){ Page(page:$page, perPage:$perPage){ characters(sort:FAVOURITES_DESC){ name{full} image{large medium} description(asHtml:false) media(perPage:1,sort:POPULARITY_DESC){nodes{title{romaji english} type genres}} } } }`;
-
-
-  const res = await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query,variables:{page: Math.floor(Math.random()*5)+1, perPage:n}})});
-
-
-  if(!res.ok) throw new Error('AniList HTTP '+res.status);
-
-
-  const json = await res.json();
-
-
-  const chars = json?.data?.Page?.characters || [];
-
-
-  return chars.map(c=>{
-
-
-    const media=c.media?.nodes?.[0];
-
-
-    const title=media?.title?.english||media?.title?.romaji||'Anime';
-
-
-    const genres=(media?.genres||[]).slice(0,3);
-
-
-    const desc=String(c.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,160);
-
-
-    const prof=guessProfileFromText([c.name?.full,title,desc,...genres].join(' '));
-
-
-    return {name:c.name?.full||'?', src:title, cat:'anime', subcat:'Фэнтези', icon:'🎭', img:c.image?.large||c.image?.medium||'', blurb:desc, tags:genres, ...prof};
-
-
-  }).filter(x=>x.name && x.name!=='?');
-
-
-}
-
-
-
-
-
-async function fetchJikanLive(n){
-
-
-  const page = Math.floor(Math.random()*5)+1;
-
-
-  const res = await fetch(`https://api.jikan.moe/v4/top/characters?page=${page}&limit=${Math.min(25,n)}`);
-
-
-  if(!res.ok) throw new Error('Jikan HTTP '+res.status);
-
-
-  const json = await res.json();
-
-
-  return (json?.data||[]).map(c=>{
-
-
-    const desc=String(c.about||'').replace(/\s+/g,' ').trim().slice(0,160);
-
-
-    const prof=guessProfileFromText([c.name,desc,...(c.nicknames||[])].join(' '));
-
-
-    return {name:c.name, src:'Anime/Manga', cat:'anime', subcat:'Сёнен', icon:'🎭', img:c.images?.jpg?.image_url||'', blurb:desc, tags:(c.nicknames||[]).slice(0,3), ...prof};
-
-
-  });
-
-
-}
-
-
-
-
-
-async function fetchWikidataLive(n){
-
-
-  const sparql = `
-
-
-SELECT ?item ?itemLabel ?itemDescription ?image ?workLabel WHERE {
-
-
-  ?item wdt:P31/wdt:P279* wd:Q95074 .
-
-
-  ?item wdt:P18 ?image .
-
-
-  OPTIONAL { ?item wdt:P1080 ?work . }
-
-
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "ru,en". }
-
-
-}
-
-
-LIMIT ${Math.max(20,n)}`;
-
-
-  const url = 'https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sparql);
-
-
-  const res = await fetch(url,{headers:{'Accept':'application/sparql-results+json'}});
-
-
-  if(!res.ok) throw new Error('Wikidata HTTP '+res.status);
-
-
-  const json = await res.json();
-
-
-  const rows=json?.results?.bindings||[];
-
-
-  return rows.map(r=>{
-
-
-    const name=r.itemLabel?.value||'';
-
-
-    const src=r.workLabel?.value||'Wikidata';
-
-
-    const blurb=r.itemDescription?.value||'';
-
-
-    const prof=guessProfileFromText([name,src,blurb].join(' '));
-
-
-    return {name, src, cat:'books', subcat:'Фэнтези', icon:'🎭', img:r.image?.value||'', blurb, tags:[], ...prof};
-
-
-  }).filter(x=>x.name);
-
-
-}
-
-
-
-
-
-function loadImportedCache(){
-
-
-  const cached = getImportedCache();
-
-
-  if (cached.length) mergeFigures(cached);
-
-
-}
 
 
 
@@ -10668,9 +9649,6 @@ function resetThemeEdits(){
 
 
 // Init
-
-
-loadImportedCache();
 
 
 renderFigureCats();
